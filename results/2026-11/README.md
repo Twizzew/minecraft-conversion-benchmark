@@ -1,6 +1,6 @@
 # MCCB 2026-11 — results
 
-Graded on 2026-11-10 with scorer revision 1.13 (severity table 1.13).
+Graded on 2026-11-10 with scorer revision 1.13 (severity table 1.14, [`docs/reference/impact-classes.v1.json`](../../docs/reference/impact-classes.v1.json); every graded cell records `table: 1.14`, while the `publication` block of `results.json` still says 1.13).
 Same source worlds, same fixtures, same scorer for every column. Human-readable page:
 <https://worldswitchapp.com/en/benchmark>.
 
