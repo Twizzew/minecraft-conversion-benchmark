@@ -1,0 +1,6 @@
+Monde plat Bedrock dont `level.dat` ne porte pas `FlatWorldLayers` — mesure du 23/12/2026, serveur officiel 1.26.70.3 (mission R128).
+Mondes : sorties Chunker 1.22.1 de B01 (retour) et J05 (aller), `Generator` 2, clé absente (copies).
+Zone jamais générée (5005, 5005) chargée par `tickingarea`, puis `testforblock` : -64 bedrock, -63 et -62 dirt, -61 grass_block, -60, 0 et 3 air — 7 sur 7 dans les deux mondes.
+À l'arrêt, le serveur écrit lui-même la clé : {"biome_id":1,"block_layers":[bedrock 1, dirt 2, grass_block 1],"encoding_version":6,"structure_options":null,"world_version":"version.post_1_18"}
+Non mesuré : clé présente mais vide ou illisible (reste non évaluée).
+Programmes : _work-banc-mutations/audit-r128/bds.mjs, plat.txt.

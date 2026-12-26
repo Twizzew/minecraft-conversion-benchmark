@@ -1,0 +1,24 @@
+Valeur lue par le jeu Java 26.3 quand la clé MANQUE — bytecode du jar 26.3 (javap -c), audit r114 (C19), 08/12/2026.
+Forme : classe · clé · instruction(s) qui pousse(nt) le défaut · lecture getXOr(clé, défaut).
+Creeper · ldc           #160 String powered iconst_0 → getBooleanOr:(Ljava/lang/String;Z)Z
+Creeper · ldc           #172 String Fuse bipush        30 → getShortOr:(Ljava/lang/String;S)I
+Creeper · ldc           #178 String ExplosionRadius iconst_3 → getByteOr:(Ljava/lang/String;B)B
+Creeper · ldc           #184 String ignited iconst_0 → getBooleanOr:(Ljava/lang/String;Z)Z
+PrimedTnt · ldc_w         #267 String fuse bipush        80 → getShortOr:(Ljava/lang/String;S)I
+ExperienceOrb · ldc_w         #474 String Health iconst_5 → getShortOr:(Ljava/lang/String;S)I
+StructureBlockEntity · ldc           #164 String ignoreEntities iconst_1 → getBooleanOr:(Ljava/lang/String;Z)Z
+StructureBlockEntity · ldc           #170 String powered iconst_0 → getBooleanOr:(Ljava/lang/String;Z)Z
+StructureBlockEntity · ldc           #173 String showboundingbox iconst_1 → getBooleanOr:(Ljava/lang/String;Z)Z
+StructureBlockEntity · ldc           #175 String integrity fconst_1 → getFloatOr:(Ljava/lang/String;F)F
+BaseCommandBlock · ldc           #70 String TrackOutput iconst_1 → getBooleanOr:(Ljava/lang/String;Z)Z
+BaseCommandBlock · ldc           #78 String UpdateLastExecution iconst_1 → getBooleanOr:(Ljava/lang/String;Z)Z
+BaseSpawner · ldc_w         #433 String Delay bipush        20 → getShortOr:(Ljava/lang/String;S)I
+BaseSpawner · ldc_w         #451 String MinSpawnDelay sipush        200 → getIntOr:(Ljava/lang/String;I)I
+BaseSpawner · ldc_w         #457 String MaxSpawnDelay sipush        800 → getIntOr:(Ljava/lang/String;I)I
+BaseSpawner · ldc_w         #459 String SpawnCount iconst_4 → getIntOr:(Ljava/lang/String;I)I
+BaseSpawner · ldc_w         #461 String MaxNearbyEntities bipush        6 → getIntOr:(Ljava/lang/String;I)I
+BaseSpawner · ldc_w         #463 String RequiredPlayerRange bipush        16 → getIntOr:(Ljava/lang/String;I)I
+BaseSpawner · ldc_w         #465 String SpawnRange iconst_4 → getIntOr:(Ljava/lang/String;I)I
+Shulker · ldc           #222 String Color bipush        16 → getByteOr:(Ljava/lang/String;B)B
+LivingEntity · ldc_w         #1027 String AbsorptionAmount fconst_0 → getFloatOr:(Ljava/lang/String;F)F
+LivingEntity · ldc_w         #1083 String FallFlying iconst_0 → getBooleanOr:(Ljava/lang/String;Z)Z

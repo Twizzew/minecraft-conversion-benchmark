@@ -1,0 +1,20 @@
+Coffres voisins et clés de paire (R128-80), mesuré sur le serveur Bedrock officiel 1.26.70.3 le 24/12/2026.
+Montage : deux coffres A (x) et B (x+1), objets différents, clés écrites dans la base du monde ; ouverture du monde, puis taille du conteneur lue par script
+(27 = simple, 54 = double) et enregistrements relus après l'arrêt. A et B regardent le nord sauf indication.
+
+clés écrites                                              taille   enregistrements réécrits par le jeu
+aucune                                                    27       aucune clé
+A -> B meneur, B -> A                                     54       inchangés
+A -> B meneur, B -> x+2 (absent) meneur  (forme UMT)      54       B corrigé : -> A, non meneur
+idem avec table de butin non ouverte                      54       idem
+A -> B meneur, B sans clé                                 54       B reçoit -> A
+B -> A meneur, A sans clé                                 54       A reçoit -> B
+A -> B meneur, B -> A meneur                              54       B corrigé : non meneur
+A -> x+1 absent                                           27       clés effacées
+A -> B, B -> x+2, B regarde le sud                        27       clés effacées
+A -> B, B -> A, B regarde le sud                          27       clés effacées
+A -> B, B sans clé, B regarde le sud                      27       clés effacées
+A -> B, B -> A, tous deux regardent l'est (l'un derrière l'autre)   27   clés effacées
+
+Règle : même côté, côte à côte (axe perpendiculaire au regard), au moins un des deux désigne l'autre = coffre double.
+Non mesuré : trois coffres enchaînés, coffre piégé à côté d'un coffre ordinaire (blocs différents : tenus pour non liés).

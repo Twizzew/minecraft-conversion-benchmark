@@ -24,12 +24,11 @@ test('lien joueur → acteur : jamais classé par la règle des acteurs', () => 
   assert.deepEqual(keyDetails(['OwnerNew'], j({ OwnerNew: '-4294967295' }), j({ OwnerNew: '-6' }), 'bedrock', o), {});
 });
 
-test('effets 1.20.4 (`ActiveEffects`, Id numérique) ≡ `active_effects` moderne', () => {
+// R115-16 (14/12) : attentes inversées — Java 26.3 ne lit que `active_effects` et `equipment` (jar) ; une clé ancienne restée après le DataFixer n'est pas lue
+test('effets 1.20.4 (`ActiveEffects`) restés après le DataFixer : clé ignorée par le jeu, effet moderne perdu', () => {
   const e = j({ id: 'minecraft:zombie_villager', active_effects: [{ id: 'minecraft:strength', duration: 400, show_icon: 1 }] });
   const g = j({ id: 'minecraft:zombie_villager', ActiveEffects: [{ Id: 5, Amplifier: 0, Duration: 400, Ambient: 0, ShowParticles: 1, ShowIcon: 1 }] });
-  assert.deepEqual(keyDetails(['ActiveEffects', 'active_effects'], e, g, 'java').key_detail, { ActiveEffects: 'TECHNICAL', active_effects: 'TECHNICAL' });
-  const g2 = j({ id: 'minecraft:zombie_villager', ActiveEffects: [{ Id: 18, Duration: 400 }] });
-  assert.deepEqual(keyDetails(['ActiveEffects', 'active_effects'], e, g2, 'java'), {});
+  assert.deepEqual(keyDetails(['ActiveEffects', 'active_effects'], e, g, 'java').key_detail, { ActiveEffects: 'TECHNICAL' }, 'la perte de `active_effects` garde la gravité de la table');
 });
 
 test('`tooltip_display.hide_tooltip` faux ≡ absent ; vrai ≠ absent', () => {
@@ -40,12 +39,12 @@ test('`tooltip_display.hide_tooltip` faux ≡ absent ; vrai ≠ absent', () => {
   assert.deepEqual(itemDiff(a, c), ['components.minecraft:tooltip_display.hide_tooltip']);
 });
 
-test('équipement moderne ≡ HandItems/ArmorItems 1.20.4 (mêmes emplacements et objets) → MINOR ; autre objet → non classé', () => {
+test('équipement : HandItems/ArmorItems restés après le DataFixer ne remplacent pas `equipment` (arme de main perdue pour le jeu)', () => {
   const e = j({ id: 'minecraft:vindicator', equipment: { mainhand: { id: 'minecraft:iron_axe', count: 1 }, head: { id: 'minecraft:white_banner', count: 1 } } });
   const g = j({ id: 'minecraft:vindicator', equipment: { head: { id: 'minecraft:white_banner', count: 1 } }, HandItems: [{ id: 'minecraft:iron_axe', Count: 1 }, {}], ArmorItems: [{}, {}, {}, { id: 'minecraft:white_banner', Count: 1 }] });
-  assert.deepEqual(keyDetails(['equipment', 'HandItems', 'ArmorItems'], e, g, 'java').key_detail, { equipment: 'MINOR', HandItems: 'MINOR', ArmorItems: 'MINOR' });
+  assert.deepEqual(keyDetails(['equipment', 'HandItems', 'ArmorItems'], e, g, 'java').key_detail, { HandItems: 'TECHNICAL', ArmorItems: 'TECHNICAL' });
   const g2 = j({ id: 'minecraft:vindicator', HandItems: [{ id: 'minecraft:iron_sword', Count: 1 }, {}], ArmorItems: [{}, {}, {}, { id: 'minecraft:white_banner', Count: 1 }] });
-  assert.deepEqual(keyDetails(['equipment', 'HandItems', 'ArmorItems'], e, g2, 'java'), {});
+  assert.equal(keyDetails(['equipment', 'HandItems', 'ArmorItems'], e, g2, 'java').key_detail.equipment, undefined);
 });
 
 test('objet au sol : `tag.Potion` qui redit l’aux → TECHNICAL ; autre potion → non classé', () => {

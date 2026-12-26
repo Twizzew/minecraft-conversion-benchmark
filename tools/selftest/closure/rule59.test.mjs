@@ -21,7 +21,8 @@ test('rule 59: the same rule reads both directions (Bedrock source)', () => {
 });
 
 test('rule 59: zombie cure, captain banner, motion', () => {
-  const zv = crossData('entity', 'java', facts({ ConversionTime: 400 }), facts({ definitions: ['+minecraft:zombie_villager_v2'] }), ['minecraft:zombie_villager']);
+  // (R125-FN2) sortie persistante : un villageois zombie en guérison n'est jamais retiré en Java (ZombieVillager.removeWhenFarAway)
+  const zv = crossData('entity', 'java', facts({ ConversionTime: 400 }), facts({ Persistent: 1, definitions: ['+minecraft:zombie_villager_v2'] }), ['minecraft:zombie_villager']);
   assert.deepEqual(zv.evidence.differing_keys, ['ConversionTime']);
   const cap = crossData('entity', 'java', facts({ PatrolLeader: 1, equipment: { head: { id: 'minecraft:white_banner' } } }),
     facts({ IsIllagerCaptain: 1, Armor: [{ Name: 'minecraft:banner' }, {}, {}, {}, {}] }), ['minecraft:vindicator']);
@@ -31,5 +32,6 @@ test('rule 59: zombie cure, captain banner, motion', () => {
 });
 
 test('rule 59: no rule → null (left NOT_EVALUATED by the family)', () => {
-  assert.equal(crossData('block_entity', 'java', facts({ Text: 'x' }), facts({}), ['minecraft:sign']), null);
+// mission 13/12 (L07) : non évalué AVEC son périmètre (avant : null, comptes perdus) — jamais PASS ni FAIL
+  { const v = crossData('block_entity', 'java', facts({ Text: 'x' }), facts({}), ['minecraft:sign']); assert.ok(v === null || (v.evaluated === false && v.evidence.not_judged >= 1)); }
 });

@@ -20,15 +20,15 @@ import { engineFingerprint } from './fingerprint.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-// Public web-service defaults (engine commit 0308840):
-//  - J->B: the upload form sends targetVersion 'latest' unless the user picks
-//    '1.21.60' (components/ConverterWizard.jsx, pages/api/convert/upload-finish.js).
+// Public web-service defaults (22/12/2026):
+//  - J->B: the upload form sends targetVersion '1.26.70' since 10/12/2026 ('latest' = 26.50 before)
+//    (components/ConverterWizard.jsx, pages/api/convert/upload-finish.js).
 //  - B->J: no Java UUID unless the user types one; no player map.
 //  - recoverUnlinked: true (job default).
 //  - locale: the interface language; MCCB runs use 'en'. It only changes texts the
 //    engine writes (recovery shulker names, report strings), not converted data.
 export const DEFAULT_OPTIONS = {
-  java_to_bedrock: { targetVersion: 'latest', recoverUnlinked: true, locale: 'en' },
+  java_to_bedrock: { targetVersion: '1.26.70', recoverUnlinked: true, locale: 'en' },
   bedrock_to_java: { recoverUnlinked: true, locale: 'en' },
 };
 // Environment variables the engine reads that could change its behaviour. They are

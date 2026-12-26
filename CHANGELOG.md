@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12 — every damaged element counted, 489 rules, latest converters
+
+Method
+- **New unit of count**: one damaged element (block, block state, item, mob, setting) is one loss. MCCB 2026-11 counted failed
+  checks. Figures of the two editions cannot be compared.
+- New severity `NORMAL` for losses no tool can avoid; they are counted apart and never added to critical, major and minor.
+- `UNSUPPORTED` for a source format a converter does not read (je2be on Java 26.3), instead of failures.
+- Rules 61 to 489, with their effect on each converter: `docs/rules-changelog.md`. Forward block states, items, mobs, commands
+  and terrain are now judged against neutral references (`docs/reference/`); doubtful cases were tried on the official servers.
+- 775 deliberate faults are injected into the scorer; its tests catch all of them (`tools/selftest/fautes-r*.mjs`).
+- Fixture registries `-r126` (B02: `-r128`), listed in `manifests/registres-courants.json`.
+
+Results (`results/2026-12/`)
+- WorldSwitch before (5e2e2d5) and now (c50), Chunker 1.22.1 (new), UMT 1.5.10, je2be (core 8dfc4de), on the same 8 worlds.
+- Converted worlds: release `v2026.12-results` for the two new columns; the three others are unchanged in `v2026.11-results`.
+- R01 was not graded again.
+
+Files
+- Notes read from the game's own executables are left out: `docs/reference/NOT-REDISTRIBUTED.md`.
+
 ## 2026-11 — Java 26.3 worlds, five columns graded the same way
 
 Sources

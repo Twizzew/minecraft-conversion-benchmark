@@ -10,8 +10,11 @@ converter. Every input, rule, tool and result is therefore public and pinned by 
 rule changes made while looking at WorldSwitch outputs are listed with their effect in
 [docs/rules-changelog.md](docs/rules-changelog.md).
 
-**Current edition: MCCB 2026-11** — results and tables in [results/2026-11/README.md](results/2026-11/README.md),
-source worlds in the release `v2026.11-source-worlds`, converted worlds in `v2026.11-results`.
+**Current edition: MCCB 2026-12** — results and tables in [results/2026-12/README.md](results/2026-12/README.md),
+source worlds in the release `v2026.11-source-worlds` (unchanged), converted worlds in `v2026.12-results` and `v2026.11-results`.
+
+**The way of counting changed in this edition.** MCCB 2026-11 counted failed checks; MCCB 2026-12 counts every damaged element
+(block, block state, item, mob, setting) and sets apart the losses no tool can avoid. Do not compare figures between editions.
 
 Older reports name some R01 files (`fixtures/R01_1.0.jsonl.gz`, `results/v1.3-r01*/`, `reports/r01/`,
 `reports/freeze/FREEZE-v1.3-R01-*`); they are kept offline with the world.
@@ -26,13 +29,14 @@ Older reports name some R01 files (`fixtures/R01_1.0.jsonl.gz`, `results/v1.3-r0
 | v1.3 | Same worlds; rules 47–52; final comparison of four converter builds; the real survival world R01, reported separately | Freeze `reports/freeze/FREEZE-v1.3.json`, R01 addendum `reports/freeze/FREEZE-v1.3-R01-ADDENDUM.json` |
 | v1.3 closure | Same worlds, fixtures and outputs; scorer corrected (rules 53–60), the same 64 historical outputs graded again, nothing converted again | Same freeze; results `results/v1.3-closure/` (R01: kept offline) |
 | 2026-11 | Java worlds rebuilt for Java 26.3 (J01-J04 @2.0, new J05), B01-B03 unchanged; scorer revision 1.13; five columns: WorldSwitch before/now, Chunker 1.21.0, je2be, UMT 1.5.10 | Results [`results/2026-11/`](results/2026-11/README.md); worlds: release `v2026.11-source-worlds` |
+| 2026-12 | Same worlds as 2026-11; rules 61–489; damaged elements counted one by one; five columns: WorldSwitch before/now, Chunker 1.22.1, UMT 1.5.10, je2be | Results [`results/2026-12/`](results/2026-12/README.md); worlds: release `v2026.11-source-worlds` |
 
 Changes per version: [CHANGELOG.md](CHANGELOG.md). The v1.0 documents are kept in
 [docs/history/](docs/history/).
 
 ## Source worlds
 
-Current edition, MCCB 2026-11:
+Current edition, MCCB 2026-12 (same files as 2026-11):
 
 | ID | Edition | Theme | Class | File |
 |---|---|---|---|---|
@@ -73,6 +77,9 @@ Rules: [METHODOLOGY.md](METHODOLOGY.md) and [docs/fixture-rules.md](docs/fixture
 Known limits: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
 ## Results
+
+The current results are those of [MCCB 2026-12](results/2026-12/README.md). The previous edition stays as it was graded:
+[MCCB 2026-11](results/2026-11/README.md). What follows is about v1.3.
 
 The v1.3 comparison covers WorldSwitch `0308840`, WorldSwitch 2.8.0 (`fd9b735`), Chunker
 1.20.0 and je2be (je2be-core `8dfc4de`, run after the freeze with the unchanged method). The

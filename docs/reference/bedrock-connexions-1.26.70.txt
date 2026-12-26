@@ -1,0 +1,24 @@
+Liaisons aux voisins, serveur Bedrock officiel 1.26.70.3 (23/12/2026)
+
+1. Quand le serveur recalcule-t-il les liaisons écrites dans un chunk ?
+   Même scène de 35 blocs dans 6 chunks ; seule change la clé 0x3f (hachage d'une entrée de `LevelChunkMetaDataDictionary`). Chunks chargés 12 s dans une zone active,
+   réécrits par le serveur, relus.
+     clé absente ; entrée de WorldSwitch (NeighborAwareBlockUpgradeVersion 1) ; hachage inconnu du dictionnaire → RECALCULÉ :
+       barrière, vitre, barreaux, coin d'escalier, poudre, fil de déclenchement, chorus, feu (ajoutées si omises, retirées si fausses)
+     entrée du jeu actuel et entrée de Chunker 1.22.1 (NeighborAwareBlockUpgradeVersion 8) → GARDÉ tel qu'écrit, clé omise = aucune liaison
+     dans TOUS les cas → GARDÉ : liaisons et poteau d'un mur, `in_wall_bit`, `output_lit_bit`, `button_pressed_bit`, `redstone_signal` d'une plaque, `powered_bit` d'un observateur
+   Valeurs 2 à 7 : non mesurées (une entrée fabriquée est rejetée par le serveur, qui traite alors le chunk comme sans métadonnées).
+   Le serveur 1.26.70.3 récrit 8 après le recalcul.
+
+2. Mêmes règles que Java 26.3 ?
+   Barrière en bois, barrière du Nether, vitre, barreaux, chacun avec à l'est chacun des 17 642 états voisins qui ont une image Bedrock ; puis poudre, feu, fil, chorus.
+   Seules vraies différences :
+     jigsaw               : Java relie, Bedrock non
+     honey_block          : Bedrock relie, Java non
+     oxidized_copper_door : Java relie selon l'état, Bedrock non
+     campfire, soul_campfire : un feu Bedrock s'y accroche, pas un feu Java
+   Escaliers voisins : écarts dus au seul serveur, qui remet à `none` un coin sans voisin ; aucune différence de règle.
+
+3. Poudre isolée : monde B03 chargé par le serveur : -30 201 52 → quatre côtés `side` (croix) ; 17 200 48 → est et ouest `side`.
+
+4. Feu de l'End : 20 feux sur bedrock `infiniburn_bit` 0 : tous éteints après 70 s ; 20 sur `infiniburn_bit` 1 : 20 restent.

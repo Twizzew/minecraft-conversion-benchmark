@@ -32,12 +32,36 @@ function lazyLongArray(tag, buf, off, n) {
   });
 }
 
+/**
+ * Audit r114 (C11) : les chaînes du NBT Java sont en « Modified UTF-8 » (DataOutput.writeUTF) — un caractère hors du plan de
+ * base est écrit en DEUX substituts de 3 octets chacun (0xED …), et U+0000 en 0xC0 0x80. Le décodage UTF-8 standard rend ces
+ * octets en caractères de remplacement : deux émojis différents devenaient la même chaîne « ������ ». Ici les unités UTF-16
+ * sont reconstruites une à une (la paire de substituts redevient le caractère). Sans octet 0xED ni 0xC0, les deux encodages
+ * sont identiques : chemin rapide inchangé. Séquence invalide en Modified UTF-8 (que le jeu refuse) : décodage standard.
+ */
+export function mutf8(buf, a, b) {
+  let special = false;
+  for (let i = a; i < b; i++) { const c = buf[i]; if (c === 0xed || c === 0xc0) { special = true; break; } }
+  if (!special) return buf.toString('utf8', a, b);
+  const u = [];
+  for (let i = a; i < b;) {
+    const c = buf[i];
+    if (c < 0x80) { u.push(c); i++; }
+    else if ((c & 0xe0) === 0xc0 && i + 1 < b && (buf[i + 1] & 0xc0) === 0x80) { u.push(((c & 0x1f) << 6) | (buf[i + 1] & 0x3f)); i += 2; }
+    else if ((c & 0xf0) === 0xe0 && i + 2 < b && (buf[i + 1] & 0xc0) === 0x80 && (buf[i + 2] & 0xc0) === 0x80) { u.push(((c & 0x0f) << 12) | ((buf[i + 1] & 0x3f) << 6) | (buf[i + 2] & 0x3f)); i += 3; }
+    else return buf.toString('utf8', a, b);
+  }
+  let s = '';
+  for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.slice(i, i + 8192));
+  return s;
+}
+
 export function parseBigFast(buf) {
   const len = buf.length;
   let o = 0;
   const need = (n) => { if (n < 0 || o + n > len) throw new Bad('truncated'); };
   const i32 = () => { need(4); const v = buf.readInt32BE(o); o += 4; return v; };
-  const str = () => { need(2); const n = buf.readUInt16BE(o); o += 2; need(n); const s = buf.toString('utf8', o, o + n); o += n; return s; };
+  const str = () => { need(2); const n = buf.readUInt16BE(o); o += 2; need(n); const s = mutf8(buf, o, o + n); o += n; return s; };
   const count = () => { const n = i32(); if (n < 0) throw new Bad('negative count'); return n; };
   // Valeur d'un type ; `tag` reçoit `value` (accesseur paresseux pour longArray).
   function value(t) {

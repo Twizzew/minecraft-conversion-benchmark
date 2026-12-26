@@ -12,6 +12,10 @@ import crypto from 'node:crypto';
 import { REPO_ROOT } from './archive.mjs';
 
 export const OFFICIAL_OUTPUT_REGISTRIES = {
+  '4a38e42db15e67b140673a50173c658bf6d0c6bdf958239fc4c7c66b767e0893': 'reports/freeze/OUTPUTS-r114-worldswitch-c33.sha256 (révision r114, 8 mondes publics)',
+  '8d0550b911ec62a73868677eca489129a26a5be8bdf56f06066f4391a2cc6ce9': 'reports/freeze/OUTPUTS-r114-chunker-1.21.0.sha256 (révision r114, 8 mondes publics)',
+  '4b024200bb4328636ece22cbe2ec90b78b8321eb05d0782e8588ce8d8411b5c8': 'reports/freeze/OUTPUTS-r114-umt-1.5.10.sha256 (révision r114, 8 mondes publics)',
+  '401a0ccc8e34166502dd9f1b86c68793b231add05cdf93268c18fe9a6d5baae9': 'reports/freeze/OUTPUTS-r114-je2be-8dfc4de.sha256 (révision r114, 8 mondes publics)',
   ac767c66831e7cf2124f8b92be8cdf46c7d20bffe59bf4ded667dbd20d4dafb4: 'results/v1.3/OUTPUTS.sha256 (public worlds)',
   '0e20c5b2e67f4f55a2c48236eda778a8396debd88b32bc146a9ea084a050c252': 'results/v1.3-r01/OUTPUTS.sha256 (R01@1.0)',
 };

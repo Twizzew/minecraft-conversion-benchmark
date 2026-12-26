@@ -33,6 +33,7 @@ import { readFixtures } from '../lib/fixtures-io.mjs';
 import { scorerIdentity, rulesetIdentity } from '../lib/fingerprint.mjs';
 import { freezeFixtureRefs } from '../lib/freeze-ref.mjs';
 import { outputRegistry } from '../lib/output-registry.mjs';
+import { verifierNotation } from '../lib/verif-notation.mjs';
 
 const arg = (n, d = null) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 const dir = path.resolve(REPO_ROOT, arg('dir', 'results/v1.3'));
@@ -41,6 +42,10 @@ const BUILDS = arg('builds', 'WS 0308840=worldswitch/ws-0308840_,WS 2.8.0 (fd9b7
   .split(',').map((x) => { const [label, p] = x.split('='); const [conv, prefix] = p.split('/'); return { label, conv, prefix }; });
 const WORLDS = arg('worlds')?.split(',') ?? ['J01@1.1', 'J02@1.0', 'J03@1.0', 'J04@1.0', 'B01@1.0', 'B02@1.0', 'B03@1.0', ...(pdir ? ['R01@1.0'] : [])];
 const legacyOk = process.argv.includes('--legacy-unfingerprinted');
+// R117 (Q01, R116-01) : la voie HISTORIQUE (contrôles v1.3 seuls) n'est jamais choisie parce qu'une métadonnée manque — elle doit être DEMANDÉE
+// (`--historique`, ou `--legacy-unfingerprinted` qui la demande déjà) et la table produite est alors marquée « lecture historique », sans valeur de qualification.
+const historique = legacyOk || process.argv.includes('--historique');
+let lecturesHistoriques = 0;
 const expectScorer = arg('expect-scorer', 'current');
 const problems = [];
 const bad = (m) => problems.push(m);
@@ -88,6 +93,17 @@ function load(b, world) {
   if (!['j2b', 'b2j'].includes(dirn)) { bad(`${tag}: unexpected result folder ${d}`); return null; }
   let summary, raw;
   try { summary = JSON.parse(fs.readFileSync(path.join(base, d, 'summary.json'), 'utf8')); raw = fs.readFileSync(path.join(base, d, 'results.jsonl.gz')); } catch (e) { bad(`${tag}: unreadable result (${e.message})`); return null; }
+  // R116 (lot F, Q01/U10) : une notation au FORMAT COURANT (couverture interne, oracle observé) passe d'abord par le validateur commun — ensemble exact
+  // des assertions du registre, couverture, rattachement — exactement comme le comparatif courant. Avant : une cellule réduite à une ligne, résumé
+  // recompté, était acceptée ici (code 0). Les résultats HISTORIQUES (v1.3, sans ces champs) gardent les contrôles ci-dessous seuls.
+  // R117 (Q01) : est COURANTE toute notation qui porte un trait du format courant — métadonnées du résumé, empreinte du vérificateur actuel, ou lignes au
+  // format courant (identité des unités) ; retirer les métadonnées ne la fait plus passer par l'ancienne voie (avant : couverture_interne et java_oracle.game
+  // ôtés, la cellule amputée était acceptée).
+  let lignesCourantes = false; try { lignesCourantes = zlib.gunzipSync(raw).includes('"unites":'); } catch { /* illisible : refusé plus bas */ }
+  const courante = summary.couverture_interne !== undefined || !!summary.java_oracle?.game || summary.editions_detectees !== undefined || summary.lectures_impossibles !== undefined || (!!summary.scorer?.fingerprint && summary.scorer.fingerprint === scorerIdentity().fingerprint) || lignesCourantes;
+  if (courante) { const v = verifierNotation(path.join(base, d), { racine: REPO_ROOT }); for (const p of v.problemes) bad(`${tag}: notation courante refusée par le validateur commun — ${p}`); }
+  else if (!historique) bad(`${tag}: notation sans les métadonnées du format courant — le validateur historique n'est jamais choisi par omission (le demander : --historique ; lecture sans valeur de qualification)`);
+  else lecturesHistoriques++;
   // identity of what was graded
   if (summary.world !== world) bad(`${tag}: identity — summary is for world ${summary.world}`);
   if (summary.converter !== b.conv) bad(`${tag}: identity — summary is for converter ${summary.converter}`);
@@ -222,6 +238,8 @@ if (problems.length) {
 }
 const text = md.join('\n') + '\n';
 if (arg('md')) fs.writeFileSync(path.resolve(REPO_ROOT, arg('md')), text);
-if (arg('json')) fs.writeFileSync(path.resolve(REPO_ROOT, arg('json')), JSON.stringify(out, null, 1) + '\n');
+if (arg('json')) fs.writeFileSync(path.resolve(REPO_ROOT, arg('json')), JSON.stringify({ ...out, ...(lecturesHistoriques ? { lecture_historique: lecturesHistoriques, qualification: 'aucune' } : {}) }, null, 1) + '\n');
 process.stdout.write(text);
 if (dev) console.error("DEV TABLE — not an official MCCB table (no freeze lock).");
+// (R117, Q01) marquée hors du texte de la table, comme « DEV TABLE » : la table v1.3 publiée se reconstruit à l'octet près
+if (lecturesHistoriques) console.error(`LECTURE HISTORIQUE — ${lecturesHistoriques} résultat(s) lus par les seuls contrôles v1.3 (voie demandée) : aucune valeur de qualification actuelle.`);

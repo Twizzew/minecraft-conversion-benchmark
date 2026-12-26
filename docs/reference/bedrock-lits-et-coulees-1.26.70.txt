@@ -1,0 +1,5 @@
+Lits occupés et échéances de fluide, serveur officiel Bedrock 1.26.70.3, 26/12/2026
+Même monde Java converti deux fois, ouvert par le serveur, avec témoin (rapport : RAPPORT-chasse-erreurs-critiques-2026-12-26.md, D9 et D2).
+Lits : `occupied=true` recopié en `occupied_bit` 1, 0 villageois couché sur 8 la nuit suivante (le jeu ne libère pas le lit) ; `occupied_bit` 0, 8 sur 8.
+Coulées : bloc `flowing_water` ou `flowing_lava`, quatre coulées. Échéance au nom `water` / `lava` : 7 blocs coulés sur 21 ; échéance au nom du bloc : 21 sur 21 ; témoin natif : 21 sur 21.
+Non mesuré : échéance `flowing_*` posée sur un bloc `water` / `lava` (traitée de même : le jeu n'exécute pas une échéance au nom d'un autre bloc, mesuré avec des enclumes le 09/12/2026) ; lit de paille (même clé, même traitement).

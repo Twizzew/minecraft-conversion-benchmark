@@ -1,0 +1,34 @@
+Liste des biomes Bedrock et validation des identifiants numériques GeyserMC — serveur officiel, 06/12/2026 (audit O1)
+Serveur : Bedrock Dedicated Server 1.26.66.1 (_work-banc-mutations/bds), monde mccb-defauts.
+
+1. Liste : `biomes_bedrock` de bedrock-bds-refs.v1.json ne lisait que behavior_packs/vanilla (71 biomes). Les autres sont
+   définis dans vanilla_1.16 … vanilla_1.26.x. Liste refaite sur TOUS les packs vanilla* (89 biomes ;
+   tools/reference/build-bedrock-bds-refs.mjs corrigé). Ajoutés : basalt_deltas crimson_forest soulsand_valley
+   warped_forest dripstone_caves frozen_peaks grove jagged_peaks lush_caves meadow snowy_slopes stony_peaks deep_dark
+   mangrove_swamp cherry_grove pale_garden sulfur_caves dappled_forest. Tous les biomes Java de la table GeyserMC ont
+   désormais un équivalent, sauf the_void.
+
+2. Identifiants : `locate biome minecraft:<b>` (Nether : `execute in nether run …`), zone active autour du point, bloc posé
+   puis retiré dans le chunk (sans cela le serveur n'enregistre pas le chunk généré), puis lecture du Data3D (Nether : base 0)
+   (_work-banc-mutations/lire-biomes.mjs, biomes-positions-nouveaux.json, locate-nouveaux.txt).
+   biome            Data3D au point   GeyserMC
+   cherry_grove     192               192
+   mangrove_swamp   191               191
+   meadow           186               186
+   grove            185               185
+   snowy_slopes     184               184
+   jagged_peaks     182               182
+   frozen_peaks     183               183
+   stony_peaks      189               189
+   dripstone_caves  188               188
+   pale_garden      193               193
+   sulfur_caves     194               194
+   dappled_forest   195               195
+   crimson_forest   179               179
+   warped_forest    180               180
+   soulsand_valley  178               178 (Java soul_sand_valley)
+   basalt_deltas    181               181
+   lush_caves       5 au point exact ; colonne du chunk : {5: 4214, 16: 1807, 187: 123}   187
+   deep_dark        186 au point exact ; colonne du chunk : {186: 5029, 188: 754, 190: 361}  190
+   (biomes 3D : le point de `locate` tombe dans une cellule voisine ; l'identifiant GeyserMC est présent dans la colonne.)
+   => 18/18 concordants (avec les 15 du 05/12 : 33 identifiants vérifiés, 0 écart).

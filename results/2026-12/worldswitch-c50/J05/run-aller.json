@@ -1,0 +1,1041 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "J05_aller",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "java_to_bedrock",
+ "source": {
+  "ref": "source",
+  "file": "MCCB_J05_JAVA_26.3.zip",
+  "sha256": "9170fde88fbd7286782c3c3216ec0e23087b40ece3f41c2e511d934e1d6031d8",
+  "bytes": 1186933
+ },
+ "options": {
+  "targetVersion": "1.26.70",
+  "recoverUnlinked": true,
+  "locale": "en"
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:37:03.020Z",
+ "finished_at": "2026-12-26T17:37:06.635Z",
+ "duration_ms": 3615,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.mcworld",
+  "sha256": "b31764ecbd90305fc1eb0d649ec41eaff67ba452730d4c02de84ef7e96665bd5",
+  "bytes": 1610641,
+  "engine_filename": "MCCB_J05_bedrock.mcworld"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 1053876224,
+  "worker_memory_bytes": 64847872
+ },
+ "lab": {
+  "job_id": "464a1542-d1d4-44f6-ad93-3bca6a5f0dac",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 1451854,
+    "types": {
+     "b": {
+      "bed": 12,
+      "bell": 1,
+      "dirt": 725504,
+      "lava": 1,
+      "loom": 1,
+      "rail": 9,
+      "chest": 3,
+      "glass": 726,
+      "water": 1,
+      "barrel": 1,
+      "hopper": 4,
+      "piston": 1,
+      "bedrock": 362752,
+      "beehive": 1,
+      "lectern": 2,
+      "campfire": 3,
+      "composter": 1,
+      "gold_block": 2,
+      "lit_smoker": 2,
+      "golden_rail": 3,
+      "grass_block": 358110,
+      "lit_furnace": 3,
+      "sculk_sensor": 1,
+      "stone_bricks": 368,
+      "blast_furnace": 1,
+      "brewing_stand": 2,
+      "cyan_concrete": 371,
+      "lime_concrete": 368,
+      "redstone_lamp": 1,
+      "soul_campfire": 2,
+      "standing_sign": 31,
+      "redstone_block": 6,
+      "smithing_table": 1,
+      "orange_concrete": 371,
+      "purple_concrete": 371,
+      "yellow_concrete": 204,
+      "magenta_concrete": 477,
+      "lit_blast_furnace": 1,
+      "polished_andesite": 1042,
+      "polished_deepslate": 26,
+      "unpowered_repeater": 1,
+      "light_blue_concrete": 583,
+      "polished_blackstone": 483
+     },
+     "e": {
+      "cow": 6,
+      "tnt": 2,
+      "item": 4,
+      "arrow": 1,
+      "horse": 3,
+      "slime": 70,
+      "chicken": 3,
+      "minecart": 1,
+      "pillager": 3,
+      "villager": 6,
+      "vindicator": 2,
+      "falling_block": 2,
+      "experience_orb": 5,
+      "zombie_villager": 1
+     },
+     "o": {
+      "cod": 2,
+      "beef": 4,
+      "coal": 5,
+      "kelp": 1,
+      "sugar": 1,
+      "mutton": 1,
+      "potato": 3,
+      "potion": 6,
+      "rabbit": 2,
+      "salmon": 4,
+      "chicken": 3,
+      "diamond": 1,
+      "emerald": 1,
+      "porkchop": 2,
+      "raw_gold": 1,
+      "raw_iron": 4,
+      "nether_wart": 1,
+      "blaze_powder": 2,
+      "written_book": 1
+     }
+    },
+    "cadres": 0,
+    "cartes": 0,
+    "objets": 4,
+    "coffres": 4,
+    "machines": 13,
+    "panneaux": 31,
+    "bannieres": 0,
+    "commandes": 0,
+    "creatures": 94,
+    "vehicules": 1,
+    "villageois": 6,
+    "apprivoises": 0,
+    "autresBlocs": 10,
+    "objetsEnder": 0,
+    "objetsEntites": 13,
+    "objetsJoueurs": 2,
+    "objetsConteneurs": 45
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "java": "written"
+    },
+    "coverage": {
+     "cartes": 0,
+     "profils": 1,
+     "entities": 109,
+     "sections": 1421,
+     "conteneurs": 58,
+     "blockEntities": 58,
+     "objetsEntites": 109
+    },
+    "fidelity": {
+     "total": 1977,
+     "entries": [
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "aucune entité Bedrock correspondante",
+       "family": "creatures",
+       "subject": "minecraft:marker",
+       "category": "dropped",
+       "reasonId": "creatures.entity.dropped",
+       "consequence": "major"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "1 pending /schedule event(s) will not run in Bedrock (scheduled datapack functions are not converted; kept for a return to Java)",
+       "family": "commands",
+       "subject": "/schedule en attente",
+       "category": "dropped",
+       "reasonId": "commands.pack.functions:PACK_FUNCTIONS_NOT_CONVERTED",
+       "consequence": "functional",
+       "subjectCode": "PACK_FUNCTIONS_NOT_CONVERTED",
+       "subjectParams": {
+        "n": 1
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 3,
+       "detail": "Le monde Java désactive la génération des structures (`generate_structures`). Bedrock n'a pas ce réglage : les chunks générés APRÈS la conversion pourront contenir villages, temples et autres structures. Les chunks déjà convertis, eux, ne changent pas.",
+       "family": "structures",
+       "subject": "génération des structures désactivée",
+       "category": "dropped",
+       "reasonId": "structures.generic:STRUCTURE_GEN_DISABLED",
+       "consequence": "unknown",
+       "subjectCode": "STRUCTURE_GEN_DISABLED"
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 2,
+       "detail": "×2 : Bedrock n'a pas de multiplicateur de vitesse de fonte",
+       "family": "containers",
+       "subject": "minecraft:smoker.speed_multiplier",
+       "category": "dropped",
+       "reasonId": "dropped.block_entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "custom boss bars (/bossbar) have no Bedrock equivalent and are not shown in the converted world (kept for a return to Java)",
+       "family": "world",
+       "subject": "barres de boss",
+       "category": "dropped",
+       "reasonId": "dropped.world_data:BOSS_BARS_NOT_CONVERTED",
+       "consequence": "unknown",
+       "subjectCode": "BOSS_BARS_NOT_CONVERTED"
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 1,
+       "detail": "×2 : Bedrock n'a pas de multiplicateur de vitesse de fonte",
+       "family": "containers",
+       "subject": "minecraft:blast_furnace.speed_multiplier",
+       "category": "dropped",
+       "reasonId": "dropped.block_entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 1,
+       "detail": "type connu, mais champ source jamais lu par la traduction",
+       "family": "report",
+       "subject": "minecraft:sculk_sensor.listener",
+       "category": "dropped",
+       "reasonId": "probe.field_unread",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Soin en cours conservé, mais la durée restante repart du délai Bedrock (~100 s).",
+       "family": "creatures",
+       "subject": "minecraft:zombie_villager.ConversionTime",
+       "category": "approximated",
+       "reasonId": "approximated.entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "world_data",
+       "unit": "chunk",
+       "count": 1920,
+       "detail": "chunk en cours de génération côté Java (`minecraft:structure_starts`) : laissé à la génération de Bedrock",
+       "family": "terrain",
+       "subject": "chunks Java non terminés",
+       "category": "normalized",
+       "reasonId": "terrain.unfinished_chunks:CHUNK_UNDECORATED",
+       "variants": [
+        "chunk en cours de génération côté Java (`minecraft:biomes`) : laissé à la génération de Bedrock",
+        "chunk en cours de génération côté Java (`minecraft:terrain`) : laissé à la génération de Bedrock"
+       ],
+       "consequence": "minor",
+       "subjectCode": "CHUNK_UNDECORATED",
+       "subjectParams": {}
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 6,
+       "detail": "Champs Java sans equivalent Bedrock (CanPickUpLoot) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:villager : CanPickUpLoot",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:villager : CanPickUpLoot"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 5,
+       "detail": "Champs Java sans equivalent Bedrock (Count) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:experience_orb : Count",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:experience_orb : Count"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Java 26.x tient une horloge PAR DIMENSION et celle de minecraft:the_end diffère de l'Overworld. Bedrock 26.x a aussi des horloges nommées (`WorldClocks`), que WorldSwitch ne reprend pas encore : c'est l'heure de l'Overworld qui est reprise.",
+       "family": "world",
+       "subject": "horloge propre à une dimension",
+       "category": "dropped",
+       "reasonId": "world.setting:DIMENSION_CLOCK_OWN",
+       "consequence": "minor",
+       "subjectCode": "DIMENSION_CLOCK_OWN"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 3,
+       "detail": "Champs Java sans equivalent Bedrock (EggLayTime) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:chicken : EggLayTime",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:chicken : EggLayTime"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 3,
+       "detail": "Champs Java sans equivalent Bedrock (LeftHanded) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:slime : LeftHanded",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:slime : LeftHanded"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Le monde Java force le beau temps encore 1000000 tick(s) (`clearWeatherTime`). Bedrock n'a pas ce minuteur : la période est reportée sur ses minuteurs de pluie et d'orage, le temps reste clair aussi longtemps.",
+       "family": "world",
+       "subject": "minuteur de beau temps",
+       "category": "normalized",
+       "reasonId": "world.setting:CLEAR_WEATHER_TIMER",
+       "consequence": "minor",
+       "subjectCode": "CLEAR_WEATHER_TIMER"
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Java flat world generation options with no place in Bedrock's flat world settings: structures: strongholds, structures: villages. Chunks generated after the conversion follow Bedrock's flat generation instead; existing terrain and structures are unchanged.",
+       "family": "world",
+       "subject": "monde plat : options de génération",
+       "category": "dropped",
+       "reasonId": "world.setting:FLAT_GEN_OPTIONS",
+       "consequence": "minor",
+       "subjectCode": "FLAT_GEN_OPTIONS",
+       "subjectParams": {
+        "n": "structures: strongholds, structures: villages"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Java garde l'état du PROCHAIN marchand ambulant (prochain passage dans 21600 tick(s)). Bedrock a sa propre planification (clé `schedulerWT`), que WorldSwitch ne reprend pas encore : le compteur repart de zéro. Un marchand DÉJÀ dans le monde, lui, est bien converti.",
+       "family": "world",
+       "subject": "planification du marchand ambulant",
+       "category": "dropped",
+       "reasonId": "world.setting:WANDERING_TRADER_SCHEDULE",
+       "consequence": "minor",
+       "subjectCode": "WANDERING_TRADER_SCHEDULE"
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "2 suite(s) aléatoire(s) enregistrée(s). Java s'en sert pour que le butin d'un coffre non encore ouvert soit reproductible ; Bedrock tire le sien autrement. Le contenu déjà généré ne bouge pas — ce qui reste à tirer peut différer.",
+       "family": "world",
+       "subject": "suites aléatoires (butin déterministe)",
+       "category": "archived",
+       "reasonId": "world.setting:RANDOM_SEQUENCES",
+       "consequence": "minor",
+       "subjectCode": "RANDOM_SEQUENCES"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 2,
+       "detail": "Champs Java sans equivalent Bedrock (DropItem, HurtEntities, FallHurtAmount, FallHurtMax, CancelDrop) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:falling_block : DropItem, HurtEntities, FallHurtAmount, FallHurtMax, CancelDrop",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:falling_block : DropItem, HurtEntities, FallHurtAmount, FallHurtMax, CancelDrop"
+       }
+      },
+      {
+       "kind": "item_component",
+       "unit": "item_property",
+       "count": 2,
+       "detail": "apparence seule, sur minecraft:white_banner : sans effet côté Bedrock, conservé et restitué au retour Java",
+       "family": "items",
+       "subject": "minecraft:rarity",
+       "category": "cosmetic",
+       "reasonId": "cosmetic.item_component",
+       "consequence": "minor"
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 2,
+       "detail": "200 ticks : Bedrock redérive la durée de la recette (100)",
+       "family": "containers",
+       "subject": "minecraft:smoker.cooking_total_time",
+       "category": "normalized",
+       "reasonId": "normalized.block_entity",
+       "consequence": "minor"
+      },
+      {
+       "kind": "item_component",
+       "unit": "item_property",
+       "count": 2,
+       "detail": "apparence seule, sur minecraft:white_banner : sans effet côté Bedrock, conservé et restitué au retour Java",
+       "family": "items",
+       "subject": "minecraft:tooltip_display",
+       "category": "cosmetic",
+       "reasonId": "cosmetic.item_component",
+       "consequence": "minor"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Champs Java sans equivalent Bedrock (damage, crit, PierceLevel, SoundEvent, life, HasBeenShot, item) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:arrow : damage, crit, PierceLevel, SoundEvent, life, HasBeenShot, item",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:arrow : damage, crit, PierceLevel, SoundEvent, life, HasBeenShot, item"
+       }
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 1,
+       "detail": "200 ticks : Bedrock redérive la durée de la recette (100)",
+       "family": "containers",
+       "subject": "minecraft:blast_furnace.cooking_total_time",
+       "category": "normalized",
+       "reasonId": "normalized.block_entity",
+       "consequence": "minor"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Champs Java sans equivalent Bedrock (LeftHanded) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:pillager : LeftHanded",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:pillager : LeftHanded"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Champs Java sans equivalent Bedrock (drop_chances) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:vindicator : drop_chances",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:vindicator : drop_chances"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Champs Java sans equivalent Bedrock (Silent) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:zombie_villager : Silent",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:zombie_villager : Silent"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Champs Java sans equivalent Bedrock (VillagerDataFinalized) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:zombie_villager : VillagerDataFinalized",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:zombie_villager : VillagerDataFinalized"
+       }
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 28,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "dropped": 19,
+      "archived": 27,
+      "cosmetic": 4,
+      "normalized": 1926,
+      "approximated": 1
+     },
+     "byConsequence": {
+      "major": 1,
+      "minor": 1966,
+      "unknown": 9,
+      "functional": 1
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 1451854,
+      "etats": 0,
+      "subst": 0,
+      "retires": 0,
+      "sections": 34008
+     },
+     "ent": {
+      "d": 109,
+      "s": 110,
+      "aD": 0,
+      "aS": 0,
+      "cD": 94,
+      "cS": 94,
+      "mD": 0,
+      "mS": 0,
+      "mX": 0,
+      "nD": 0,
+      "nS": 0,
+      "tX": 0,
+      "mOk": 0,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 17,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 44,
+      "iP": 0,
+      "iR": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 45,
+      "pS": 45,
+      "uA": 0,
+      "uD": 45,
+      "uP": 0,
+      "uS": 45,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 1,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 2,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 2,
+      "pS": 2,
+      "uA": 0,
+      "uD": 2,
+      "uP": 0,
+      "uS": 2,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 0,
+      "enP": 0,
+      "enS": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 1
+    },
+    "commandObservations": 0
+   },
+   "fidelity": {
+    "total": 1977,
+    "impacts": [
+     {
+      "en": "Dropped — entity `minecraft:marker`",
+      "fr": "Supprimé — entité `minecraft:marker`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `pack functions not converted (1)`",
+      "fr": "Supprimé — donnée de monde `fonctions de pack non converties (1)`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `structure generation disabled` (×3)",
+      "fr": "Supprimé — donnée de monde `génération des structures désactivée` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — block entity `minecraft:smoker.speed_multiplier` (×2)",
+      "fr": "Supprimé — block entity `minecraft:smoker.speed_multiplier` (×2)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `/bossbar boss bars with no Bedrock equivalent`",
+      "fr": "Supprimé — donnée de monde `barres de boss /bossbar sans équivalent Bedrock`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — block entity `minecraft:blast_furnace.speed_multiplier`",
+      "fr": "Supprimé — block entity `minecraft:blast_furnace.speed_multiplier`",
+      "category": "dropped"
+     },
+     {
+      "en": "Approximated — entity `minecraft:zombie_villager.ConversionTime`",
+      "fr": "Approximé — entité `minecraft:zombie_villager.ConversionTime`",
+      "category": "approximated"
+     },
+     {
+      "en": "Dropped — world data `per-dimension clock` (×3)",
+      "fr": "Supprimé — donnée de monde `horloge propre à une dimension` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `flat world: generation options with no equivalent (structures: strongholds, structures: villages)` (×3)",
+      "fr": "Supprimé — donnée de monde `monde plat : options de génération sans équivalent (structures: strongholds, structures: villages)` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `wandering trader schedule` (×3)",
+      "fr": "Supprimé — donnée de monde `planification du marchand ambulant` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Normalized — world data `unfinished Java chunks` (×1920)",
+      "fr": "Normalisé — donnée de monde `chunks Java non terminés` (×1920)",
+      "category": "normalized"
+     },
+     {
+      "en": "Normalized — world data `clear-weather timer` (×3)",
+      "fr": "Normalisé — donnée de monde `minuteur de beau temps` (×3)",
+      "category": "normalized"
+     },
+     {
+      "en": "Normalized — block entity `minecraft:smoker.cooking_total_time` (×2)",
+      "fr": "Normalisé — block entity `minecraft:smoker.cooking_total_time` (×2)",
+      "category": "normalized"
+     },
+     {
+      "en": "Normalized — block entity `minecraft:blast_furnace.cooking_total_time`",
+      "fr": "Normalisé — block entity `minecraft:blast_furnace.cooking_total_time`",
+      "category": "normalized"
+     },
+     {
+      "en": "Archived — entity `minecraft:villager : CanPickUpLoot: fields with no equivalent` (×6)",
+      "fr": "Archivé — entité `minecraft:villager : CanPickUpLoot : champs sans équivalent` (×6)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:experience_orb : Count: fields with no equivalent` (×5)",
+      "fr": "Archivé — entité `minecraft:experience_orb : Count : champs sans équivalent` (×5)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:chicken : EggLayTime: fields with no equivalent` (×3)",
+      "fr": "Archivé — entité `minecraft:chicken : EggLayTime : champs sans équivalent` (×3)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:slime : LeftHanded: fields with no equivalent` (×3)",
+      "fr": "Archivé — entité `minecraft:slime : LeftHanded : champs sans équivalent` (×3)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — world data `random sequences (deterministic loot)` (×3)",
+      "fr": "Archivé — donnée de monde `suites aléatoires (butin déterministe)` (×3)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:falling_block : DropItem, HurtEntities, FallHurtAmount, FallHurtMax, CancelDrop: fields with no equivalent` (×2)",
+      "fr": "Archivé — entité `minecraft:falling_block : DropItem, HurtEntities, FallHurtAmount, FallHurtMax, CancelDrop : champs sans équivalent` (×2)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:arrow : damage, crit, PierceLevel, SoundEvent, life, HasBeenShot, item: fields with no equivalent`",
+      "fr": "Archivé — entité `minecraft:arrow : damage, crit, PierceLevel, SoundEvent, life, HasBeenShot, item : champs sans équivalent`",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:pillager : LeftHanded: fields with no equivalent`",
+      "fr": "Archivé — entité `minecraft:pillager : LeftHanded : champs sans équivalent`",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:vindicator : drop_chances: fields with no equivalent`",
+      "fr": "Archivé — entité `minecraft:vindicator : drop_chances : champs sans équivalent`",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:zombie_villager : Silent: fields with no equivalent`",
+      "fr": "Archivé — entité `minecraft:zombie_villager : Silent : champs sans équivalent`",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:zombie_villager : VillagerDataFinalized: fields with no equivalent`",
+      "fr": "Archivé — entité `minecraft:zombie_villager : VillagerDataFinalized : champs sans équivalent`",
+      "category": "archived"
+     },
+     {
+      "en": "Cosmetic — item property `minecraft:rarity` (×2)",
+      "fr": "Cosmétique — propriété d’objet `minecraft:rarity` (×2)",
+      "category": "cosmetic"
+     },
+     {
+      "en": "Cosmetic — item property `minecraft:tooltip_display` (×2)",
+      "fr": "Cosmétique — propriété d’objet `minecraft:tooltip_display` (×2)",
+      "category": "cosmetic"
+     }
+    ],
+    "detailed": 28,
+    "families": 28,
+    "truncated": 0,
+    "byCategory": {
+     "dropped": 19,
+     "archived": 27,
+     "cosmetic": 4,
+     "normalized": 1926,
+     "approximated": 1
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:36:00.094Z",
+    "bytes": 1601255,
+    "engine": "2.8.0",
+    "sha256": "620a0a777096d94ced4a6c1942e33b25b6e9daf98a92f9e5ed65a563b4ac551a",
+    "attempt": "1-w-26c35c4083fa-1-94740693-b29a-43ac-8023-1255e2e91082",
+    "reportSha256": "309e9540100dfc8a1f16ff212ef269ae05d362cc516c5c9fe1b3f8070840400e",
+    "structuresSha256": "e2b3d419ee4c3d85ea7715c1b06a96b0a60b0ff05302d51ef59f5eae0dbbfc76",
+    "constituantsSha256": "d4805b98b833925d5e82b9e6155eabacf68a0756645d50b76611894562994f3a"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "jtb",
+    "vide": true,
+    "état": "complet",
+    "familles": []
+   },
+   "sortiePubliee": {
+    "etag": "\"a50ceedd289e769944612e2dbfdd7451\"",
+    "bytes": 1601255,
+    "lastModified": "2026-12-21T15:36:00.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 51,
+  "analysis_ms": 1002,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "java",
+    "seed": "-6596066033873790854",
+    "lastPlayed": "1793473674079",
+    "time": "3083",
+    "dataVersion": 5023,
+    "chunks": 3337,
+    "regions": {
+     "overworld": {
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP///4D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D///8=",
+      "-1,0": "4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///+D////g////4P///8D///8A8P//AAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////H////z////9///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9/AAAAAAAAAAA=",
+      "1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAA=",
+      "1,0": "AQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAA="
+     }
+    },
+    "secondes": [
+     1793473673,
+     1793473449,
+     1793473448,
+     1793473674,
+     1793473450,
+     1793473533,
+     1793473524,
+     1793473609,
+     1793473576,
+     1793473574,
+     1793473522,
+     1793473471,
+     1793473520,
+     1793473527,
+     1793473529,
+     1793473535,
+     1793473581,
+     1793473573,
+     1793473554,
+     1793473571,
+     1793473572,
+     1793473668,
+     1793473521,
+     1793473470,
+     1793473474,
+     1793473499,
+     1793473519,
+     1793473523,
+     1793473543,
+     1793473552,
+     1793473582,
+     1793473629,
+     1793473647,
+     1793473667,
+     1793473669,
+     1793473633,
+     1793473642,
+     1793473634,
+     1793473636,
+     1793473583,
+     1793473584,
+     1793473585,
+     1793473597,
+     1793473526,
+     1793473577,
+     1793473578
+    ]
+   },
+   "detectedType": "Java",
+   "version": "Java 26.3",
+   "sizeBytes": 1186933,
+   "sizeFormatted": "1.1 Mo",
+   "uncompressedBytes": 14065124,
+   "chunkCount": 3353,
+   "levelName": "MCCB_J05",
+   "valid": true,
+   "gameMode": "creative",
+   "difficulty": "normal",
+   "spawn": "0, -60, 0",
+   "worldAgeTicks": 3083,
+   "worldRootPrefix": "J05",
+   "worldCount": 1,
+   "extractBytes": 14065124,
+   "players": [
+    {
+     "sourceId": "c7361fde-4983-4733-b2dc-3be58cc7762b",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "identifiers": [],
+     "profile": {
+      "items": 2,
+      "armor": 0,
+      "ender": 0,
+      "xpLevel": 2,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 5,
+       "mode": "creative"
+      },
+      "xpProgress": 0.636,
+      "slots": {
+       "inventory": [
+        {
+         "s": 0,
+         "id": "ominous_bottle",
+         "n": 1,
+         "j": 1
+        },
+        {
+         "s": 1,
+         "id": "netherite_sword",
+         "n": 1,
+         "j": 1
+        }
+       ],
+       "armor": [],
+       "offhand": [],
+       "ender": []
+      },
+      "pos": [
+       5,
+       -41,
+       1
+      ],
+      "nameHints": [],
+      "empty": false
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "playerLinkingSupported": true,
+   "terrainScan": {
+    "total": 3337,
+    "unreadable": 0,
+    "truncatedRegions": 0,
+    "complete": true
+   },
+   "terrainDimensions": {
+    "overworld": 3337,
+    "nether": 0,
+    "end": 0
+   }
+  },
+  "queue_to_done_ms": 5332,
+  "wall_s_worker_start_to_terminal": 5.529,
+  "converter": {
+   "memory_peak_bytes": 1053876224,
+   "cpu_usec": 10138722,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 1298475
+  },
+  "worker": {
+   "memory_peak_bytes": 64847872,
+   "cpu_usec": 825478,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

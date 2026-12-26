@@ -31,22 +31,58 @@ export function extractArchive(file, { expectSha256 } = {}) {
   }
   const dir = path.join(WORK_ROOT, 'extract', sha256);
   const done = path.join(dir, '.mccb-extracted');
+  // Audit r114 (I33) : un dossier déjà extrait n'est réutilisé que s'il est INTACT — même nombre de fichiers, mêmes tailles et,
+  // en contrôle complet (MCCB_VERIFIER_CACHE=1, imposé par une notation officielle), même empreinte de chaque fichier que celle
+  // relevée à l'extraction. Un cache altéré, partiel ou d'avant ce contrôle est refait à partir de l'archive authentifiée.
+  if (fs.existsSync(done) && !cacheIntact(dir, done)) fs.rmSync(dir, { recursive: true, force: true });
   if (!fs.existsSync(done)) {
     const tmp = `${dir}.tmp-${process.pid}`;
     fs.mkdirSync(tmp, { recursive: true });
     const zip = new AdmZip(file);
+    const releve = [];
     for (const e of zip.getEntries()) {
       const rel = e.entryName.replace(/\\/g, '/');
       if (rel.split('/').includes('..') || path.isAbsolute(rel)) throw new Error(`unsafe entry ${rel}`);
       const dest = path.join(tmp, rel);
       if (e.isDirectory) { fs.mkdirSync(dest, { recursive: true }); continue; }
       fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, e.getData());
+      const data = e.getData();
+      fs.writeFileSync(dest, data);
+      releve.push([rel, data.length, crypto.createHash('sha1').update(data).digest('hex')]);
     }
-    fs.writeFileSync(path.join(tmp, '.mccb-extracted'), JSON.stringify({ archive: path.basename(file), sha256 }) + '\n');
-    fs.renameSync(tmp, dir);
+    fs.writeFileSync(path.join(tmp, '.mccb-extracted'), JSON.stringify({ archive: path.basename(file), sha256, fichiers: releve }) + '\n');
+    poserCache(tmp, dir, () => cacheIntact(dir, done));
   }
   return { dir, sha256 };
+}
+
+/** Relevé d'un arbre : [[chemin, taille, sha1?]] (sans le marqueur). */
+export function releverArbre(dir, avecEmpreinte = true, exclus = new Set(['.mccb-extracted', '.mccb-cache.json'])) {
+  const out = [];
+  const marche = (d, rel) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r2 = rel ? `${rel}/${e.name}` : e.name; if (e.isDirectory()) marche(path.join(d, e.name), r2); else if (!exclus.has(r2)) { const p = path.join(d, e.name); out.push([r2, fs.statSync(p).size, ...(avecEmpreinte ? [crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex')] : [])]); } } };
+  marche(dir, '');
+  return out.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+}
+/** Le dossier correspond-il au relevé enregistré ? Tailles toujours ; empreintes si MCCB_VERIFIER_CACHE=1. */
+export function arbreConforme(dir, releve) {
+  if (!Array.isArray(releve)) return false;
+  const complet = process.env.MCCB_VERIFIER_CACHE === '1';
+  const vu = releverArbre(dir, complet), attendu = releve.slice().sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  if (vu.length !== attendu.length) return false;
+  return vu.every((x, i) => x[0] === attendu[i][0] && x[1] === attendu[i][1] && (!complet || x[2] === attendu[i][2]));
+}
+/**
+ * Met en place un dossier de cache préparé à part. Deux notations parallèles peuvent préparer le même (banc parallèle, 14/12/2026 : le second renommage
+ * échouait et sa mutation finissait en « erreur ») : si l'autre l'a déjà posé et qu'il est conforme, la copie en trop est jetée, rien n'est remplacé.
+ */
+export function poserCache(tmp, out, conforme) {
+  for (let i = 0; ; i++) {
+    if (fs.existsSync(out)) { if (conforme()) { fs.rmSync(tmp, { recursive: true, force: true }); return; } fs.rmSync(out, { recursive: true, force: true }); }
+    try { fs.renameSync(tmp, out); return; } catch (e) { if (i >= 20 || !['EPERM', 'EACCES', 'EBUSY', 'ENOTEMPTY', 'EEXIST'].includes(e.code)) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); }
+  }
+}
+function cacheIntact(dir, marqueur) {
+  try { return arbreConforme(dir, JSON.parse(fs.readFileSync(marqueur, 'utf8')).fichiers); } catch { return false; }
 }
 
 /** Directory that holds level.dat (the shallowest one). */

@@ -1,0 +1,18 @@
+== 1. sections (block_states) ==
+section écrite par le jeu : palette ["minecraft:stone","minecraft:air"], 256 longs, data[0] = 1229782938247303440
+palette de 2 entrées, indices complets (témoin) -> LU — blocs (0,0,0) ; (0,1,0) ; (15,15,15) = Block{minecraft:stone} ; Block{minecraft:air} ; Block{minecraft:air}
+palette de 1 entrée, sans indices (témoin) -> LU — blocs (0,0,0) ; (0,1,0) ; (15,15,15) = Block{minecraft:air} ; Block{minecraft:air} ; Block{minecraft:air}
+palette de 2 entrées, SANS indices -> REFUS — Missing values for non-zero storage
+palette de 2 entrées, tableau TROP COURT (16 longs) -> REFUS — Failed to read PalettedContainer: Invalid length given for storage, got: 16 but expected: 256
+palette de 2 entrées, tableau TROP LONG (300 longs) -> REFUS — Failed to read PalettedContainer: Invalid length given for storage, got: 300 but expected: 256
+palette de 2 entrées, indice HORS palette (5) -> LU — blocs (0,0,0) ; (0,1,0) ; (15,15,15) = Block{minecraft:stone} ; Block{minecraft:air} ; Block{minecraft:air}
+palette de 1 entrée, AVEC un tableau d'indices -> LU — blocs (0,0,0) ; (0,1,0) ; (15,15,15) = Block{minecraft:air} ; Block{minecraft:air} ; Block{minecraft:air}
+== 2. combat du dragon (champs absents) ==
+{} -> relu puis réécrit par le jeu : {dragon_killed:0b,needs_state_scanning:1b,previously_killed:0b,respawn_time:0}
+{dragon_killed:1b,previously_killed:1b} -> relu puis réécrit par le jeu : {dragon_killed:1b,needs_state_scanning:1b,previously_killed:1b,respawn_time:0}
+{dragon_killed:1b,previously_killed:1b,gateways:[3,7],exit_portal_location:[I;0,64,0]} -> relu puis réécrit par le jeu : {dragon_killed:1b,exit_portal_location:[I;0,64,0],gateways:[3,7],needs_state_scanning:1b,previously_killed:1b,respawn_time:0}
+{DragonKilled:1b,PreviouslyKilled:1b} -> relu puis réécrit par le jeu : {dragon_killed:0b,needs_state_scanning:1b,previously_killed:0b,respawn_time:0}
+== 3. chaîne NBT hors du plan de base ==
+U+1F600 -> 0a 00 00 08 00 01 78 00 06 ed a0 bd ed b8 80 00
+U+1F601 -> 0a 00 00 08 00 01 78 00 06 ed a0 bd ed b8 81 00
+U+0 -> 0a 00 00 08 00 01 78 00 02 c0 80 00

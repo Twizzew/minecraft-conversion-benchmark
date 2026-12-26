@@ -1,0 +1,4732 @@
+{
+ "schema": "mccb.results/1",
+ "world": "J02@2.0",
+ "world_class": "LAB",
+ "source_sha256": "998d1dda72edc12cba52da7ade9cad909dcc5bcba8e51df81086a7c9d31718e9",
+ "converter": "chunker-1.22.1",
+ "direct_run": "J02_aller",
+ "roundtrip_run": "J02_retour",
+ "direct_output_sha256": "b026a900bc91e83282ce4f4204fe15c534b06e1c4ce06c4348fecd093b298363",
+ "roundtrip_output_sha256": "5defab07b016a1b240e1642d6f4589e5cf05d8c1f9f31742b598db7a0a54512a",
+ "converter_build": {
+  "name": "Chunker",
+  "slug": "chunker",
+  "version": "1.22.1",
+  "release": "https://github.com/HiveGamesOSS/Chunker/releases/tag/1.22.1",
+  "tool_file": "chunker-cli-1.22.1.jar",
+  "tool_sha256": "a2af6655c4a1ba2e25d403b9371713e8272280ed6fc0583fe7a4a0dcd3e4d842",
+  "tool_origin": "app/chunker-cli-1.22.1.jar du paquet officiel chunker-cli-windows-x86.zip (GitHub, 19/12/2026)",
+  "runtime": "eclipse-temurin:25-jre, -XX:MaxRAMPercentage=75",
+  "formats": {
+   "java_to_bedrock": "BEDROCK_R26_70",
+   "bedrock_to_java": "JAVA_26_3"
+  },
+  "source_available": true,
+  "build": "docker image mccb-chunker:1.22.1 (sha256:640d25a237c7654d682fb8c4637ea2d14d231aded4fb41e5e941d3f6e6d52dcf)",
+  "command_template": "S=$(date +%s%N); java -XX:MaxRAMPercentage=75 -jar /opt/chunker-cli-1.22.1.jar -i /in -o /out -f BEDROCK_R26_70; E=$?; echo MCCB_MS=$(( ($(date +%s%N) - S) / 1000000 )) >&2; exit $E"
+ },
+ "direction": "java_to_bedrock",
+ "options": {},
+ "editions_detectees": {
+  "source": "java",
+  "direct": "bedrock",
+  "roundtrip": "java"
+ },
+ "lectures_impossibles": {
+  "direct": {
+   "nombre": 0,
+   "exemples": []
+  },
+  "roundtrip": {
+   "nombre": 0,
+   "exemples": []
+  }
+ },
+ "target_opens": {
+  "direct": true,
+  "direct_normalize": null,
+  "roundtrip": true,
+  "roundtrip_normalize": {
+   "tool": "MccbNormalize",
+   "minecraft_data_version": 5023,
+   "minecraft_version": "26.3",
+   "level_data_version_before": 5023,
+   "level_data_version_after": 5023,
+   "file_fix": "not required",
+   "world_opens": true,
+   "world_opens_scope": "file-fix + DataFixer accepted the world; NOT a full load by the game (units listed in errors were dropped)",
+   "generators": {
+    "minecraft:overworld": "minecraft:flat",
+    "minecraft:the_end": "minecraft:noise",
+    "minecraft:the_nether": "minecraft:noise"
+   },
+   "units": {
+    "block_entity_loaded": 26,
+    "chunk": 7945,
+    "entities": 21,
+    "level.dat": 1,
+    "player": 1,
+    "saved_data": 7
+   },
+   "legacy_paths_left": [],
+   "block_entities_dropped_by_game_load": [],
+   "block_entities_kept_as_stored": [],
+   "block_entities_loaded_with_problems": [],
+   "errors": []
+  }
+ },
+ "fixtures": {
+  "file": "fixtures/J02_2.0-r126.jsonl.gz",
+  "content_sha256": "7ffd441da6114b0a7840498fa5de455f13f7af05951276aad2f227bf6e70be10",
+  "file_sha256": "367725aedc8cc434632677ea2bd9706037b212ec2d12182d347ce2e073574102",
+  "built_from_source_sha256": "998d1dda72edc12cba52da7ade9cad909dcc5bcba8e51df81086a7c9d31718e9"
+ },
+ "results_file": {
+  "file": "results.jsonl.gz",
+  "sha256": "31711c52e1a67b0b66a1f9a3e88312376f0d2f49bafd18b82f8e0481d11e9833",
+  "subjects": 8530
+ },
+ "summary": [
+  {
+   "family": "block",
+   "aspect": "identity",
+   "level": "direct",
+   "counts": {
+    "PASS": 64,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block",
+   "aspect": "identity",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 64,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 64
+   }
+  },
+  {
+   "family": "block",
+   "aspect": "identity",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 64,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block",
+   "aspect": "state",
+   "level": "direct",
+   "counts": {
+    "PASS": 55,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block",
+   "aspect": "state",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 55,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 55
+   }
+  },
+  {
+   "family": "block",
+   "aspect": "state",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 55,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block",
+   "aspect": "variant",
+   "level": "direct",
+   "counts": {
+    "PASS": 16,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block",
+   "aspect": "variant",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 16,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 16
+   }
+  },
+  {
+   "family": "block",
+   "aspect": "variant",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 16,
+   "reasons": {
+    "roundtrip-judged-by-identity-or-block-entity-data": 16
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "added",
+   "level": "direct",
+   "counts": {
+    "PASS": 7531,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 123,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "added",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 7654,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 7654
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "added",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 7531,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 123,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "biomes",
+   "level": "direct",
+   "counts": {
+    "PASS": 158,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 7433,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 63,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "biomes",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 7654,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 7654
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "biomes",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 158,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 7496,
+   "reasons": {
+    "biome-without-bedrock-carrier": 7433,
+    "natural-content-in-incomplete-chunk": 63
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "ticks",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 7531,
+   "reasons": {
+    "scheduled-tick-cross-edition-equivalence-not-measured": 7531
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "ticks",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 7531,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 7531
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "ticks",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 7506,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 25,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "terrain",
+   "aspect": "blocks",
+   "level": "direct",
+   "counts": {
+    "PASS": 315,
+    "ADAPTED": 0,
+    "PARTIAL": 4,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 123,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "blocks",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 442,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 442
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "blocks",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 319,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 123,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "states",
+   "level": "direct",
+   "counts": {
+    "PASS": 310,
+    "ADAPTED": 0,
+    "PARTIAL": 9,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 123,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "states",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 442,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 442
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "states",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 282,
+    "ADAPTED": 0,
+    "PARTIAL": 37,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 123,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "water",
+   "level": "direct",
+   "counts": {
+    "PASS": 319,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 123,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "water",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 442,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 442
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "water",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 442,
+   "reasons": {
+    "waterlogged-judged-by-states": 319,
+    "natural-content-in-incomplete-chunk": 63,
+    "neighbour-decoration-pending": 60
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "generation",
+   "level": "direct",
+   "counts": {
+    "PASS": 319,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "terrain",
+   "aspect": "generation",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 319,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 319
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "generation",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 319,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "terrain",
+   "aspect": "hors_source",
+   "level": "direct",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "terrain",
+   "aspect": "hors_source",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 3,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 3
+   }
+  },
+  {
+   "family": "terrain",
+   "aspect": "hors_source",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "added",
+   "level": "direct",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "added",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 3,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 3
+   }
+  },
+  {
+   "family": "block_entity",
+   "aspect": "added",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "presence",
+   "level": "direct",
+   "counts": {
+    "PASS": 26,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "presence",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 26,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 26
+   }
+  },
+  {
+   "family": "block_entity",
+   "aspect": "presence",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 26,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "data",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 2,
+    "FAIL": 8,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 15,
+   "reasons": {
+    "cross-edition-properties-not-judgeable": 15
+   }
+  },
+  {
+   "family": "block_entity",
+   "aspect": "data",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 26,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 26
+   }
+  },
+  {
+   "family": "block_entity",
+   "aspect": "data",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 18,
+    "ADAPTED": 0,
+    "PARTIAL": 8,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "custom_name",
+   "level": "direct",
+   "counts": {
+    "PASS": 7,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "custom_name",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 7,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 7
+   }
+  },
+  {
+   "family": "block_entity",
+   "aspect": "custom_name",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 7,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "extra_items",
+   "level": "direct",
+   "counts": {
+    "PASS": 8,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "block_entity",
+   "aspect": "extra_items",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 8,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 8
+   }
+  },
+  {
+   "family": "block_entity",
+   "aspect": "extra_items",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 8,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "item_stack",
+   "aspect": "identity",
+   "level": "direct",
+   "counts": {
+    "PASS": 59,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "item_stack",
+   "aspect": "identity",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 59,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 59
+   }
+  },
+  {
+   "family": "item_stack",
+   "aspect": "identity",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 59,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "item_stack",
+   "aspect": "count",
+   "level": "direct",
+   "counts": {
+    "PASS": 59,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "item_stack",
+   "aspect": "count",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 59,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 59
+   }
+  },
+  {
+   "family": "item_stack",
+   "aspect": "count",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 59,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "item_stack",
+   "aspect": "component:minecraft:ominous_bottle_amplifier",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "item_stack",
+   "aspect": "component:minecraft:ominous_bottle_amplifier",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "item_stack",
+   "aspect": "component:minecraft:ominous_bottle_amplifier",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "roundtrip-judged-by-tag-aux-or-identity": 1
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "identity",
+   "level": "direct",
+   "counts": {
+    "PASS": 22,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 558,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 2
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "identity",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 582,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 582
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "identity",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 22,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 560,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "position",
+   "level": "direct",
+   "counts": {
+    "PASS": 18,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 545,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 15
+   },
+   "not_evaluated": 4,
+   "reasons": {
+    "cross-family-not-automated": 4
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "position",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 582,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 582
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "position",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 22,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 560,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "custom_name",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 544,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 15
+   },
+   "not_evaluated": 4,
+   "reasons": {
+    "cross-family-not-automated": 4
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "custom_name",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 563,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 563
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "custom_name",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 563,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "health",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 487,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 3
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "health",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 490,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 490
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "health",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 490,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "data",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 18,
+    "FAIL": 545,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 19,
+   "reasons": {
+    "no-mccb-v1.1-rule-for-this-property": 19
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "data",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 582,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 582
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "data",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 22,
+    "FAIL": 560,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "item_details",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 6,
+   "reasons": {
+    "entity-not-found-judged-by-identity": 6
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "item_details",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 6,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 6
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "item_details",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 6,
+   "reasons": {
+    "roundtrip-judged-by-data": 6
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "frame_item",
+   "level": "direct",
+   "counts": {
+    "PASS": 4,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "frame_item",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 4,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 4
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "frame_item",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 4,
+   "reasons": {
+    "roundtrip-judged-by-data": 4
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "baby",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 9,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "baby",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "baby",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 9,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "tamed",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 18,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "tamed",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 18,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 18
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "tamed",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 18,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "equipment",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 15,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 2
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "equipment",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 17,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 17
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "equipment",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 17,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "details",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 2
+   },
+   "not_evaluated": 28,
+   "reasons": {
+    "entity-not-found-judged-by-identity": 28
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "details",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 31,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 31
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "details",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 31,
+   "reasons": {
+    "roundtrip-judged-by-equipment-inventory": 31
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "inventory",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 14,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "inventory",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 14,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 14
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "inventory",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 14,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "trades",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 9,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "trades",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trades",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 9,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_uses",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "entity-not-found-judged-by-identity-and-trades": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_uses",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_uses",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "roundtrip-judged-by-data-Offers": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_max_uses",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "entity-not-found-judged-by-identity-and-trades": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_max_uses",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_max_uses",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "roundtrip-judged-by-data-Offers": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_xp",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "entity-not-found-judged-by-identity-and-trades": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_xp",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_xp",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "roundtrip-judged-by-data-Offers": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_reward_xp",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "entity-not-found-judged-by-identity-and-trades": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_reward_xp",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_reward_xp",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "roundtrip-judged-by-data-Offers": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_details",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "entity-not-found-judged-by-identity-and-trades": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_details",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "entity",
+   "aspect": "trade_details",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "roundtrip-judged-by-data-Offers": 9
+   }
+  },
+  {
+   "family": "entity_extra",
+   "aspect": "extra",
+   "level": "direct",
+   "counts": {
+    "PASS": 4,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "entity_extra",
+   "aspect": "extra",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 4,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 4
+   }
+  },
+  {
+   "family": "entity_extra",
+   "aspect": "extra",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 4,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "world",
+   "aspect": "opens",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "measured-at-behavior-level": 1
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "opens",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "no-bedrock-runtime-in-v1.1": 1
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "opens",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "world",
+   "aspect": "artefacts",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "world",
+   "aspect": "artefacts",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "artefacts",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "world",
+   "aspect": "value",
+   "level": "direct",
+   "counts": {
+    "PASS": 39,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 7,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 40
+   },
+   "not_evaluated": 6,
+   "reasons": {
+    "gamerule-different-unit": 2,
+    "no-mccb-v1.1-rule-for-this-property": 1,
+    "weather-counters-are-transient": 1,
+    "running-clock-judged-by-daylight-cycle-rule": 1,
+    "inhabited-time-has-no-proven-bedrock-carrier": 1
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "value",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 92,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 92
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "value",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 76,
+    "ADAPTED": 0,
+    "PARTIAL": 2,
+    "FAIL": 14,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "world",
+   "aspect": "biome",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "world",
+   "aspect": "biome",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "biome",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "flat-biome-judged-by-value-in-roundtrip": 1
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "crash",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "world",
+   "aspect": "crash",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "world",
+   "aspect": "crash",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 1
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "value",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 7,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 1
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "value",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 9
+   }
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "value",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 2,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 7,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "presence",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "presence",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "presence",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "display_name",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "display_name",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "scoreboard",
+   "aspect": "display_name",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "custom_dimension",
+   "aspect": "dimensions_ajoutees",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 1
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "custom_dimension",
+   "aspect": "dimensions_ajoutees",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "custom_dimension",
+   "aspect": "dimensions_ajoutees",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "position",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "position",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "position",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "dimension",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "dimension",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "dimension",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "game_mode",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "game_mode",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "game_mode",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "health",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "target-stores-no-value": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "health",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "health",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "food",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "target-stores-no-value": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "food",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "food",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "xp_level",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "xp_level",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "xp_level",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "inventory",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "inventory",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "inventory",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "ender_chest",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "ender_chest",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "ender_chest",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "armor",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "armor",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "armor",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "xp_progress",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "xp_progress",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "xp_progress",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "stats",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "stats",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "stats",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "advancements",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "advancements",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "advancements",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "spawn_point",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "spawn_point",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "spawn_point",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "persistent",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 1,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "persistent",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "persistent",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 1,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "tags",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "tags",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "tags",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "rotation",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "rotation",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "rotation",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "secondary",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "player-secondary-state-cross-edition-rule-not-automated": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "secondary",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "secondary",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "host_link",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "bedrock-host-record-judged-by-other-aspects": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "host_link",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "host_link",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "added_players",
+   "level": "direct",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "player",
+   "aspect": "added_players",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 1
+   }
+  },
+  {
+   "family": "player",
+   "aspect": "added_players",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 1,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "structure",
+   "aspect": "added_structures",
+   "level": "direct",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "structure",
+   "aspect": "added_structures",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 3,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 3
+   }
+  },
+  {
+   "family": "structure",
+   "aspect": "added_structures",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "structure",
+   "aspect": "generation_frontier",
+   "level": "direct",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 2,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 2
+   }
+  },
+  {
+   "family": "structure",
+   "aspect": "generation_frontier",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 5,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 5
+   }
+  },
+  {
+   "family": "structure",
+   "aspect": "generation_frontier",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 2,
+   "reasons": {
+    "natural-content-in-incomplete-chunk": 2
+   }
+  },
+  {
+   "family": "structure",
+   "aspect": "spawn_zone_extent",
+   "level": "direct",
+   "counts": {
+    "PASS": 6,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "structure",
+   "aspect": "spawn_zone_extent",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 6,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 6
+   }
+  },
+  {
+   "family": "structure",
+   "aspect": "spawn_zone_extent",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 6,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "structure",
+   "aspect": "spawn_zone",
+   "level": "direct",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "structure-judged-as-a-whole": 9
+   }
+  },
+  {
+   "family": "structure",
+   "aspect": "spawn_zone",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 10,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 10
+   }
+  },
+  {
+   "family": "structure",
+   "aspect": "spawn_zone",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 1,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 9,
+   "reasons": {
+    "structure-judged-as-a-whole": 9
+   }
+  },
+  {
+   "family": "donnees",
+   "aspect": "record",
+   "level": "direct",
+   "counts": {
+    "PASS": 3,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 0,
+   "reasons": {}
+  },
+  {
+   "family": "donnees",
+   "aspect": "record",
+   "level": "behavior",
+   "counts": {
+    "PASS": 0,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 3,
+   "reasons": {
+    "requires-in-game-runtime-not-automated-in-v1.1": 3
+   }
+  },
+  {
+   "family": "donnees",
+   "aspect": "record",
+   "level": "roundtrip",
+   "counts": {
+    "PASS": 2,
+    "ADAPTED": 0,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "UNSUPPORTED": 0,
+    "NOT_APPLICABLE": 0
+   },
+   "not_evaluated": 1,
+   "reasons": {
+    "roundtrip-judged-by-world-gamerules": 1
+   }
+  }
+ ],
+ "families": "toutes",
+ "couverture_interne": {
+  "block.identity.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 64,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block.identity.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 64,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block.state.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 55,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block.state.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 55,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block.variant.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 16,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block.variant.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 16,
+   "sujets_non_applicables": 0
+  },
+  "terrain.added.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 7531,
+   "sujets_non_evalues": 123,
+   "sujets_non_applicables": 0
+  },
+  "terrain.added.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 7531,
+   "sujets_non_evalues": 123,
+   "sujets_non_applicables": 0
+  },
+  "terrain.biomes.direct": {
+   "juges": 120320,
+   "non_juges": 0,
+   "sujets": 7591,
+   "sujets_non_evalues": 63,
+   "sujets_non_applicables": 0,
+   "incompatibles": 11417088
+  },
+  "terrain.biomes.roundtrip": {
+   "juges": 161792,
+   "non_juges": 11417088,
+   "sujets": 158,
+   "sujets_non_evalues": 7496,
+   "sujets_non_applicables": 0
+  },
+  "terrain.ticks.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 7531,
+   "sujets_non_applicables": 0
+  },
+  "terrain.ticks.roundtrip": {
+   "juges": 172,
+   "non_juges": 0,
+   "sujets": 7531,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "terrain.blocks.direct": {
+   "juges": 1728955,
+   "non_juges": 0,
+   "sujets": 319,
+   "sujets_non_evalues": 123,
+   "sujets_non_applicables": 0,
+   "incompatibles": 27
+  },
+  "terrain.blocks.roundtrip": {
+   "juges": 1728982,
+   "non_juges": 0,
+   "sujets": 319,
+   "sujets_non_evalues": 123,
+   "sujets_non_applicables": 0
+  },
+  "terrain.states.direct": {
+   "juges": 1728955,
+   "non_juges": 0,
+   "sujets": 319,
+   "sujets_non_evalues": 123,
+   "sujets_non_applicables": 0,
+   "proprietes_non_jugees": {
+    "infiniburn_bit": 1
+   }
+  },
+  "terrain.states.roundtrip": {
+   "juges": 1728982,
+   "non_juges": 0,
+   "sujets": 319,
+   "sujets_non_evalues": 123,
+   "sujets_non_applicables": 0
+  },
+  "terrain.water.direct": {
+   "juges": 1629362,
+   "non_juges": 0,
+   "sujets": 319,
+   "sujets_non_evalues": 123,
+   "sujets_non_applicables": 0
+  },
+  "terrain.water.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 442,
+   "sujets_non_applicables": 0
+  },
+  "terrain.generation.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 319,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "terrain.generation.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 319,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "terrain.hors_source.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 3,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "terrain.hors_source.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 3,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.added.direct": {
+   "juges": 26,
+   "non_juges": 21,
+   "sujets": 3,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.added.roundtrip": {
+   "juges": 26,
+   "non_juges": 0,
+   "sujets": 3,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.presence.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 26,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.presence.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 26,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.data.direct": {
+   "juges": 33,
+   "non_juges": 76,
+   "sujets": 11,
+   "sujets_non_evalues": 15,
+   "sujets_non_applicables": 0,
+   "incompatibles": 14
+  },
+  "block_entity.data.roundtrip": {
+   "juges": 107,
+   "non_juges": 0,
+   "sujets": 26,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.custom_name.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 7,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.custom_name.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 7,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.extra_items.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 8,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "block_entity.extra_items.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 8,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "item_stack.identity.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 59,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "item_stack.identity.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 59,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "item_stack.count.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 59,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "item_stack.count.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 59,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "item_stack.component:minecraft:ominous_bottle_amplifier.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "item_stack.component:minecraft:ominous_bottle_amplifier.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  },
+  "entity.identity.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 580,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 2
+  },
+  "entity.identity.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 582,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.position.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 563,
+   "sujets_non_evalues": 4,
+   "sujets_non_applicables": 15
+  },
+  "entity.position.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 582,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.custom_name.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 544,
+   "sujets_non_evalues": 4,
+   "sujets_non_applicables": 15
+  },
+  "entity.custom_name.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 563,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.health.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 487,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 3
+  },
+  "entity.health.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 490,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.data.direct": {
+   "juges": 72,
+   "non_juges": 54,
+   "sujets": 563,
+   "sujets_non_evalues": 19,
+   "sujets_non_applicables": 0
+  },
+  "entity.data.roundtrip": {
+   "juges": 156,
+   "non_juges": 0,
+   "sujets": 582,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.item_details.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 6,
+   "sujets_non_applicables": 0
+  },
+  "entity.item_details.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 6,
+   "sujets_non_applicables": 0
+  },
+  "entity.frame_item.direct": {
+   "juges": 12,
+   "non_juges": 0,
+   "sujets": 4,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.frame_item.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 4,
+   "sujets_non_applicables": 0
+  },
+  "entity.baby.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 9,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.baby.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 9,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.tamed.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 18,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.tamed.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 18,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.equipment.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 15,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 2
+  },
+  "entity.equipment.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 17,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.details.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 28,
+   "sujets_non_applicables": 2
+  },
+  "entity.details.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 31,
+   "sujets_non_applicables": 0
+  },
+  "entity.inventory.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 14,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.inventory.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 14,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.trades.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 9,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.trades.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 9,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_uses.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_uses.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_max_uses.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_max_uses.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_xp.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_xp.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_reward_xp.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_reward_xp.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_details.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity.trade_details.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "entity_extra.extra.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 4,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "entity_extra.extra.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 4,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "world.opens.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  },
+  "world.opens.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "world.artefacts.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "world.artefacts.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "world.value.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 46,
+   "sujets_non_evalues": 6,
+   "sujets_non_applicables": 40
+  },
+  "world.value.roundtrip": {
+   "juges": 258,
+   "non_juges": 0,
+   "sujets": 92,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "world.biome.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "world.biome.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  },
+  "world.crash.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "world.crash.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 1
+  },
+  "scoreboard.value.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 8,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 1
+  },
+  "scoreboard.value.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 9,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "scoreboard.presence.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "scoreboard.presence.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "scoreboard.display_name.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "scoreboard.display_name.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "custom_dimension.dimensions_ajoutees.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 1
+  },
+  "custom_dimension.dimensions_ajoutees.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.position.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.position.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.dimension.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.dimension.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.game_mode.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.game_mode.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.health.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  },
+  "player.health.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.food.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  },
+  "player.food.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.xp_level.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.xp_level.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.inventory.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.inventory.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.ender_chest.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.ender_chest.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.armor.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.armor.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.xp_progress.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.xp_progress.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.stats.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.stats.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.advancements.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.advancements.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.spawn_point.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.spawn_point.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.persistent.direct": {
+   "juges": 11,
+   "non_juges": 9,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.persistent.roundtrip": {
+   "juges": 13,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.tags.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.tags.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.rotation.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.rotation.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.secondary.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  },
+  "player.secondary.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.host_link.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 0,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  },
+  "player.host_link.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.added_players.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "player.added_players.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "structure.added_structures.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 3,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "structure.added_structures.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 3,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "structure.generation_frontier.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 3,
+   "sujets_non_evalues": 2,
+   "sujets_non_applicables": 0
+  },
+  "structure.generation_frontier.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 3,
+   "sujets_non_evalues": 2,
+   "sujets_non_applicables": 0
+  },
+  "structure.spawn_zone_extent.direct": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 6,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "structure.spawn_zone_extent.roundtrip": {
+   "juges": 0,
+   "non_juges": 0,
+   "sujets": 6,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "structure.spawn_zone.direct": {
+   "juges": 4350,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "structure.spawn_zone.roundtrip": {
+   "juges": 4350,
+   "non_juges": 0,
+   "sujets": 1,
+   "sujets_non_evalues": 9,
+   "sujets_non_applicables": 0
+  },
+  "donnees.record.direct": {
+   "juges": 3,
+   "non_juges": 1,
+   "sujets": 3,
+   "sujets_non_evalues": 0,
+   "sujets_non_applicables": 0
+  },
+  "donnees.record.roundtrip": {
+   "juges": 3,
+   "non_juges": 1,
+   "sujets": 2,
+   "sujets_non_evalues": 1,
+   "sujets_non_applicables": 0
+  }
+ },
+ "chaines_non_exactes": {
+  "documents": 0,
+  "chaines": 0
+ },
+ "cles_inconnues_du_jeu": {},
+ "normalisation": {
+  "direct_unites_ecartees": 0,
+  "roundtrip_unites_ecartees": 0,
+  "portee": "Java : migration de fichiers + DataFixer de Mojang (pas un chargement en jeu) ; Bedrock : lecture de la base"
+ },
+ "evaluated_with": {
+  "tools_version": "1.3.0",
+  "node": "v24.24.0"
+ },
+ "grading": {
+  "mode": "dev"
+ },
+ "java_oracle": {
+  "reports": {
+   "blocks_json_sha256": "7a0de8aaf7b04d00c40b8ffdc4cfe75184cff2e821d336a020573201867105a4",
+   "registries_json_sha256": "51f62d56f8bd0e9134ee88dd9226b64e9e56cf6a32377540d44291bf47ecdac6",
+   "commands_json_sha256": "776c67b0209b88fabc20cd609d9e9967e147194f1f6dc165daaf2972fa1eae6e"
+  },
+  "game": {
+   "jar_file": "26.3.jar",
+   "jar_sha256": "4508d006323f24fa02876310c192d739af56516eb259000ac50f0909a68c9a2d",
+   "manifest_sha256": "3d134ee4b2fcf6d85eb5703c1c896774cc3d5f8ee8df42f9597911f1d32aeaf4",
+   "classpath_sha256": "628d7e3da8585aa3fa56dd954945ca69f8799a76ef62b4ede907f20b8872884c",
+   "libraries": 74,
+   "library_problems": [],
+   "java_runtime": "openjdk version \"25.0.5.1\" 2026-11-17 LTS | OpenJDK Runtime Environment Microsoft-16142610 (build 25.0.5.1+2-LTS)",
+   "environnement": "b3190f4f4a426f45fd75f48a65605b807d1012af9681ee7b214c0962c9110086"
+  },
+  "mondes_normalises": {
+   "roundtrip": "b3190f4f4a426f45fd75f48a65605b807d1012af9681ee7b214c0962c9110086"
+  },
+  "authenticated": true,
+  "problems": []
+ },
+ "scorer": {
+  "fingerprint": "203b0ce21f30fe9b56d760fc0a4c24dd2d43097af5054447e5928696c18aea8d",
+  "files": {
+   "docs/reference/bedrock-aide-commandes-1.26.66.1.txt": "48be7e3fa71ab20c13fe79829eed452afe9d0974c21d2f821e8f895764f0a0eb",
+   "docs/reference/bedrock-attributs-defaut-bds.v1.json": "662971f8206838ff1f749b01ee26497060a00c6e8ac9f29c08456dc8f5b7f884",
+   "docs/reference/bedrock-bds-refs.v1.json": "c459057ab555a483a2086ab4f73deba93db272470a77d97f455754a3485cc75f",
+   "docs/reference/bedrock-biomes-complets-bds.txt": "502391e17f48e8726869c217df6d1696be13eb380cb91e26ba317db8e2a64cd5",
+   "docs/reference/bedrock-default-states.v1.json": "e0bba36bb6e9aedfc5343aaa449eb3b3b78b1537922df1830a8d81ab766c0c55",
+   "docs/reference/bedrock-etats-traduits-1.26.70.v1.json": "4c196f5ab8ce22f1800fd06f9683f20a5b2f6a76f16361ca3c3574b7495ee013",
+   "docs/reference/bedrock-finalized-data3d-bds.txt": "6afa9140d40add5220121e371a6429af434a8cb66397f856d7ecd881d3b86c3a",
+   "docs/reference/bedrock-omitted-defaults-bds.v1.json": "adede2292e36beced67c7c60ef74af68dc5ce7b46a3e8291e10c506e69c817e0",
+   "docs/reference/bedrock-structures-natives.v1.json": "87a82e2f8eec01a69fb238446e1f1b432d920b39790961c4f3965a29f8e822d0",
+   "docs/reference/bedrock-suspicious-hanging-bds.txt": "8b75111ddd0b0b550a173c1dc1534b08e644ce427c4ea01f317bab60e0209f99",
+   "docs/reference/bedrock-unknown-state-key-bds.txt": "34d98ffe52d24d62d142ae73eab83af0fa04110daf4dbed612155b526942652f",
+   "docs/reference/biome-names.v1.json": "536c50540060aa2839c293e67cc0a562a514c9dae1cef6802b19b6746065eaae",
+   "docs/reference/cles-du-jeu-bedrock-1.26.66.1.txt.gz": "060087369b27c4870f9883c7fe3ff7707c3b7ac33202b6739a6d11697be4f6b3",
+   "docs/reference/cles-du-jeu-java-26.3.txt.gz": "2a9430244d5e045b5bcf28361bfbeea01e500a8433f8fd4596a6b97530a5c627",
+   "docs/reference/cles-natives-par-type.v1.json": "b7060da701925e5a290c95786b2856f1a05c1ebc7f412d2aea8bc0fccbbe05cf",
+   "docs/reference/commandes-lues-bedrock-1.26.66.1.jsonl.gz": "7c1b3cbbfe5c0009ec93563d1d3c011b5da0434457b18913157bc146e0cf2f46",
+   "docs/reference/defauts-cle-absente.v1.json": "d857f1f4e6cba217a1a11a9090e8515a0bb2273e9284c6e4bc0d2fd57c5c39b1",
+   "docs/reference/etapes-rejouees-mesurees.v1.json": "fb5ee9614016076cc688ab42ee3d62b50a335971bc3b0a24dce55f51b6eb2ec5",
+   "docs/reference/geyser-mappings/biomes.json": "b6011a937a6470816d42faf4cbcd819e12ad1eb190e78c898ab8c5dfb07af6e6",
+   "docs/reference/geyser-mappings/blocks.nbt": "efc9305b53fc170dd153eb417e003a61f2b17f924592892726ecffc3dce58536",
+   "docs/reference/identity-equivalence.v1.json": "2e9c5456fa2f632dcd8581df65342bbe69c643b4a47e46189c11f4488d4fea46",
+   "docs/reference/impact-classes.v1.json": "38ee1e0ce74ad6b72ed1b344a8e7d5a3c46eec825ab1af33aaa3e93baa842f56",
+   "docs/reference/java-archetypes-cube-soufre-26.3.v1.json": "4dfe61396df96ee5ad84a860216999d230e8564945a479f081a6ddfced2748cb",
+   "docs/reference/java-attributs-defaut-26.3.v1.json": "2a84464a6e9f1547c656214858e4393b1abb3efc6c06f18c49aa814da406019a",
+   "docs/reference/java-chunk-pyramid-26.3.txt": "977274563d78f225778b46e7cacce7bcf764ee8a3abd0595e24c2352f9058d6e",
+   "docs/reference/java-connexions-26.3.v1.json": "4c98f733c42fdc68ef0c6fb1d4e2fb093f94d2aa0e96e2ba04ef7baf8504b22e",
+   "docs/reference/java-default-max-health.v1.json": "8d5c9aae38a39a65a129df41d08e35cd6c4ec20a3314a4857783a7e3375c9379",
+   "docs/reference/java-gamerule-defaults.v1.json": "21933ff46c06c769e67edf9e2c138e33169dee78b818d71eb684458f734d339f",
+   "docs/reference/java-map-colors.v1.json": "a7eb72ac6b70eb5fbf005c5886809a7208855878400c000014f823cd46cee349",
+   "docs/reference/java-unknown-property-26.3.txt": "14b5b29d767a53c92dd4e1a298354fcfd4768595606e348d3e1119807d573e56",
+   "docs/reference/tableaux-java-26.3.json": "0f50c8ad835f24d4cfd6ef80323a4522741ef9fdfec7828f9325db3b61dc559b",
+   "manifests/registres-courants.json": "d5719fd866deee290d82eb26b35e43bc72f03dddfa47e58945f6e1c67cfca0ea",
+   "manifests/worlds.json": "c0a37a6b4caa08943751655c1f5745276623bfdabd9f557127f672a13aa92b1f",
+   "tools/banc-mutations/justesse.mjs": "fc49678548d14ccffbc7d52c22f2abd897b6ef13bd9f4f581797f0fb34503a84",
+   "tools/families/block.mjs": "cba9ccafcd3705d9a7eac6fdf2ae14d75ae7b13d85e147f20aa18f0f34a714c1",
+   "tools/families/block_entity.mjs": "e541d85855c553058f4d6109d2ef4f024f620a5395dd463fbac9ae38d306455a",
+   "tools/families/custom_dimension.mjs": "16a0696337e01214037e30918b27d69b3aadf8eca729d2c633311994b07fbcc0",
+   "tools/families/donnees.mjs": "57ee1e066809eb113fce97a40b6a5507161d08679fd892b37da7b600e312e7fa",
+   "tools/families/entity.mjs": "9d27e8a4e1f221bc6388b6cb8fa71bf4720f2b1c59661c646b35b8f45cc9bd08",
+   "tools/families/entity_extra.mjs": "1a110cd550eccd41c959d83b77c942fa7edefed8c6f39e66bcd7e771b6bb4309",
+   "tools/families/index.mjs": "aa069926ab512e100ccdfaa5645beb6c381636f48c7b767722267fbdbc73742e",
+   "tools/families/item_stack.mjs": "c9811df6ef876f9c1f21e61fb919050d7a2a2bdc584b2442f26af5bb51aff993",
+   "tools/families/player.mjs": "6f39bd1b5983801778b9b2e541ee8e5ab88b336b37146a3dbadc176dfe5dd73f",
+   "tools/families/scoreboard.mjs": "47997e13da7162109088608cc4097977ce4854a6d5989a91473a904bf8498006",
+   "tools/families/structure.mjs": "3c9468629f3fe970fae35c3b68086291e86840acc3dab66f8e527d894a8c32e2",
+   "tools/families/terrain.mjs": "5f98caf480c57cc4f62ee9bfafdb7c57063c9cad706159fe9a1405eca29fb45c",
+   "tools/families/world.mjs": "055511dd238461216a527853a10f08ff944ccbdf294aa48b18155135d8eb3bb6",
+   "tools/fixtures/zones.mjs": "7623428bac3789ce9ef504a2c28151a6cba9bf2c654fcd003bce98f57dc908a7",
+   "tools/java/classpath.mjs": "6f350ec1c2c7d0531269933384008f04f303c594ce215823bfba2774fba32d0d",
+   "tools/java/src/GameRuleDefaults.java": "b3841e0be4575ea2e3d444c2489c7308a5bfbf8c14d056371111781b5876203d",
+   "tools/java/src/MccbMapColors.java": "01b0ff81cada7416746fcbc74e8e9c9e78f6fbf74419d359ec5a9f7cba25bc84",
+   "tools/java/src/MccbMaxHealth.java": "e3d6377e324ffab5fa3eef4d7d354e229fd043acd48c887b26a8c5239344b702",
+   "tools/java/src/MccbNormalize.java": "c025cb7310d4a45dc4e6e16d3487431fe7301f136009ac3465ae9e08b871ab31",
+   "tools/lib/accroche.mjs": "debacaefeecefd11e2b9da49ecdf8a3ba3e19dc4b01c7060681f0d3cb1ea680d",
+   "tools/lib/appariement.mjs": "6f4d51f33a85a73214d3b4b390a090faa4f2c0b458c7e4fa8a0031672e323673",
+   "tools/lib/archive.mjs": "e3cd5ffdfddb1e7fa2b2b026f820feb7a2aeb9af8b941a44def981b0ffd03509",
+   "tools/lib/arguments-commandes.mjs": "3df85f3401d2f7d72312bcb14273c38be16e6562b9cf05ff036d01761a8305d6",
+   "tools/lib/artefacts.mjs": "52a090a680a68042964c0e3dd5f498317688f7c25e9b2d5b760240ca3b88f982",
+   "tools/lib/attributs-espece.mjs": "3bb0924d39d89c34891ac3a082353491e53e5a9dcaceeda8c4b8540f34ed780c",
+   "tools/lib/bedrock/world.mjs": "1d0494f31c4b965dbe9c00004580910a547977d45a2da5757fd05a58b002f606",
+   "tools/lib/bloc-recree.mjs": "a9a6c4a5d951bddb37780ed2becae58d30d80f425232e433d495939af20f24ee",
+   "tools/lib/cartes.mjs": "0ff34e2f32099c71cb3a896a8428cdb5881e82ec3a06f9feaab56b4ed90399bd",
+   "tools/lib/cellule-npc.mjs": "4ea59a8bf92f215277a2547945ae30e0057309ed58c0327606164953ae191953",
+   "tools/lib/chest-pairs.mjs": "7fa56af5cc1a411bf851e2018084405f7aac09d0d4d6219094491089b8b4a5ba",
+   "tools/lib/cles-du-jeu.mjs": "686902d7112269b697666457d68ef90369fff3ec2ae7cdb40a87faaf67259c5d",
+   "tools/lib/commandes-lues.mjs": "faacec59a12aa74f9f7eb81d2e7edc824c560d8e0cb6f195679ee5a4994bcc71",
+   "tools/lib/commandes.mjs": "5ada6f1ad99cc089909358ecf29bd1a2475412fe02d9336ff2cbcdda2106b2b8",
+   "tools/lib/comportements.mjs": "19003cdcea193102691634478cddc9130696284a3476fc01bf4ed8503f329fae",
+   "tools/lib/connexions-java.mjs": "0801f2c3f92d951f22c08ef7b8711d2417d54e1998f135a3375e13e98ff9ff92",
+   "tools/lib/couverture.mjs": "cfc20e40cb407d85452cfc02f3ca115a52408e73492d7dd6db2960d015745151",
+   "tools/lib/cross-data.mjs": "f21f432df3453fbd90c194142a65130fdba27150025f276a6e4decc45d98ebd8",
+   "tools/lib/defauts-bedrock.mjs": "f45377d85127ff8831f04038f5d286999784950d5794c530c2c44cef639a204e",
+   "tools/lib/defauts-relus.mjs": "743fbe6826c6b076d8b1a9c40048890a1e2cdc7fe0569c6a2c27d93cc94534af",
+   "tools/lib/details-objet.mjs": "97f56bdfdbda8c58f37ca6dbc9f6ad0dc7e9efa9e03cbeb1689083fab4f99a67",
+   "tools/lib/donnees-java.mjs": "32695d565ef3fb5d560b22ffa982d08017cc422afd204ba0e0d3fba79a94c6ef",
+   "tools/lib/elements.mjs": "1e7c69586aad9876ed22ef7110ce6a6bf21ada195b5f90934efcb4d08be07239",
+   "tools/lib/etat-monde.mjs": "76599565f22777be90cabb1d0f5fd0d7c63f5059c82227316418186a7fb76ce5",
+   "tools/lib/etat-porte.mjs": "f8640a9d86b64b1edd7679f8d60b1d8ee1b08fa94b0e9d20ccf3170e9b98c4a7",
+   "tools/lib/etats-geyser.mjs": "662fbe9958048aee165c3660679795cc6c932a5d1dfc923a71a4e6080535b1a0",
+   "tools/lib/face-cadre.mjs": "6961f5e164094153c173e9867f812dfcb561846c843ebb608e947e92e91b5695",
+   "tools/lib/facts.mjs": "fc250205cce6297b1c6173bcdc761b7c1852a27b8c32f0eeb7f0d656813628f7",
+   "tools/lib/feuilles.mjs": "0f279ba23215e1da8f8e73d0102c3c7c9dcd5c94c1ce57c039eaf084f52f6f6b",
+   "tools/lib/fingerprint.mjs": "a10f1c26773169721a4193f121862e2d8abdaaf79e7b0eae949108dadc5d4c7f",
+   "tools/lib/fixtures-io.mjs": "be8e1b296a69c28a355c622e2396eb8b6568be2a5ec60c14779600efed1077c5",
+   "tools/lib/fonctions-bedrock.mjs": "6b67e553f9838239b3d0c3c1997269dbbc77df27f3a60713ccebbeaefc39b95b",
+   "tools/lib/freeze-ref.mjs": "96352ed7532d00e86caa617ab55bc21bb9cc7899bf35c261683ec12c4fa4d3ee",
+   "tools/lib/identity.mjs": "d6701c6b8c9634f0fb2bd7ae8ef436db2b573ec547c9dc52df6479ca9fa8eb03",
+   "tools/lib/java-oracle.mjs": "26cc63a8d663719a7dbd5703717ea1a4e620960dd7dc9a9baebd0fbaf185ec66",
+   "tools/lib/java/world.mjs": "9ca03691446b58cb6c2f9e6177b550c0d5305cff2fd89be07d1a8156fa6b28da",
+   "tools/lib/key-detail.mjs": "3bfb392c7766042ba3c08a4259a7235c5dd5ca2259ab1b9fc9b10e1b2be8b41b",
+   "tools/lib/marques-java.mjs": "aeae52cabc3b797f39fb5f10326c0da01f1c09869fb9ae3cfadc1a3ba017afb8",
+   "tools/lib/modele-commande.mjs": "4e0a6c602a1bf723c67a5f36b86a3803c4e6d15bdb34817658328df2b7a09045",
+   "tools/lib/nbt-fast.mjs": "659f850d89263d288ceabb3602998f5e17d27b6dbc1f2bb01c2ee77083f4c3f7",
+   "tools/lib/nbt.mjs": "18d67af632d66bdf7f72d8a040c77d8d88e10bc5e8fb0e4a4a95ab9e2d346587",
+   "tools/lib/noms-objets-bedrock.mjs": "a12da8c08fde22c39ddcb0a9ec621470392a8fc7ac31a491713f8098fbbbe70d",
+   "tools/lib/non-pris-en-charge.mjs": "f3522c2c9bb9e5f93efd88f75ccc343a6b25d9d25caa6d545d3293dcebd308e1",
+   "tools/lib/open.mjs": "341af53748af8fc59f5dc0fdac4a33f13e7cdd37299d9d200827277a2d5b7e5b",
+   "tools/lib/output-registry.mjs": "618e0af5297e114b8095e4eb8f9a6ce03fe8cf102e4a576f7ddc6be05f42dbb3",
+   "tools/lib/perimetre.mjs": "a15d94c0d50976a79941b490fcd4032a7c8ae5986e1be2d7d665986262af1501",
+   "tools/lib/pertes-commande.mjs": "a93ba4f48442db54b682f883b959ab53a240803850b1eca4567140457bb00783",
+   "tools/lib/porteurs-objet.mjs": "c3231217f8adee0ffac1f99751d4195827f1696e489f8bae6b003b442a5ed756",
+   "tools/lib/preuve.mjs": "b08dc8fa02ede59e8a0776cd110fe6d55cb7d6d598a60a01088fd7550369c74f",
+   "tools/lib/registry.mjs": "1a841c3f1ec265b4ffe55492db9390411564f47377b68802b1e2a6d04b7901d3",
+   "tools/lib/sans-solution.mjs": "324b549b2f415a426bb131cc88bc969561a2f2c7fceb12ab1acaba992ce2f85b",
+   "tools/lib/slots.mjs": "ff80d51dec2bc99d6f740765d5f49c471ee9c7673f117906319fd142faee766b",
+   "tools/lib/status.mjs": "3e385ed0622ad8ce0563061f65852a6cab331c81d5c03829501c0fda6b04df27",
+   "tools/lib/statut-chunk.mjs": "eaec01f11f9da223fde9dcf7fd9a0d9be5da64fe7a872c9afb01b7dbcc397be5",
+   "tools/lib/structures.mjs": "0f9849e603cf00a70a18537e37797d2efc6294c316621150fb336163b7893e1e",
+   "tools/lib/texte-flottant.mjs": "1b08091e40d5fc0fbb7acc5ac0a7ceecf837d2f72cc7afab4e27909462e302f6",
+   "tools/lib/unites.mjs": "e911d0fbfac4ac62417dd658b6d8ff2ec170c15aa8937a21d80314a60faae5fd",
+   "tools/lib/verif-notation.mjs": "23b5a6e7b872bf98fd6a1503ee52601052a53f5557ff6c9b91b66fd698461add",
+   "tools/lib/zero-prouve.mjs": "bdb008aa2c9a28df0f06f1aeff4f83ec025de40d43f5bc2b9511bcf5b6c8b157",
+   "tools/oracles/evaluate-suite.mjs": "f3759d5f9aca26016722da38434f4fcd28b5f614a17e51453078fabfd075ea69",
+   "tools/oracles/evaluate.mjs": "740a0891898e9f4c13cb802116856d172b123feb78aad168fb81870dd06a43ab",
+   "tools/oracles/target.mjs": "2c9f187b8e1e66190ae06dac7249aa81257661d96e04a46aab00de26571cbd69",
+   "tools/package-lock.json": "0d6b966656ba4fdbf61dc7f1ddfcee3eac11bb59d02c1e74c203dd2b005bf167",
+   "tools/package.json": "3bf8153c8f635c6bd624a54a9a492a58a9ae1bf29255a9d232936dad44a43ab9",
+   "tools/reference/AttributsDefautJava.java": "7a64f6fd8bb565394402a425113be8e851459b3ac3eb1892b209eb059681469b",
+   "tools/reference/Bambou.java": "5f53c9ff1d77d1f1354117b14eb1640874351ad0e5ab222e9bb40891783bc8b4",
+   "tools/reference/ConnexionsJava.java": "0a8c323e8d31342086e2d12b8a18c5cf95a051e69a5bf48e3eebf62c0fb0a32b",
+   "tools/reference/DefautsDonneesSauvegardees.java": "5a2f543d9a984bdf741f33dd2eb0655ee32f48cc37a456eebe735c18cce76b06",
+   "tools/reference/EtatJava.java": "5644fed74874919658509ae26eabc5badcd20271a3103f03e66291a5cae485ab",
+   "tools/reference/LireBytecode.java": "04bd44f33837a07c140b059a7d7815111c46349fcc5645ea92288e372281a2f5",
+   "tools/reference/PreuvesFG.java": "40c830a5b64fde4d35637ae5551abd021feda94b54e5fd447813f9e7a2a7ad41",
+   "tools/reference/PreuvesR114.java": "c4231b6d61de3b5c2c67464965b3b1833ea7c048faacf5c09f829e705d0c09d3",
+   "tools/reference/Pyramide.java": "128159c5a65218a8ac3db2c23afcb331a60b35183aec6d003ea413b7151b1d0a",
+   "tools/reference/bedrock-effect-ids.v1.json": "b7274cd518f3e355b3e7f52d1cc3bed9db99edbc493c37fb6344f31664299522",
+   "tools/reference/build-attributs-bds.mjs": "1023de954ba8c57666f39685f73c3a52de1752aecf7c6bb871992e92d02338e8",
+   "tools/reference/build-bedrock-bds-refs.mjs": "e215f509d6e0f8386eeba1f4dfd43751a48dd475c4b939296941ab930df94ceb",
+   "tools/reference/build-bedrock-default-states.mjs": "027cf4c31b625128f872cd87dbd2a9633beec416d2b07eb551f67bc54e5abac5",
+   "tools/reference/build-cles-du-jeu.mjs": "4ba3c0271aa4fa528a12721dedc4a740e0c294ccecf96989b68c5a1d0b1219e4",
+   "tools/reference/build-cles-natives.mjs": "795681c89f699e670f8d5ce041df07752b2d82ef80d0a0f661ea6c0ee158ec73",
+   "tools/reference/build-comportements-bds.mjs": "583f372d421f549750c06c62e037a6f77a4a64e89c90d91651b461786c1443b6",
+   "tools/reference/build-connexions-java.mjs": "7eb9080de33584e6ab4b4c5445a8aae15216f0aed5700d63b034f796dbd15c8c",
+   "tools/reference/build-identity.mjs": "ced3a054d2ad7685ff643bdb640d932a4522b82b14ffda12477a7dcfe8e28705",
+   "tools/reference/build-java-gamerule-defaults.mjs": "204b6a23e566847cae0661ba5ba54417975e829cfb8638ce6052050e86e877fc",
+   "tools/reference/gamerules.v1.mjs": "bf61c0616dc59af30ae7516d4c4f91af0867154c6b81af06e7ff92822d63417a",
+   "tools/reference/identity-rules.v1.mjs": "10f022c51e8e477a0aaeb567db9339dfbf7453cb6f5df586d7b26797a27751e1",
+   "tools/reference/j04-commandes-decisions.v1.json": "57875ff04c0d565ceb0dad39c984d1e5e0dd2bdb96009985cf792d323f7a690b",
+   "tools/reference/lire-commandes-bedrock.mjs": "b79478aef8f211a4ac50dcf199ae937f6507546de11793f6461d149558946ef3",
+   "tools/results/comparer-2026-11.mjs": "334825c2c759885e01c41d7b06096f0ebd4780672ed3363b016da38de5b0aaff",
+   "tools/results/impact-report.mjs": "76cc64cd3a036cb715caec072107dd4b25e08da4c55df546d44fa4a9cde1410f",
+   "tools/results/table-v13.mjs": "6e95cb39b3f0c7a909a4555c2f2b95e14da556a6cc2ddc200475fc77592ce06f"
+  }
+ },
+ "environnement_verdict": {},
+ "ruleset": {
+  "fingerprint": "b45871f60e4ee44a7fb45e2c8f087d01a0321e25e911f9312986675f53346972",
+  "files": {
+   "docs/fixture-rules.md": "a367c123fb5bb1e02de382bf56b18abbee6c57ce258fc90ea44d623566866490",
+   "docs/reference/bedrock-default-states.v1.json": "e0bba36bb6e9aedfc5343aaa449eb3b3b78b1537922df1830a8d81ab766c0c55",
+   "docs/reference/identity-equivalence.v1.json": "2e9c5456fa2f632dcd8581df65342bbe69c643b4a47e46189c11f4488d4fea46",
+   "docs/reference/java-gamerule-defaults.v1.json": "21933ff46c06c769e67edf9e2c138e33169dee78b818d71eb684458f734d339f",
+   "tools/reference/gamerules.v1.mjs": "bf61c0616dc59af30ae7516d4c4f91af0867154c6b81af06e7ff92822d63417a",
+   "tools/reference/identity-rules.v1.mjs": "10f022c51e8e477a0aaeb567db9339dfbf7453cb6f5df586d7b26797a27751e1"
+  }
+ }
+}

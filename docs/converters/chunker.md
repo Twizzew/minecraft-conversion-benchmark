@@ -1,5 +1,11 @@
 # Chunker in MCCB v1.1
 
+## MCCB 2026-12
+
+Release 1.22.1, https://github.com/HiveGamesOSS/Chunker/releases/tag/1.22.1, `chunker-cli-1.22.1.jar`, SHA-256
+`a2af6655c4a1ba2e25d403b9371713e8272280ed6fc0583fe7a4a0dcd3e4d842`. Output formats: Java → Bedrock `BEDROCK_R26_70`, Bedrock → Java
+`JAVA_26_3`. Same conditions as below. Run records: `results/2026-12/chunker-1.22.1/<WORLD>/run-*.json`.
+
 ## MCCB 2026-11
 
 | | |

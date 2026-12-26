@@ -1,0 +1,19 @@
+Attributs écrits dans une créature Bedrock (R128-85), serveur officiel 1.26.70.3, 24/12/2026.
+
+1. Valeurs natives : B01 à B03 et un monde de survie natif (111 226 entités, 89 types et âges) : une seule valeur par espèce, égale à la définition officielle, sauf
+   cheval, slime, cube de magma (tirage ou taille), enderman, panda (groupes), loup (attaque 3 ou 4), hoglin (recul 0 ou 0,6), petit noyé (0,25).
+
+2. Le jeu garde la vitesse et la portée écrites (sorties J02 de WorldSwitch et UMT relues après 413 ticks) ; il repose l'attaque.
+
+3. Vitesse, 55 s, trois créatures à la vitesse de l'espèce / trois à la valeur Java ; vitesse médiane en mouvement, en blocs par seconde :
+   vache 0,25 : 1,72 / 0,2 : 1,11        mouton 0,25 : 1,72 / 0,23 : 1,46      perroquet 0,4 : 1,70 / 0,2 : 0,97     cochon 0,25 : 2,6 / 0,1 : 0,43
+   tortue 0,1 : 0,43 / 0,25 : 2,66 (sol) chameau 0,09 : 1,39 / 0,9 : 58        chèvre 0,4 : 2,43 / 0,2 : 0,62        creeper 0,2 : 1,72 / 0,25 : 2,63
+   renifleur 0,09 : 0,35 / 0,1 : 0,43    ravageur 0,4 : 1,10 / 0,3 : 0,62      grenouille 0,1 : 0,43 / 1 : 6,7 à 13,9 zoglin 0,25 : 2,66 / 0,3 : 3,79
+   champimeuh 0,25 : 1,72 / 0,2 : 1,11   morue 0,1 : 0,98 / 0,7 : 6,5          saumon 0,12 : 1,41 / 0,7 : 7,4        poisson tropical 0,12 : 1,42 / 0,7 : 7,5
+   poisson-globe 0,13 : 1,80 / 0,7 : 7,6 gardien 0,12 : 1,94 / 0,5 : 3,9       nautile 0,15 : 1,6 / 1 : 5,4          nautile zombie 0,15 : 2,2 / 1,1 : 7,0
+   têtard 0,1 : 0,99 / 1 : 5,6           chauve-souris 0,1 : 4,5 / 0,7 : 21    ghast 0,03 : 3,8 / 0,7 : 19,9         ghast heureux 0,016 : 2,7 / 0,05 : 4,1
+   sans effet : calmar et calmar luisant (0,29 / 0,29), dauphin dans l'eau (2,17 / 2,17), vex (2,48 / 2,44), axolotl dans l'eau (3,8 / 3,8 ; au sol non mesuré).
+
+4. Portée de vue (`follow_range`), créatures d'une sortie chargées avec la valeur écrite ou celle de l'espèce, proie immobile, 3 essais par cas : pillard 32 / 64,
+   vindicateur 12 / 64, golem de fer 16 / 64, noyé 35 / 16, piglin 16 / 64, brute 12 / 64 : aucune différence (les distances sont celles des comportements,
+   `within_radius` et `max_dist`).

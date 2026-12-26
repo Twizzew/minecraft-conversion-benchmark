@@ -1,0 +1,26 @@
+Clé d'acteur ou de bloc-entité Bedrock ABSENTE : que lit le jeu ? — serveur officiel BDS 1.26.66.1, 08/12/2026 (audit r114, C19)
+Monde : source B02 (copies de travail _work-banc-mutations/bds/worlds/mccb-b02 et mccb-b02-temoin). Outil : _work-banc-mutations/defauts-acteurs.mjs
+(retirer | temoin, puis serveur lancé avec une zone de tick couvrant le monde, puis relire).
+
+Essai 1 — clés RETIRÉES : toute clé de premier niveau valant 0, "" ou [] est retirée de 61 acteurs et 52 blocs-entités (77 clés
+distinctes) ; le serveur charge le monde et réenregistre.
+  • réécrites à la valeur nulle par le jeu (défaut 0 prouvé) : Sitting, Tags, TradeTier, TradeExperience, canPickupItems, BreedCooldown,
+    InLove, HighTierCuredDiscount, LowTierCuredDiscount, NearbyCuredDiscount, NearbyCuredDiscountTimeStamp, Riches, Willing, ReactToBell,
+    IsInRaid, HomeDimensionId, GrowthPaused, HasExecuted, isCreative, mobEffects, player, auxValue, enchantFlame, enchantInfinity,
+    enchantPower, enchantPunch ; blocs-entités : BlockEntityVersion, Findable, Ringing, secondary ;
+  • restées absentes après réenregistrement (le jeu ne les écrit pas — voir l'essai 2) : Color, Color2, Variant, MarkVariant, SkinID,
+    Strength, StrengthMax, Chested, Saddled, Sheared, IsBaby, IsTamed, IsAngry, IsAutonomous, IsEating, IsGliding, IsGlobal,
+    IsIllagerCaptain, IsOrphaned, IsOutOfControl, IsPregnant, IsRoaring, IsScared, IsStunned, IsSwimming, IsTrusting, Invulnerable,
+    LootDropped, NaturalSpawn, ShowBottom, Surface, PortalCooldown, FallDistance, Dead, DeathTime, HurtTime, boundX/Y/Z, hasBoundOrigin ;
+  • réécrites AUTREMENT que nulles : OnGround → 1 (3 acteurs ; état physique, recalculé) ;
+    RewardPlayersOnFirstFounding → 1 (6 villageois sur 26 ; absente pour les 20 autres).
+
+Essai 2 — TÉMOIN, clés laissées à 0 (monde non modifié, même lancement) : le serveur réenregistre SANS les écrire les clés de la deuxième
+liste ci-dessus (Color, Variant, MarkVariant, IsBaby, IsTamed, Saddled, Sheared… : présentes à 0 avant, absentes après) ; il garde à 0
+celles de la première (Sitting, Tags, TradeTier…) et RewardPlayersOnFirstFounding (32 villageois, restée 0).
+  => pour ces clés, « 0 » est la valeur que le jeu ne sérialise pas : absente ≡ 0, prouvé par le jeu lui-même.
+
+Conclusion (table de gravité 1.18, `zero_lost_except`) : la règle « valeur nulle perdue = technique » est justifiée pour toutes les clés
+mesurées SAUF RewardPlayersOnFirstFounding (une valeur 0 perdue peut être relue 1 : le villageois redonne la récompense de fondation).
+Limites : mesuré sur les types d'acteurs de B02 (villageois, animaux de ferme, chat, perroquet, lama, happy_ghast, flèche, abeille…) ;
+un type absent de B02 n'est pas mesuré.

@@ -1,0 +1,1416 @@
+{
+ "schema": "mccb.bedrock-bds-refs/1",
+ "source": {
+  "serveur": "bds",
+  "entites": "behavior_packs/vanilla*/__brarchive/entities.brarchive (dernier pack)",
+  "commandes": "/help 1…45, triches activées",
+  "regles": "level.dat d’un monde neuf créé par le serveur"
+ },
+ "gamerule_defaults": {
+  "dodaylightcycle": 1,
+  "doweathercycle": 1,
+  "dotiledrops": 1,
+  "commandblockoutput": 1,
+  "commandblocksenabled": 1,
+  "drowningdamage": 1,
+  "doentitydrops": 1,
+  "falldamage": 1,
+  "firedamage": 1,
+  "freezedamage": 1,
+  "doimmediaterespawn": 0,
+  "keepinventory": 0,
+  "dolimitedcrafting": 0,
+  "domobloot": 1,
+  "mobgriefing": 1,
+  "naturalregeneration": 1,
+  "playerssleepingpercentage": 100,
+  "projectilescanbreakblocks": 1,
+  "pvp": 1,
+  "spawnradius": 10,
+  "sendcommandfeedback": 1,
+  "showdeathmessages": 1,
+  "domobspawning": 1,
+  "doinsomnia": 1,
+  "tntexplodes": 1,
+  "tntexplosiondropdecay": 0,
+  "randomtickspeed": 1,
+  "maxcommandchainlength": 65535,
+  "dofiretick": 1,
+  "playerwaypoints": 1,
+  "showcoordinates": 0,
+  "showdaysplayed": 0,
+  "recipesunlock": 1,
+  "respawnblocksexplode": 1,
+  "showtags": 1,
+  "showbordereffect": 1,
+  "functioncommandlimit": 10000,
+  "showrecipemessages": 1
+ },
+ "commandes": [
+  "aimassist",
+  "allowlist",
+  "alwaysday",
+  "camera",
+  "camerashake",
+  "changesetting",
+  "clear",
+  "clearspawnpoint",
+  "clone",
+  "connect",
+  "controlscheme",
+  "damage",
+  "daylock",
+  "deop",
+  "dialogue",
+  "difficulty",
+  "editor",
+  "effect",
+  "enchant",
+  "event",
+  "execute",
+  "fill",
+  "fog",
+  "function",
+  "gamemode",
+  "gamerule",
+  "gametest",
+  "give",
+  "help",
+  "hud",
+  "inputpermission",
+  "kick",
+  "kill",
+  "list",
+  "locate",
+  "loot",
+  "me",
+  "mobevent",
+  "msg",
+  "music",
+  "op",
+  "ops",
+  "packstack",
+  "particle",
+  "permission",
+  "place",
+  "playanimation",
+  "playsound",
+  "recipe",
+  "reload",
+  "reloadconfig",
+  "reloadpacketlimitconfig",
+  "replaceitem",
+  "ride",
+  "save",
+  "say",
+  "schedule",
+  "scoreboard",
+  "script",
+  "scriptevent",
+  "sendshowstoreoffer",
+  "serveridentity",
+  "setblock",
+  "setmaxplayers",
+  "setworldspawn",
+  "spawnpoint",
+  "spreadplayers",
+  "stop",
+  "stopsound",
+  "structure",
+  "summon",
+  "tag",
+  "teleport",
+  "tell",
+  "tellraw",
+  "testfor",
+  "testforblock",
+  "testforblocks",
+  "tickingarea",
+  "time",
+  "title",
+  "titleraw",
+  "toggledownfall",
+  "tp",
+  "transfer",
+  "w",
+  "weather",
+  "whitelist",
+  "wsserver",
+  "xp"
+ ],
+ "sante_par_defaut": {
+  "minecraft:armor_stand": {
+   "value": 6,
+   "max": 6
+  },
+  "minecraft:bat": {
+   "value": 6,
+   "max": 6
+  },
+  "minecraft:blaze": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:cave_spider": {
+   "value": 12,
+   "max": 12
+  },
+  "minecraft:chicken": {
+   "value": 4,
+   "max": 4
+  },
+  "minecraft:cow": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:creeper": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:dolphin": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:drowned": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:elder_guardian": {
+   "value": 80,
+   "max": 80
+  },
+  "minecraft:ender_crystal": {
+   "value": 1,
+   "max": 1
+  },
+  "minecraft:ender_dragon": {
+   "value": 200,
+   "max": 200
+  },
+  "minecraft:enderman": {
+   "value": 40,
+   "max": 40
+  },
+  "minecraft:endermite": {
+   "value": 8,
+   "max": 8
+  },
+  "minecraft:evocation_illager": {
+   "value": 24,
+   "max": 24
+  },
+  "minecraft:cod": {
+   "value": 3,
+   "max": 3
+  },
+  "minecraft:fox": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:ghast": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:guardian": {
+   "value": 30,
+   "max": 30
+  },
+  "minecraft:husk": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:iron_golem": {
+   "value": 100,
+   "max": 100
+  },
+  "minecraft:mooshroom": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:ocelot": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:panda": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:parrot": {
+   "value": 6,
+   "max": 6
+  },
+  "minecraft:phantom": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:pig": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:pillager": {
+   "value": 24,
+   "max": 24
+  },
+  "minecraft:polar_bear": {
+   "value": 30,
+   "max": 30
+  },
+  "minecraft:pufferfish": {
+   "value": 3,
+   "max": 3
+  },
+  "minecraft:rabbit": {
+   "value": 3,
+   "max": 3
+  },
+  "minecraft:ravager": {
+   "value": 100,
+   "max": 100
+  },
+  "minecraft:salmon": {
+   "value": 3,
+   "max": 3
+  },
+  "minecraft:sheep": {
+   "value": 8,
+   "max": 8
+  },
+  "minecraft:shulker": {
+   "value": 30,
+   "max": 30
+  },
+  "minecraft:silverfish": {
+   "value": 8,
+   "max": 8
+  },
+  "minecraft:skeleton": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:skeleton_horse": {
+   "value": 15,
+   "max": 15
+  },
+  "minecraft:snow_golem": {
+   "value": 4,
+   "max": 4
+  },
+  "minecraft:spider": {
+   "value": 16,
+   "max": 16
+  },
+  "minecraft:squid": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:stray": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:tripod_camera": {
+   "value": 4,
+   "max": 4
+  },
+  "minecraft:tropicalfish": {
+   "value": 3,
+   "max": 3
+  },
+  "minecraft:turtle": {
+   "value": 30,
+   "max": 30
+  },
+  "minecraft:vex": {
+   "value": 14,
+   "max": 14
+  },
+  "minecraft:villager": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:villager_v2": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:vindicator": {
+   "value": 24,
+   "max": 24
+  },
+  "minecraft:wandering_trader": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:witch": {
+   "value": 26,
+   "max": 26
+  },
+  "minecraft:wither": {
+   "value": 600,
+   "max": 600
+  },
+  "minecraft:wither_skeleton": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:wolf": {
+   "value": 8,
+   "max": 8
+  },
+  "minecraft:zombie": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:zombie_horse": {
+   "value": 25,
+   "max": 25
+  },
+  "minecraft:zombie_pigman": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:zombie_villager": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:zombie_villager_v2": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:bee": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:hoglin": {
+   "value": 40,
+   "max": 40
+  },
+  "minecraft:piglin": {
+   "value": 16,
+   "max": 16
+  },
+  "minecraft:piglin_brute": {
+   "value": 50,
+   "max": 50
+  },
+  "minecraft:strider": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:xp_orb": {
+   "value": 5,
+   "max": 5
+  },
+  "minecraft:zoglin": {
+   "value": 40,
+   "max": 40
+  },
+  "minecraft:axolotl": {
+   "value": 14,
+   "max": 14
+  },
+  "minecraft:glow_squid": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:goat": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:allay": {
+   "value": 20,
+   "max": 20
+  },
+  "minecraft:frog": {
+   "value": 10,
+   "max": 10
+  },
+  "minecraft:tadpole": {
+   "value": 6,
+   "max": 6
+  },
+  "minecraft:warden": {
+   "value": 500,
+   "max": 500
+  },
+  "minecraft:camel": {
+   "value": 32,
+   "max": 32
+  },
+  "minecraft:sniffer": {
+   "value": 14,
+   "max": 14
+  },
+  "minecraft:armadillo": {
+   "value": 12,
+   "max": 12
+  },
+  "minecraft:bogged": {
+   "value": 16,
+   "max": 16
+  },
+  "minecraft:breeze": {
+   "value": 30,
+   "max": 30
+  },
+  "minecraft:creaking": {
+   "value": 1,
+   "max": 1
+  },
+  "minecraft:copper_golem": {
+   "value": 12,
+   "max": 12
+  },
+  "minecraft:camel_husk": {
+   "value": 32,
+   "max": 32
+  },
+  "minecraft:nautilus": {
+   "value": 15,
+   "max": 15
+  },
+  "minecraft:parched": {
+   "value": 16,
+   "max": 16
+  },
+  "minecraft:zombie_nautilus": {
+   "value": 15,
+   "max": 15
+  },
+  "minecraft:happy_ghast": {
+   "value": 20,
+   "max": 20,
+   "groupes": [
+    "minecraft:baby",
+    "minecraft:adult"
+   ]
+  }
+ },
+ "sante_plage": {
+  "minecraft:donkey": {
+   "min": 15,
+   "max": 30
+  },
+  "minecraft:horse": {
+   "min": 15,
+   "max": 30
+  },
+  "minecraft:llama": {
+   "min": 15,
+   "max": 30
+  },
+  "minecraft:mule": {
+   "min": 15,
+   "max": 30
+  },
+  "minecraft:trader_llama": {
+   "min": 15,
+   "max": 30
+  }
+ },
+ "porte_armure_poses": {
+  "0": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "leftarm": [
+    -10,
+    0,
+    -10
+   ],
+   "leftleg": [
+    -1,
+    0,
+    -1
+   ],
+   "rightarm": [
+    -15,
+    0,
+    10
+   ],
+   "rightleg": [
+    1,
+    0,
+    1
+   ]
+  },
+  "1": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "leftarm": [
+    0,
+    0,
+    0
+   ],
+   "leftleg": [
+    0,
+    0,
+    0
+   ],
+   "rightarm": [
+    0,
+    0,
+    0
+   ],
+   "rightleg": [
+    0,
+    0,
+    0
+   ]
+  },
+  "2": {
+   "body": [
+    0,
+    0,
+    2
+   ],
+   "head": [
+    15,
+    0,
+    0
+   ],
+   "leftarm": [
+    -30,
+    15,
+    15
+   ],
+   "leftleg": [
+    -1,
+    0,
+    -1
+   ],
+   "rightarm": [
+    -60,
+    -20,
+    -10
+   ],
+   "rightleg": [
+    1,
+    0,
+    1
+   ]
+  },
+  "3": {
+   "body": [
+    0,
+    0,
+    2
+   ],
+   "head": [
+    -5,
+    0,
+    0
+   ],
+   "leftarm": [
+    10,
+    0,
+    -5
+   ],
+   "leftleg": [
+    -3,
+    -3,
+    -3
+   ],
+   "rightarm": [
+    -60,
+    20,
+    -10
+   ],
+   "rightleg": [
+    3,
+    3,
+    3
+   ]
+  },
+  "4": {
+   "body": [
+    0,
+    0,
+    -2
+   ],
+   "head": [
+    -15,
+    0,
+    0
+   ],
+   "leftarm": [
+    20,
+    0,
+    -10
+   ],
+   "leftleg": [
+    5,
+    -3,
+    -3
+   ],
+   "rightarm": [
+    -110,
+    50,
+    0
+   ],
+   "rightleg": [
+    -5,
+    3,
+    3
+   ]
+  },
+  "5": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    -15,
+    0,
+    0
+   ],
+   "leftarm": [
+    -110,
+    35,
+    0
+   ],
+   "leftleg": [
+    5,
+    -3,
+    -3
+   ],
+   "rightarm": [
+    -110,
+    -35,
+    0
+   ],
+   "rightleg": [
+    -5,
+    3,
+    3
+   ]
+  },
+  "6": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    -15,
+    0,
+    0
+   ],
+   "leftarm": [
+    -110,
+    -35,
+    0
+   ],
+   "leftleg": [
+    5,
+    -3,
+    -3
+   ],
+   "rightarm": [
+    -110,
+    35,
+    0
+   ],
+   "rightleg": [
+    -5,
+    3,
+    3
+   ]
+  },
+  "7": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "leftarm": [
+    10,
+    0,
+    -5
+   ],
+   "leftleg": [
+    -1,
+    0,
+    -1
+   ],
+   "rightarm": [
+    -70,
+    -40,
+    0
+   ],
+   "rightleg": [
+    1,
+    0,
+    1
+   ]
+  },
+  "8": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    16,
+    20,
+    0
+   ],
+   "leftarm": [
+    4,
+    8,
+    237
+   ],
+   "leftleg": [
+    -14,
+    -18,
+    -16
+   ],
+   "rightarm": [
+    246,
+    0,
+    89
+   ],
+   "rightleg": [
+    8,
+    20,
+    4
+   ]
+  },
+  "9": {
+   "body": [
+    0,
+    0,
+    0
+   ],
+   "head": [
+    -10,
+    0,
+    -5
+   ],
+   "leftarm": [
+    -105,
+    0,
+    0
+   ],
+   "leftleg": [
+    7,
+    0,
+    0
+   ],
+   "rightarm": [
+    -100,
+    0,
+    0
+   ],
+   "rightleg": [
+    -46,
+    0,
+    0
+   ]
+  },
+  "10": {
+   "body": [
+    0,
+    22,
+    0
+   ],
+   "head": [
+    -5,
+    18,
+    0
+   ],
+   "leftarm": [
+    8,
+    0,
+    -114
+   ],
+   "leftleg": [
+    -111,
+    55,
+    0
+   ],
+   "rightarm": [
+    0,
+    84,
+    111
+   ],
+   "rightleg": [
+    0,
+    23,
+    -13
+   ]
+  },
+  "11": {
+   "body": [
+    0,
+    -18,
+    0
+   ],
+   "head": [
+    -10,
+    -20,
+    0
+   ],
+   "leftarm": [
+    0,
+    0,
+    -112
+   ],
+   "leftleg": [
+    0,
+    0,
+    13
+   ],
+   "rightarm": [
+    8,
+    90,
+    111
+   ],
+   "rightleg": [
+    -119,
+    -42,
+    0
+   ]
+  },
+  "12": {
+   "body": [
+    0,
+    8,
+    0
+   ],
+   "head": [
+    -4,
+    67,
+    0
+   ],
+   "leftarm": [
+    16,
+    32,
+    -8
+   ],
+   "leftleg": [
+    0,
+    -75,
+    -8
+   ],
+   "rightarm": [
+    -99,
+    63,
+    0
+   ],
+   "rightleg": [
+    4,
+    63,
+    8
+   ]
+  }
+ },
+ "biomes_ids": {
+  "minecraft:bamboo_jungle": 48,
+  "minecraft:extreme_hills_mutated": 131,
+  "minecraft:forest": 4,
+  "minecraft:frozen_ocean": 46,
+  "minecraft:frozen_river": 11,
+  "minecraft:ice_plains": 12,
+  "minecraft:jungle": 21,
+  "minecraft:mega_taiga": 32,
+  "minecraft:mesa_bryce": 165,
+  "minecraft:mesa_plateau_stone": 38,
+  "minecraft:ocean": 0,
+  "minecraft:roofed_forest": 29,
+  "minecraft:stone_beach": 25,
+  "minecraft:swampland": 6,
+  "minecraft:taiga": 5
+ },
+ "biomes_bedrock": [
+  "minecraft:bamboo_jungle",
+  "minecraft:bamboo_jungle_hills",
+  "minecraft:basalt_deltas",
+  "minecraft:beach",
+  "minecraft:birch_forest",
+  "minecraft:birch_forest_hills",
+  "minecraft:birch_forest_hills_mutated",
+  "minecraft:birch_forest_mutated",
+  "minecraft:cherry_grove",
+  "minecraft:cold_beach",
+  "minecraft:cold_ocean",
+  "minecraft:cold_taiga",
+  "minecraft:cold_taiga_hills",
+  "minecraft:cold_taiga_mutated",
+  "minecraft:crimson_forest",
+  "minecraft:dappled_forest",
+  "minecraft:deep_cold_ocean",
+  "minecraft:deep_dark",
+  "minecraft:deep_frozen_ocean",
+  "minecraft:deep_lukewarm_ocean",
+  "minecraft:deep_ocean",
+  "minecraft:deep_warm_ocean",
+  "minecraft:desert",
+  "minecraft:desert_hills",
+  "minecraft:desert_mutated",
+  "minecraft:dripstone_caves",
+  "minecraft:extreme_hills",
+  "minecraft:extreme_hills_edge",
+  "minecraft:extreme_hills_mutated",
+  "minecraft:extreme_hills_plus_trees",
+  "minecraft:extreme_hills_plus_trees_mutated",
+  "minecraft:flower_forest",
+  "minecraft:forest",
+  "minecraft:forest_hills",
+  "minecraft:frozen_ocean",
+  "minecraft:frozen_peaks",
+  "minecraft:frozen_river",
+  "minecraft:grove",
+  "minecraft:hell",
+  "minecraft:ice_mountains",
+  "minecraft:ice_plains",
+  "minecraft:ice_plains_spikes",
+  "minecraft:jagged_peaks",
+  "minecraft:jungle",
+  "minecraft:jungle_edge",
+  "minecraft:jungle_edge_mutated",
+  "minecraft:jungle_hills",
+  "minecraft:jungle_mutated",
+  "minecraft:legacy_frozen_ocean",
+  "minecraft:lukewarm_ocean",
+  "minecraft:lush_caves",
+  "minecraft:mangrove_swamp",
+  "minecraft:meadow",
+  "minecraft:mega_taiga",
+  "minecraft:mega_taiga_hills",
+  "minecraft:mesa",
+  "minecraft:mesa_bryce",
+  "minecraft:mesa_plateau",
+  "minecraft:mesa_plateau_mutated",
+  "minecraft:mesa_plateau_stone",
+  "minecraft:mesa_plateau_stone_mutated",
+  "minecraft:mushroom_island",
+  "minecraft:mushroom_island_shore",
+  "minecraft:ocean",
+  "minecraft:pale_garden",
+  "minecraft:plains",
+  "minecraft:redwood_taiga_hills_mutated",
+  "minecraft:redwood_taiga_mutated",
+  "minecraft:river",
+  "minecraft:roofed_forest",
+  "minecraft:roofed_forest_mutated",
+  "minecraft:savanna",
+  "minecraft:savanna_mutated",
+  "minecraft:savanna_plateau",
+  "minecraft:savanna_plateau_mutated",
+  "minecraft:snowy_slopes",
+  "minecraft:soulsand_valley",
+  "minecraft:stone_beach",
+  "minecraft:stony_peaks",
+  "minecraft:sulfur_caves",
+  "minecraft:sunflower_plains",
+  "minecraft:swampland",
+  "minecraft:swampland_mutated",
+  "minecraft:taiga",
+  "minecraft:taiga_hills",
+  "minecraft:taiga_mutated",
+  "minecraft:the_end",
+  "minecraft:warm_ocean",
+  "minecraft:warped_forest"
+ ],
+ "shulker_variantes": {
+  "minecraft:shulker_black": 0,
+  "minecraft:shulker_red": 1,
+  "minecraft:shulker_green": 2,
+  "minecraft:shulker_silver": 7,
+  "minecraft:shulker_lime": 10,
+  "minecraft:shulker_blue": 4,
+  "minecraft:shulker_brown": 3,
+  "minecraft:shulker_gray": 8,
+  "minecraft:shulker_cyan": 6,
+  "minecraft:shulker_light_blue": 12,
+  "minecraft:shulker_magenta": 13,
+  "minecraft:shulker_undyed": 16,
+  "minecraft:shulker_orange": 14,
+  "minecraft:shulker_pink": 9,
+  "minecraft:shulker_purple": 5,
+  "minecraft:shulker_white": 15,
+  "minecraft:shulker_yellow": 11
+ },
+ "panda_genetique": {
+  "mutation_rate": 0.03125,
+  "genes": [
+   {
+    "name": "panda_variant",
+    "allele_range": {
+     "range_min": 0,
+     "range_max": 15
+    },
+    "genetic_variants": [
+     {
+      "main_allele": 0,
+      "birth_event": {
+       "event": "minecraft:panda_lazy",
+       "target": "self"
+      }
+     },
+     {
+      "main_allele": 1,
+      "birth_event": {
+       "event": "minecraft:panda_worried",
+       "target": "self"
+      }
+     },
+     {
+      "main_allele": 2,
+      "birth_event": {
+       "event": "minecraft:panda_playful",
+       "target": "self"
+      }
+     },
+     {
+      "main_allele": 3,
+      "birth_event": {
+       "event": "minecraft:panda_aggressive",
+       "target": "self"
+      }
+     },
+     {
+      "both_allele": {
+       "range_min": 4,
+       "range_max": 7
+      },
+      "birth_event": {
+       "event": "minecraft:panda_weak",
+       "target": "self"
+      }
+     },
+     {
+      "both_allele": {
+       "range_min": 8,
+       "range_max": 9
+      },
+      "birth_event": {
+       "event": "minecraft:panda_brown",
+       "target": "self"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "creeper_charge_groupe": [
+  "minecraft:charged_creeper"
+ ],
+ "proprietes_entites": {
+  "minecraft:cat": {
+   "minecraft:sound_variant": {
+    "type": "enum",
+    "values": [
+     "default",
+     "royal"
+    ],
+    "default": "default",
+    "client_sync": true
+   }
+  },
+  "minecraft:chicken": {
+   "minecraft:climate_variant": {
+    "type": "enum",
+    "values": [
+     "temperate",
+     "warm",
+     "cold"
+    ],
+    "default": "temperate",
+    "client_sync": true
+   },
+   "minecraft:sound_variant": {
+    "type": "enum",
+    "values": [
+     "default",
+     "picky"
+    ],
+    "default": "default",
+    "client_sync": true
+   }
+  },
+  "minecraft:cow": {
+   "minecraft:climate_variant": {
+    "type": "enum",
+    "values": [
+     "temperate",
+     "warm",
+     "cold"
+    ],
+    "default": "temperate",
+    "client_sync": true
+   },
+   "minecraft:sound_variant": {
+    "type": "enum",
+    "values": [
+     "default",
+     "moody"
+    ],
+    "default": "default",
+    "client_sync": true
+   }
+  },
+  "minecraft:egg": {
+   "minecraft:climate_variant": {
+    "client_sync": true,
+    "default": "temperate",
+    "type": "enum",
+    "values": [
+     "temperate",
+     "warm",
+     "cold"
+    ]
+   }
+  },
+  "minecraft:husk": {
+   "minecraft:is_riding_camel_husk": {
+    "client_sync": false,
+    "default": false,
+    "type": "bool"
+   }
+  },
+  "minecraft:pig": {
+   "minecraft:climate_variant": {
+    "type": "enum",
+    "values": [
+     "temperate",
+     "warm",
+     "cold"
+    ],
+    "default": "temperate",
+    "client_sync": true
+   },
+   "minecraft:sound_variant": {
+    "type": "enum",
+    "values": [
+     "default",
+     "big",
+     "mini"
+    ],
+    "default": "default",
+    "client_sync": true
+   }
+  },
+  "minecraft:wolf": {
+   "minecraft:is_armorable": {
+    "type": "bool",
+    "client_sync": false,
+    "default": false
+   },
+   "minecraft:has_increased_max_health": {
+    "type": "bool",
+    "client_sync": false,
+    "default": false
+   },
+   "minecraft:sound_variant": {
+    "type": "enum",
+    "values": [
+     "default",
+     "big",
+     "cute",
+     "grumpy",
+     "mad",
+     "puglin",
+     "sad"
+    ],
+    "default": "default",
+    "client_sync": true
+   },
+   "minecraft:was_upgraded_to_1_21_100": {
+    "type": "bool",
+    "client_sync": false,
+    "default": false
+   }
+  },
+  "minecraft:zombie": {
+   "minecraft:is_riding_zombie_horse": {
+    "client_sync": false,
+    "default": false,
+    "type": "bool"
+   }
+  },
+  "minecraft:zombie_horse": {
+   "minecraft:was_upgraded_to_1_21_130": {
+    "type": "bool",
+    "client_sync": false,
+    "default": false
+   }
+  },
+  "minecraft:bee": {
+   "minecraft:has_nectar": {
+    "type": "bool",
+    "client_sync": true,
+    "default": "query.had_component_group('has_nectar')"
+   }
+  },
+  "minecraft:armadillo": {
+   "minecraft:armadillo_state": {
+    "type": "enum",
+    "values": [
+     "unrolled",
+     "rolled_up",
+     "rolled_up_peeking",
+     "rolled_up_relaxing",
+     "rolled_up_unrolling"
+    ],
+    "default": "unrolled",
+    "client_sync": true
+   }
+  },
+  "minecraft:breeze": {
+   "minecraft:is_playing_idle_ground_sound": {
+    "client_sync": false,
+    "default": false,
+    "type": "bool"
+   }
+  },
+  "minecraft:creaking": {
+   "minecraft:creaking_swaying_ticks": {
+    "client_sync": true,
+    "default": 0,
+    "range": [
+     0,
+     6
+    ],
+    "type": "int"
+   },
+   "minecraft:creaking_state": {
+    "client_sync": true,
+    "default": "neutral",
+    "type": "enum",
+    "values": [
+     "neutral",
+     "hostile_observed",
+     "hostile_unobserved",
+     "twitching",
+     "crumbling"
+    ]
+   }
+  },
+  "minecraft:happy_ghast": {
+   "minecraft:can_move": {
+    "type": "bool",
+    "default": true,
+    "client_sync": true
+   }
+  },
+  "minecraft:copper_golem": {
+   "minecraft:oxidation_level": {
+    "client_sync": true,
+    "default": "unoxidized",
+    "type": "enum",
+    "values": [
+     "unoxidized",
+     "exposed",
+     "weathered",
+     "oxidized"
+    ]
+   },
+   "minecraft:is_waxed": {
+    "default": false,
+    "type": "bool"
+   },
+   "minecraft:chest_interaction": {
+    "client_sync": true,
+    "default": "none",
+    "type": "enum",
+    "values": [
+     "none",
+     "take",
+     "take_fail",
+     "put",
+     "put_fail"
+    ]
+   },
+   "minecraft:has_flower": {
+    "client_sync": true,
+    "default": false,
+    "type": "bool"
+   },
+   "minecraft:is_becoming_statue": {
+    "default": false,
+    "type": "bool"
+   }
+  },
+  "minecraft:camel_husk": {
+   "minecraft:has_rider_mounted": {
+    "client_sync": false,
+    "default": false,
+    "type": "bool"
+   }
+  },
+  "minecraft:zombie_nautilus": {
+   "minecraft:variant": {
+    "client_sync": true,
+    "default": "default",
+    "type": "enum",
+    "values": [
+     "default",
+     "coral"
+    ]
+   }
+  },
+  "minecraft:sulfur_cube": {
+   "minecraft:sulfur_cube_archetype": {
+    "default": "none",
+    "type": "enum",
+    "client_sync": true,
+    "values": [
+     "none",
+     "bouncy",
+     "regular",
+     "slow_bouncy",
+     "slow_flat",
+     "fast_flat",
+     "light",
+     "fast_sliding",
+     "slow_sliding",
+     "sticky",
+     "high_resistance",
+     "explosive",
+     "hot"
+    ]
+   }
+  }
+ },
+ "sante_par_groupe": {
+  "minecraft:cat": {
+   "minecraft:cat_wild": 10,
+   "minecraft:cat_tame": 20
+  },
+  "minecraft:magma_cube": {
+   "minecraft:slime_large": 16,
+   "minecraft:slime_medium": 4,
+   "minecraft:slime_small": 1
+  },
+  "minecraft:slime": {
+   "minecraft:slime_large": 16,
+   "minecraft:slime_medium": 4,
+   "minecraft:slime_small": 1
+  },
+  "minecraft:sulfur_cube": {
+   "minecraft:sulfur_cube_small": 4,
+   "minecraft:sulfur_cube_medium": 8
+  }
+ }
+}

@@ -13,9 +13,11 @@ import crypto from 'node:crypto';
 import AdmZip from 'adm-zip';
 import { REPO_ROOT } from '../lib/archive.mjs';
 
-const [zipFile, outDir] = process.argv.slice(2);
+const args = process.argv.slice(2), e0 = args.indexOf('--edition');
+const EDITION = e0 >= 0 ? args.splice(e0, 2)[1] : '2026-11';   // results/<edition>/ holds the run records
+const [zipFile, outDir] = args;
 if (!zipFile || !outDir) {
-  console.error('usage: node tools/runners/runs-from-release.mjs <outputs zip> <runs folder>');
+  console.error('usage: node tools/runners/runs-from-release.mjs <outputs zip> <runs folder> [--edition 2026-12]');
   process.exit(2);
 }
 const zip = new AdmZip(zipFile);
@@ -25,7 +27,7 @@ for (const e of zip.getEntries()) {
   const m = /^([^/]+)\/([A-Z0-9]+)_(aller|retour)_output\.[a-z]+$/.exec(e.entryName);
   if (!m) continue;
   const [, converter, world, leg] = m;
-  const recordFile = path.join(REPO_ROOT, 'results', '2026-11', converter, world, `run-${leg}.json`);
+  const recordFile = path.join(REPO_ROOT, 'results', EDITION, converter, world, `run-${leg}.json`);
   if (!fs.existsSync(recordFile)) { console.error(`${e.entryName}: no run record ${path.relative(REPO_ROOT, recordFile)}`); failed++; continue; }
   const record = JSON.parse(fs.readFileSync(recordFile, 'utf8'));
   const bytes = e.getData();

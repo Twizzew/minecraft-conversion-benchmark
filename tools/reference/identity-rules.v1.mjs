@@ -5,7 +5,7 @@
 // thing in the other edition?"). States, variants and components are NOT covered.
 //
 // HOW IT WAS WRITTEN. By hand, from the two official registries (Java: Mojang's
-// data-generator report of 26.3; Bedrock: Mojang's @minecraft/vanilla-data 1.26.40).
+// data-generator report of 26.3; Bedrock: Mojang's @minecraft/vanilla-data 1.26.70 — R120-A1, 17/12/2026 ; avant 1.26.40).
 // An identifier present in both registries is presumed equivalent unless listed in
 // FALSE_FRIENDS. Every other pair below is a rename that anyone can check in game.
 // No converter's source code or mapping table was consulted.
@@ -119,10 +119,10 @@ export const BLOCK_J2B_AUGMENT = [
   { re: '^minecraft:(\\w+)_slab$', add: ['minecraft:$1_double_slab'] },
 ];
 
-// Java blocks with no Bedrock counterpart in the benchmark's Bedrock version (1.26.40).
+// Java blocks with no Bedrock counterpart in the benchmark's Bedrock version (1.26.70).
+// R120-A1 : bétons en dalle et en escalier retirés (présents dans @minecraft/vanilla-data 1.26.70 et la table GeyserMC 1.26.60 ; avant : déclarés Java seul en 1.26.40).
 export const BLOCK_JAVA_ONLY = [
   '^minecraft:test_block$', '^minecraft:test_instance_block$',
-  '^minecraft:(\\w+)_concrete_slab$', '^minecraft:(\\w+)_concrete_stairs$',
 ];
 
 // Bedrock blocks with no Java counterpart (Education Edition content, editor/world tools).
@@ -250,7 +250,7 @@ export const ITEM_B2J_PATTERNS = [
 ];
 export const ITEM_JAVA_ONLY = [
   '^minecraft:(air|debug_stick|knowledge_book|furnace_minecart|spectral_arrow|test_block|test_instance_block)$',
-  '^minecraft:(\\w+)_concrete_slab$', '^minecraft:(\\w+)_concrete_stairs$',
+  // R120-A1 : bétons en dalle et en escalier retirés (Bedrock 1.26.70)
 ];
 export const ITEM_BEDROCK_ONLY = [
   '^minecraft:(allow|deny|border_block|frosted_ice)$', '^minecraft:lodestone_compass$',

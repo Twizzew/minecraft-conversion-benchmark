@@ -11,6 +11,7 @@
 // freeze record and its documents publish). A look-alike JSON is not a freeze. An addendum
 // only ADDS a world: it can never replace a world the main freeze records.
 export const OFFICIAL_FREEZES = {
+  '38c91d767602215815f55a05c7f0d823591dd83e933fdd7c6596d95987a1c8d7': 'FREEZE-r114.json (révision r114, 8 mondes publics)',
   '8e317c7be305c990b6833657f9acbdba6076340fba9657960556610fbe4251a2': 'FREEZE-v1.3.json',
 };
 export const OFFICIAL_ADDENDA = {
@@ -46,5 +47,5 @@ export function freezeFixtureRefs(files, { extraAddenda = [] } = {}) {
     fixtures.set(id, a.json.fixtures.content_sha256);
   }
   // the Java game the freeze pins (rule 60: checked against the jar actually run)
-  return { files: read.map(({ file, sha256 }) => ({ file, sha256 })), fixtures, javaGame: main.json.references?.java_game ?? null };
+  return { files: read.map(({ file, sha256 }) => ({ file, sha256 })), fixtures, javaGame: main.json.references?.java_game ?? null, javaReports: main.json.references?.java_reports ?? null };
 }

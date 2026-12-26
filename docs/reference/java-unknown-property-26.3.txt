@@ -1,0 +1,9 @@
+Jeu Java 26.3 (jar 4508d006) : lecture d'une entrée de palette (BlockState.CODEC sur NbtOps, format 26.x id/properties — les sorties au format Name/Properties sont d'abord mises à jour par le DataFixer du jeu). 07/12/2026.
+Programme : tools/reference/EtatJava.java (java -cp <classpath 26.3> EtatJava.java).
+
+ECRIT {id:"minecraft:weeping_vines_plant",properties:{age:"5"}} -> LU Block{minecraft:weeping_vines_plant}
+ECRIT {id:"minecraft:oak_stairs",properties:{facing:"up",half:"top"}} -> LU Block{minecraft:oak_stairs}[facing=north,half=top,shape=straight,waterlogged=false]
+ECRIT {id:"minecraft:oak_stairs",properties:{facing:"east",mccb:"1"}} -> LU Block{minecraft:oak_stairs}[facing=east,half=bottom,shape=straight,waterlogged=false]
+ECRIT {id:"minecraft:lever",properties:{face:"wall",facing:"north",powered:"true"}} -> LU Block{minecraft:lever}[face=wall,facing=north,powered=true]
+
+=> propriété inconnue ignorée (weeping_vines_plant age, oak_stairs mccb) ; valeur hors domaine (facing=up) remplacée par le défaut (north) ; les autres propriétés gardées. Règle 102.

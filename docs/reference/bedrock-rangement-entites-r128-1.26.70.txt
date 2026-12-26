@@ -1,0 +1,14 @@
+Rangement et identité des entités Bedrock — mesures du 23/12/2026, serveur officiel 1.26.70.3 (mission R128).
+Méthode : monde écrit octet par octet ou sortie de convertisseur, chargé par le serveur, entités relues dans le monde réenregistré.
+
+1. Ancien rangement par chunk (clé 0x32), même coussin natif complet, seule la version du chunk (clé 0x2c) change :
+   version ≤ 39 : entité présente dans le jeu
+   version 40, 41, 42 : entité absente du jeu (ni erreur, ni reprise au réenregistrement)
+   → un enregistrement 0x32 d'un chunk de version ≥ 40 n'est pas une entité du monde (lib/bedrock/world.mjs, `legacy_0x32_ignore`).
+   Aucun des mondes sources B01, B02, B03 n'en contient. UMT 1.5.10 en écrit pour les 15 coussins de J02 : ils sont perdus en jeu.
+
+2. `definitions` et `identifier` en désaccord :
+   identifier minecraft:piglin_brute, definitions ["+minecraft:piglin", …] (UMT 1.5.10 : J02 1, J03 6) → le jeu crée et réenregistre un minecraft:piglin
+   identifier inconnu du jeu (`minecraft:zombified_piglin`) → aucune entité créée
+   → lib/facts.mjs, `identiteBedrock` : type nommé par `definitions` quand il est connu et que l'`identifier` n'y est pas.
+   Aucun désaccord dans B01, B02, B03 (recensement complet).

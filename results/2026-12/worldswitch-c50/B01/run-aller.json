@@ -1,0 +1,648 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "B01_aller",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "bedrock_to_java",
+ "source": {
+  "ref": "source",
+  "file": "MCCB_B01_STATIC_BEDROCK.mcworld",
+  "sha256": "83e8e9909a3d8915980df317073b80c11421152d8f7ed88714fd196e45c0a667",
+  "bytes": 119207
+ },
+ "options": {
+  "recoverUnlinked": true,
+  "locale": "en",
+  "javaUuid": null,
+  "playerMap": null
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:36:49.317Z",
+ "finished_at": "2026-12-26T17:36:49.754Z",
+ "duration_ms": 437,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.zip",
+  "sha256": "29e8b415ecdfdef6cb86be0156126ccfa33122fae3bc18bf0823da19bfb5712e",
+  "bytes": 173000,
+  "engine_filename": "B01_STATIC_Core_java.zip"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 187682816,
+  "worker_memory_bytes": 55357440
+ },
+ "lab": {
+  "job_id": "8afdba57-cd6b-4d23-88d7-584e4d132ac5",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 42222,
+    "types": {
+     "b": {
+      "cake": 3,
+      "dirt": 20993,
+      "anvil": 1,
+      "chest": 10,
+      "torch": 1,
+      "wheat": 2,
+      "barrel": 1,
+      "candle": 3,
+      "hopper": 1,
+      "smoker": 1,
+      "sulfur": 1,
+      "barrier": 50,
+      "bedrock": 10496,
+      "beehive": 4,
+      "crafter": 1,
+      "dropper": 1,
+      "furnace": 1,
+      "jukebox": 1,
+      "lectern": 3,
+      "oak_log": 3,
+      "campfire": 4,
+      "cauldron": 1,
+      "cinnabar": 1,
+      "oak_door": 14,
+      "oak_slab": 2,
+      "observer": 6,
+      "repeater": 14,
+      "composter": 3,
+      "dispenser": 1,
+      "iron_bars": 5,
+      "oak_fence": 9,
+      "oak_shelf": 6,
+      "sunflower": 2,
+      "comparator": 3,
+      "glass_pane": 5,
+      "grindstone": 6,
+      "oak_stairs": 8,
+      "soul_torch": 1,
+      "wall_torch": 4,
+      "copper_bulb": 1,
+      "grass_block": 10496,
+      "shulker_box": 1,
+      "sulfur_slab": 1,
+      "copper_torch": 1,
+      "oak_trapdoor": 4,
+      "blast_furnace": 1,
+      "brewing_stand": 1,
+      "chipped_anvil": 1,
+      "cinnabar_slab": 1,
+      "command_block": 1,
+      "damaged_anvil": 1,
+      "decorated_pot": 1,
+      "potent_sulfur": 1,
+      "sulfur_bricks": 1,
+      "oak_fence_gate": 4,
+      "sculk_shrieker": 1,
+      "water_cauldron": 2,
+      "chiseled_sulfur": 1,
+      "cinnabar_bricks": 1,
+      "polished_sulfur": 1,
+      "red_shulker_box": 1,
+      "soul_wall_torch": 4,
+      "structure_block": 1,
+      "cobblestone_wall": 5,
+      "cyan_shulker_box": 1,
+      "lime_shulker_box": 1,
+      "pink_shulker_box": 1,
+      "chiseled_cinnabar": 1,
+      "copper_wall_torch": 4,
+      "polished_cinnabar": 1,
+      "birch_hanging_sign": 1,
+      "orange_shulker_box": 1,
+      "light_blue_shulker_box": 1,
+      "birch_wall_hanging_sign": 1,
+      "cherry_wall_hanging_sign": 1,
+      "spruce_wall_hanging_sign": 1,
+      "crimson_wall_hanging_sign": 1
+     },
+     "e": {
+      "bee": 8,
+      "trader_llama": 2,
+      "wandering_trader": 1
+     },
+     "o": {
+      "book": 2,
+      "lever": 1,
+      "stone": 64,
+      "piston": 1,
+      "potion": 1,
+      "smoker": 4,
+      "diamond": 3,
+      "emerald": 11,
+      "lectern": 3,
+      "oak_door": 2,
+      "redstone": 32,
+      "repeater": 1,
+      "bookshelf": 3,
+      "composter": 64,
+      "iron_bars": 1,
+      "oak_shelf": 1,
+      "gold_ingot": 7,
+      "grindstone": 3,
+      "iron_ingot": 5,
+      "water_bucket": 1,
+      "written_book": 1,
+      "splash_potion": 2,
+      "writable_book": 5,
+      "enchanted_book": 2,
+      "ominous_bottle": 65,
+      "lingering_potion": 2,
+      "suspicious_gravel": 64
+     }
+    },
+    "cadres": 0,
+    "cartes": 0,
+    "objets": 0,
+    "coffres": 18,
+    "machines": 8,
+    "panneaux": 5,
+    "bannieres": 0,
+    "commandes": 1,
+    "creatures": 11,
+    "vehicules": 0,
+    "villageois": 0,
+    "apprivoises": 0,
+    "autresBlocs": 25,
+    "objetsEnder": 0,
+    "objetsEntites": 0,
+    "objetsJoueurs": 137,
+    "objetsConteneurs": 351
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "bedrock": "written"
+    },
+    "coverage": {
+     "cartes": 0,
+     "profils": 1,
+     "entities": 11,
+     "sections": 67,
+     "conteneurs": 57,
+     "blockEntities": 57,
+     "objetsEntites": 11
+    },
+    "fidelity": {
+     "total": 3,
+     "entries": [
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "21 behavior pack function file(s) (MCCBB01STA) will not run in Java: behavior packs are not converted (they are kept for a return to Bedrock). tick.json functions and every command they ran stop working; command blocks calling them are reported one by one",
+       "family": "commands",
+       "subject": "fonctions de behavior pack",
+       "category": "dropped",
+       "reasonId": "commands.pack.functions:PACK_FUNCTIONS_NOT_CONVERTED",
+       "consequence": "functional",
+       "subjectCode": "PACK_FUNCTIONS_NOT_CONVERTED",
+       "subjectParams": {
+        "n": 21
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Le marchand ambulant Bedrock est ancre a un point (composant `minecraft:home`, rayon 16). Java 1.20.4 n'a aucun champ equivalent : sa destination `WanderTarget` est un but de deplacement, pas un ancrage. L'ancrage est donc perdu ; le marchand se deplacera librement cote Java.",
+       "family": "creatures",
+       "subject": "minecraft:wandering_trader.HomePos",
+       "category": "dropped",
+       "reasonId": "dropped.entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 1,
+       "detail": "`serverChunkTickRange` = 4 (défaut 6) : rayon de chunks simulés (fermes, pousses, mobs) — côté Java c'est la distance de simulation, un réglage du client/serveur et non du monde. Le réglage ne peut pas être posé dans un monde Java ; il est conservé hors-jeu et revient à l'aller-retour.",
+       "family": "world",
+       "subject": "réglage Bedrock serverChunkTickRange",
+       "category": "archived",
+       "reasonId": "world.setting:BEDROCK_SETTING",
+       "consequence": "minor",
+       "subjectCode": "BEDROCK_SETTING",
+       "subjectParams": {
+        "n": "serverChunkTickRange"
+       }
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 3,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "dropped": 2,
+      "archived": 1
+     },
+     "byConsequence": {
+      "minor": 1,
+      "unknown": 1,
+      "functional": 1
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 42222,
+      "etats": 0,
+      "subst": 0,
+      "retires": 0,
+      "sections": 67
+     },
+     "ent": {
+      "d": 11,
+      "s": 11,
+      "aD": 0,
+      "aS": 0,
+      "cD": 11,
+      "cS": 11,
+      "mD": 0,
+      "mS": 0,
+      "mX": 0,
+      "nD": 0,
+      "nS": 0,
+      "tX": 0,
+      "mOk": 0,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 16,
+      "eC": 2,
+      "eD": 2,
+      "eP": 0,
+      "eS": 2,
+      "iA": 0,
+      "iC": 349,
+      "iP": 0,
+      "iR": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 48,
+      "pS": 48,
+      "uA": 0,
+      "uD": 351,
+      "uP": 0,
+      "uS": 351,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 2,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 136,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 17,
+      "pS": 17,
+      "uA": 0,
+      "uD": 137,
+      "uP": 0,
+      "uS": 137,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 0,
+      "enP": 0,
+      "enS": 0,
+      "iNC": 1,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 1
+    },
+    "commandObservations": 1
+   },
+   "commands": {
+    "total": 1,
+    "byKind": {
+     "approximate_translation": 1
+    },
+    "disabled": 0,
+    "instances": {
+     "total": 1,
+     "inexact": 0,
+     "disabled": 0,
+     "approximated": 1
+    },
+    "reportFile": "worldswitch_command_report.json",
+    "approximated": 1
+   },
+   "fidelity": {
+    "total": 3,
+    "impacts": [
+     {
+      "en": "Dropped — world data `pack functions not converted (21)`",
+      "fr": "Supprimé — donnée de monde `fonctions de pack non converties (21)`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — entity `minecraft:wandering_trader.HomePos`",
+      "fr": "Supprimé — entité `minecraft:wandering_trader.HomePos`",
+      "category": "dropped"
+     },
+     {
+      "en": "Archived — world data `Bedrock setting serverChunkTickRange`",
+      "fr": "Archivé — donnée de monde `réglage Bedrock serverChunkTickRange`",
+      "category": "archived"
+     }
+    ],
+    "detailed": 3,
+    "families": 3,
+    "truncated": 0,
+    "byCategory": {
+     "dropped": 2,
+     "archived": 1
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:36:16.287Z",
+    "bytes": 171406,
+    "engine": "2.8.0",
+    "sha256": "e6cf39e294a1020ceedc2c6ca1412e6476d710e834aadf8cdc8be60643bb7cf4",
+    "attempt": "1-w-512aa670f908-1-445e5a42-e597-4969-a1ff-5262e0d9f279",
+    "reportSha256": "1a3504a1f22ef351073c51e83249dc30d10f1bb6516b04f3050cc03a1bee7273",
+    "structuresSha256": "2e6e5b97b00cdf1ac50b1919ee04c02f1b9a5770445237260a952fd313b07048",
+    "constituantsSha256": "b5445010e215a30c88e6c0ae73c6a9f0119270ef4244b9633f153a3d43248431"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "btj",
+    "vide": true,
+    "état": "complet",
+    "familles": []
+   },
+   "sortiePubliee": {
+    "etag": "\"8475233319d20c00b0ebe32e13d10bae\"",
+    "bytes": 171406,
+    "lastModified": "2026-12-21T15:36:16.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 58,
+  "analysis_ms": 463,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "bedrock",
+    "seed": "-6483254122415124332",
+    "lastPlayed": "1789062513",
+    "time": "1000",
+    "dataVersion": 10,
+    "chunks": 41,
+    "regions": {
+     "overworld": {
+      "0,0": "DwAAAAEAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAHAAAABwAAAAUAAAA=",
+      "-1,0": "AAAA+AAAAPAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAIAAAADAAAAA4AAAAPg="
+     }
+    },
+    "secondes": []
+   },
+   "detectedType": "Bedrock",
+   "version": "Bedrock 1.26.45",
+   "sizeBytes": 119207,
+   "sizeFormatted": "116 Ko",
+   "uncompressedBytes": 676626,
+   "chunkCount": 1,
+   "levelName": "B01 STATIC Core",
+   "valid": true,
+   "gameMode": "creative",
+   "difficulty": "normal",
+   "spawn": "0, auto, 0",
+   "worldAgeTicks": 29039,
+   "worldRootPrefix": "",
+   "worldCount": 1,
+   "extractBytes": 676626,
+   "players": [
+    {
+     "sourceId": "~local_player",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "xuid": null,
+     "msaId": null,
+     "identifiers": [],
+     "profile": {
+      "items": 17,
+      "armor": 0,
+      "ender": 0,
+      "xpLevel": 0,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 5,
+       "mode": "creative"
+      },
+      "slots": {
+       "inventory": [
+        {
+         "s": 9,
+         "id": "undyed_shulker_box",
+         "n": 1
+        },
+        {
+         "s": 10,
+         "id": "orange_shulker_box",
+         "n": 1
+        },
+        {
+         "s": 11,
+         "id": "red_shulker_box",
+         "n": 1
+        },
+        {
+         "s": 12,
+         "id": "light_blue_shulker_box",
+         "n": 1
+        },
+        {
+         "s": 13,
+         "id": "cyan_shulker_box",
+         "n": 1
+        },
+        {
+         "s": 14,
+         "id": "lime_shulker_box",
+         "n": 1
+        },
+        {
+         "s": 15,
+         "id": "pink_shulker_box",
+         "n": 1
+        },
+        {
+         "s": 16,
+         "id": "anvil",
+         "n": 1
+        },
+        {
+         "s": 17,
+         "id": "chipped_anvil",
+         "n": 1
+        },
+        {
+         "s": 18,
+         "id": "damaged_anvil",
+         "n": 1
+        },
+        {
+         "s": 19,
+         "id": "birch_hanging_sign",
+         "n": 1
+        },
+        {
+         "s": 20,
+         "id": "cherry_hanging_sign",
+         "n": 1
+        },
+        {
+         "s": 21,
+         "id": "bookshelf",
+         "n": 62
+        },
+        {
+         "s": 22,
+         "id": "spruce_hanging_sign",
+         "n": 1
+        },
+        {
+         "s": 23,
+         "id": "crimson_hanging_sign",
+         "n": 1
+        },
+        {
+         "s": 24,
+         "id": "barrier",
+         "n": 1
+        },
+        {
+         "s": 30,
+         "id": "smoker",
+         "n": 60
+        }
+       ],
+       "armor": [],
+       "offhand": [],
+       "ender": []
+      },
+      "pos": [
+       -9,
+       70,
+       -61
+      ],
+      "nameHints": [],
+      "empty": false
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "curedVillagers": 0
+  },
+  "queue_to_done_ms": 2340,
+  "wall_s_worker_start_to_terminal": 3.005,
+  "converter": {
+   "memory_peak_bytes": 187682816,
+   "cpu_usec": 1891739,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 0
+  },
+  "worker": {
+   "memory_peak_bytes": 55357440,
+   "cpu_usec": 740968,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

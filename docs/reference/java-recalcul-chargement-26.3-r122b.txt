@@ -1,0 +1,36 @@
+# R122b-C1 — le jeu Java 26.3 recalcule-t-il au CHARGEMENT d'un chunk les propriétés tirées des voisins et les signaux de redstone ?
+# Serveur dédié officiel 26.3 (net.minecraft.server.Main du jar 26.3, -Xmx2G, 127.0.0.1, monde plat jetable), EULA acceptée par l'utilisateur le 19/12/2026.
+# Passe 1 : forceload add 0 0 ; 12 états incohérents posés avec « setblock … strict » (aucune mise à jour de voisin) ; « execute if block » ; save-all flush ; stop.
+# Passe 2 : redémarrage (le chunk forcé est rechargé du disque), 12 s de ticks, « execute if block » des MÊMES états ; puis témoin : pierre posée à côté du mur seul.
+# Lecture : « Test passed » à la passe 2 = état INCHANGÉ après chargement (aucun recalcul).
+
+mur-incoherent         2,-50,2      cobblestone_wall[east=none,north=tall,south=low,up=false,waterlogged=false,west=none]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+mur-seul-sans-poteau   5,-50,2      cobblestone_wall[east=none,north=none,south=none,up=false,waterlogged=false,west=none]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+portillon-in_wall      8,-50,2      oak_fence_gate[facing=north,in_wall=true,open=false,powered=false]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+barriere               11,-50,2     oak_fence[east=false,north=true,south=false,waterlogged=false,west=false]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+vitre                  2,-50,6      glass_pane[east=true,north=false,south=false,waterlogged=false,west=false]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+escalier               5,-50,6      oak_stairs[facing=north,half=bottom,shape=outer_left,waterlogged=false]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+poudre                 8,-50,6      redstone_wire[east=none,north=side,power=15,south=side,west=none]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+repeteur               11,-50,6     repeater[delay=1,facing=north,locked=false,powered=true]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+porte-bas              2,-50,10     oak_door[facing=north,half=lower,hinge=left,open=false,powered=true]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+bloc-musical           5,-50,10     note_block[instrument=bell,note=0,powered=false]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+lampe                  8,-50,10     redstone_lamp[lit=true]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+trappe                 11,-50,10    oak_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]
+    passe 1 : Test passed | passe 2 (après rechargement) : Test passed
+
+# Témoin (mise à jour de voisin) : pierre posée à l'est du mur seul (6,-50,2) :
+    mur[east=low] : Test passed | état d'origine : Test failed
+
+# Conclusion : aucun des 12 états n'est recalculé au chargement ; le recalcul n'a lieu qu'à une mise à jour de voisin.
+# Journaux bruts : _work-banc-mutations/audit-agent-5/serveur-java/journal-1.txt, journal-2.txt ; commandes : cmds-1.txt, cmds-2.txt.

@@ -10,6 +10,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { SORTIE_JAVA } from './bac-officiel.mjs';
 
 const TOOLS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REPO = path.resolve(TOOLS, '..');
@@ -18,7 +19,7 @@ const SRC = {
   'B01@1.0': ['MCCB_B01_STATIC_BEDROCK.mcworld', '83e8e9909a3d8915980df317073b80c11421152d8f7ed88714fd196e45c0a667'],
   'B02@1.0': ['MCCB_B02_LIVING_BEDROCK.mcworld', '34d9b5dfaff557ef5e3907cae8fba31fc5de8dc03cb49c145ab14b0e6f6ccd10'],
 };
-const have = Object.values(SRC).every(([f]) => fs.existsSync(path.join(SRC_DIR, f)));
+const have = [...Object.values(SRC), SORTIE_JAVA].every(([f]) => fs.existsSync(path.join(SRC_DIR, f)));
 const skip = have ? false : `public Bedrock sources not found in ${SRC_DIR}`;
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-pipeline-'));
@@ -29,11 +30,11 @@ const suiteFile = path.join(tmp, 'suite.json');
 function mkRun(id, srcSha, file, outSha) {
   fs.mkdirSync(path.join(RUNS, id), { recursive: true });
   fs.copyFileSync(file, path.join(RUNS, id, 'output.mcworld'));
-  fs.writeFileSync(path.join(RUNS, id, 'run.json'), JSON.stringify({ run_id: id, source: { sha256: srcSha }, output: { file: 'output.mcworld', sha256: outSha }, converter: { name: 'T', build: 'test' }, direction: 'bedrock_to_java', options: {} }));
+  fs.writeFileSync(path.join(RUNS, id, 'run.json'), JSON.stringify({ run_id: id, source: { sha256: srcSha }, output: { file: 'output.mcworld', sha256: outSha }, converter: { name: 'T', build: 'test' }, direction: id.endsWith('_b2j2b') ? 'java_to_bedrock' : 'bedrock_to_java', options: {} }));
 }
 function setup() {
   fs.rmSync(RUNS, { recursive: true, force: true }); fs.rmSync(RES, { recursive: true, force: true });
-  for (const [w, [f, sha]] of Object.entries(SRC)) { const file = path.join(SRC_DIR, f); mkRun(`t-1_${w}_b2j`, sha, file, sha); mkRun(`t-1_${w}_b2j2b`, sha, file, sha); }
+  for (const [w, [f, sha]] of Object.entries(SRC)) { const file = path.join(SRC_DIR, f); mkRun(`t-1_${w}_b2j`, sha, path.join(SRC_DIR, SORTIE_JAVA[0]), SORTIE_JAVA[1]); mkRun(`t-1_${w}_b2j2b`, SORTIE_JAVA[1], file, sha); }
   fs.writeFileSync(suiteFile, JSON.stringify({ worlds: Object.keys(SRC).map((id) => ({ id, direction: 'bedrock_to_java' })) }));
 }
 const suite = () => spawnSync(process.execPath, [path.join(TOOLS, 'oracles', 'evaluate-suite.mjs'), '--converter', 't', '--prefix', 't-1', '--suite', suiteFile, '--results-dir', RES, '--heap', '2048', '--dev'], { env, encoding: 'utf8' }); // generic mechanics; the freeze lock is tested in pass3

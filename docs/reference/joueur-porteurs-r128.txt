@@ -1,0 +1,19 @@
+Propriétés du joueur portées par les deux éditions — mission R128, 23/12/2026.
+Java : jar 26.3 (javap). Bedrock : noms présents dans bedrock_server.exe 1.26.70.3 et valeurs des joueurs des mondes B02 et B03 (jeu réel).
+
+Java                                         Bedrock                                          valeur lue si la clé manque
+foodSaturationLevel                          Attributes minecraft:player.saturation Current   Java 5.0 (FoodData, getFloatOr) ; Bedrock 5 (Base des trois joueurs natifs)
+foodExhaustionLevel                          Attributes minecraft:player.exhaustion Current   0
+AbsorptionAmount                             Attributes minecraft:absorption Current          0 (LivingEntity, getFloatOr)
+seenCredits                                  HasSeenCredits                                   faux (ServerPlayer, getBooleanOr)
+LastDeathLocation {dimension, pos}           DeathDimension, DeathPositionX / Y / Z           aucune mort
+ShoulderEntityLeft / Right                   LeftShoulderRiderID / RightShoulderRiderID       aucun perroquet
+stats minecraft:custom time_since_rest       TimeSinceRest                                    0 (PhantomSpawner lit cette statistique)
+recipeBook.recipes                           recipe_unlocking.unlocked_recipes                aucune ; noms sans table : seule la perte totale est jugée
+
+Non mesuré dans le jeu Bedrock : l'effet de chaque clé sur un joueur connecté (le serveur ne réenregistre pas un joueur absent).
+Restent nommées sans jugement : graine d'enchantement, attributs autres, menaces du Warden (Bedrock WardenThreat*, non lues), score, livre de recettes partiel…
+
+Joueur local d'un monde Java écrit seulement dans level.dat (`Data.Player`) : LevelDatToSavedDataFileFix.extractPlayerDataToFile (26.3) — si `Player.UUID`
+existe, le jeu pose `singleplayer_uuid` et RETIRE `Player` sans écrire de fichier (l'écriture n'a lieu que sans UUID). Sans players/data/<uuid>.dat, le joueur
+est donc perdu en 26.3 : cas de je2be (B01, B02, B03), dont la sortie déclare le format 1.21.10. Le perroquet d'épaule rangé dans ce joueur est perdu avec lui.

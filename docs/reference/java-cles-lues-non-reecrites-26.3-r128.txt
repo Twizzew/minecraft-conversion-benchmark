@@ -1,0 +1,10 @@
+Clés de blocs-entités que Minecraft Java 26.3 lit sans jamais les réécrire (24/12/2026, R128-73)
+Méthode : javap -p -c des 125 classes de net.minecraft.world.level.block.entity (plus BaseSpawner, BaseCommandBlock, RandomizableContainer, ContainerHelper, LockCode) ;
+clés passées à ValueInput (lecture) moins clés passées à ValueOutput / CompoundTag hors getUpdateTag (réécriture).
+
+Résultat : une seule, BrushableBlockEntity `hit_direction` (loadAdditional la lit, saveAdditional ne l'écrit pas ; getUpdateTag l'envoie au client seulement).
+Écartés à la main : JigsawBlockEntity `minecraft:air` (valeur par défaut, pas une clé), `Pos` de TrialSpawner et BaseSpawner (donnée de la créature à créer).
+
+Effet : codec Direction.LEGACY_ID_CODEC (octet, |v % 6|) : 6 est lu « bas ». brush() garde une direction déjà présente ; dropContent fait sortir l'objet de ce côté.
+Vérifié par exécution des classes du jeu, y compris après mise à niveau 3700 → 26.3 (_work-banc-mutations/audit-agent-r128-11/Hit.java, Hit2.java). Non joué en partie réelle.
+Les entités ne sont pas concernées : le normaliseur les met à niveau sans les charger, leurs clés restent toutes visibles.

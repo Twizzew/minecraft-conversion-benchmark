@@ -1,0 +1,44 @@
+Noms d'objets relus par le serveur officiel 1.26.70.3 (24/12/2026, R128-70)
+Méthode : chaque forme (nom, valeur) écrite par WorldSwitch c43, UMT 1.5.10 et Chunker 1.22.1 dans les mondes J01 à J05 (1 753 formes), rangée dans un tonneau,
+chunk chargé, tonneau modifié pour forcer la réécriture, puis relu. Toute forme non citée est relue sans changement.
+
+écrit                                 valeur  relu
+golden_chestplate                     0       minecraft:golden_chestplate
+minecraft:netherstar                  0       minecraft:nether_star
+minecraft:chain                       0       minecraft:iron_chain
+minecraft:skull                       0       minecraft:skeleton_skull
+minecraft:skull                       1       minecraft:wither_skeleton_skull
+minecraft:skull                       2       minecraft:zombie_head
+minecraft:skull                       3       minecraft:player_head
+minecraft:skull                       4       minecraft:creeper_head
+minecraft:skull                       5       minecraft:dragon_head
+minecraft:skull                       6       minecraft:piglin_head
+minecraft:skull                       7       minecraft:skeleton_skull
+minecraft:banner_pattern              0       minecraft:creeper_banner_pattern
+minecraft:banner_pattern              1       minecraft:skull_banner_pattern
+minecraft:banner_pattern              2       minecraft:flower_banner_pattern
+minecraft:banner_pattern              3       minecraft:mojang_banner_pattern
+minecraft:banner_pattern              4       minecraft:field_masoned_banner_pattern
+minecraft:banner_pattern              5       minecraft:bordure_indented_banner_pattern
+minecraft:banner_pattern              6       minecraft:piglin_banner_pattern
+minecraft:banner_pattern              7       minecraft:globe_banner_pattern
+minecraft:banner_pattern              8       minecraft:creeper_banner_pattern
+minecraft:banner_pattern              9       minecraft:creeper_banner_pattern
+minecraft:banner_pattern              10      minecraft:creeper_banner_pattern
+minecraft:banner_pattern              11      minecraft:creeper_banner_pattern
+minecraft:map                         0       minecraft:filled_map
+minecraft:melon                       0       minecraft:melon_slice
+minecraft:nametag                     0       minecraft:name_tag
+minecraft:yellow_coral_fan            0       (aucun objet)
+minecraft:furnace_minecart            0       (aucun objet)
+minecraft:bordured_banner_pattern     0       (aucun objet)
+minecraft:zombified_piglin_spawn_egg  0       (aucun objet)
+minecraft:prize_pottery_shard         0       (aucun objet)
+minecraft:mossy_cobbletone_slab       0       (aucun objet)
+
+Boussole : liée à une magnétite par un joueur simulé, puis rangée : `minecraft:lodestone_compass`, tag {trackingHandle:1} ; enregistrement
+PosTrackDB-0x00000001 {dim:0,id:"0x00000001",pos:[1609,101,1607],status:0,version:1}. Un enregistrement `status:1` posé à la main est gardé tel quel (effet non mesuré).
+
+24/12/2026 (audit n° 11) — sac et état de bloc d'un objet, même montage (_work-banc-mutations/audit-r128/sac/sac.mjs) :
+sac vert clair sans `bundle_weight` : relu sans la clé ; `bundle_weight` 68 ou 5 : relu 68 ou 5 (jamais recalculé). `Block` d'un four (cardinal_direction east ou south)
+et d'un gravier suspect (hanging 1) : relu tel quel ; four écrit sans `Block` : le jeu écrit cardinal_direction south.

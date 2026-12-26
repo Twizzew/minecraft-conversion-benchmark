@@ -10,7 +10,7 @@ const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const DIRS = { jtb: 'java_to_bedrock', btj: 'bedrock_to_java' };
 // Défauts du service public, ceux que leg-prep.mjs pose sur le job.
 const OPTIONS = {
-  java_to_bedrock: { targetVersion: 'latest', recoverUnlinked: true, locale: 'en' },
+  java_to_bedrock: { targetVersion: '1.26.70', recoverUnlinked: true, locale: 'en' },
   bedrock_to_java: { recoverUnlinked: true, locale: 'en', javaUuid: null, playerMap: null },
 };
 const ms = (a, b) => (a && b ? Date.parse(`${b}Z`) - Date.parse(`${a}Z`) : null);
@@ -28,7 +28,8 @@ for (const [leg, sens, input] of plan) {
     schema: 'mccb.run/1',
     run_id: leg,
     converter: { name: 'WorldSwitch', engine_package: 'worldswitch', engine_package_version: '2.8.0',
-      commit: '5e2e2d528d469eb3fdd90dd318073304fa46fa25', working_tree_clean: !/-c\d+$/.test(lab.image),
+      // (R122, 20/12/2026) série c39 bâtie depuis 3ef9333 : commit passé par MCCB_WS_COMMIT (défaut : celui des séries c25–c33)
+      commit: process.env.MCCB_WS_COMMIT || '5e2e2d528d469eb3fdd90dd318073304fa46fa25', working_tree_clean: !/-c\d+$/.test(lab.image),
       // 09/11/2026 : la série cN est bâtie depuis l'arbre `src-cN` du labo (corrections non commitées), pas depuis
       // le seul correctif du 01/11 que citaient à tort les fiches c25/c26.
       ...(/-c\d+$/.test(lab.image) ? { patch: `arbre /srv/mccb-2026-11/src-${lab.image.match(/-(c\d+)$/)[1]} du labo (corrections non commitées du dépôt, voir 05-rapports)` } : {}),

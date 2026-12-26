@@ -1,0 +1,1921 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "J03_retour",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "bedrock_to_java",
+ "source": {
+  "ref": "J03_aller",
+  "file": "output.mcworld",
+  "sha256": "e9e461fb9008adb281b8eedd3f73bf1fd4208f8d8582615c1abc0e817c2f925d",
+  "bytes": 132447730
+ },
+ "options": {
+  "recoverUnlinked": true,
+  "locale": "en",
+  "javaUuid": null,
+  "playerMap": null
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:38:32.356Z",
+ "finished_at": "2026-12-26T17:38:46.532Z",
+ "duration_ms": 14176,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.zip",
+  "sha256": "2eba5dc366040ddcf76146370e1e7405d8ad32eb28e2fdf4939d5281153b7817",
+  "bytes": 58514608,
+  "engine_filename": "J03_java.zip"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 1984475136,
+  "worker_memory_bytes": 100376576
+ },
+ "lab": {
+  "job_id": "be7a04ce-03e4-4b16-ba22-4ddc941a7908",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 336346463,
+    "types": {
+     "b": {
+      "mud": 7631,
+      "bell": 2,
+      "bush": 144,
+      "clay": 181366,
+      "dirt": 2680050,
+      "fire": 1824,
+      "kelp": 2681,
+      "lava": 2596304,
+      "rail": 10853,
+      "sand": 2607888,
+      "tuff": 9996071,
+      "vine": 5262,
+      "chain": 1463,
+      "chest": 399,
+      "glass": 167,
+      "lever": 14,
+      "melon": 1,
+      "poppy": 15,
+      "sculk": 50061,
+      "stone": 81788718,
+      "torch": 19,
+      "vault": 125,
+      "water": 10375533,
+      "wheat": 10,
+      "azalea": 761,
+      "bamboo": 7,
+      "barrel": 140,
+      "basalt": 3372510,
+      "beacon": 2,
+      "cactus": 1151,
+      "candle": 68,
+      "cobweb": 8289,
+      "gravel": 4223851,
+      "hopper": 131,
+      "ladder": 377,
+      "piston": 8,
+      "smoker": 1,
+      "sulfur": 397824,
+      "target": 1,
+      "bedrock": 9392918,
+      "beehive": 1,
+      "calcite": 167565,
+      "conduit": 2,
+      "crafter": 5,
+      "diorite": 8232378,
+      "dropper": 3,
+      "furnace": 1,
+      "granite": 7909731,
+      "jukebox": 2,
+      "lantern": 59,
+      "lectern": 1,
+      "oak_log": 1759,
+      "pumpkin": 23,
+      "red_bed": 4,
+      "spawner": 313,
+      "andesite": 8560328,
+      "blue_bed": 4,
+      "cinnabar": 369694,
+      "coal_ore": 679871,
+      "cyan_bed": 4,
+      "farmland": 18,
+      "gold_ore": 209774,
+      "gray_bed": 2,
+      "iron_ore": 439609,
+      "lily_pad": 19,
+      "lime_bed": 6,
+      "oak_door": 2,
+      "oak_slab": 2,
+      "observer": 6,
+      "obsidian": 40966,
+      "red_sand": 555998,
+      "repeater": 16,
+      "seagrass": 45543,
+      "beetroots": 5,
+      "birch_log": 34,
+      "black_bed": 4,
+      "brown_bed": 4,
+      "composter": 4,
+      "dandelion": 46,
+      "dead_bush": 62454,
+      "deepslate": 121363375,
+      "dispenser": 153,
+      "end_stone": 1308393,
+      "glowstone": 5678,
+      "green_bed": 6,
+      "hay_block": 25,
+      "iron_bars": 148,
+      "lapis_ore": 85978,
+      "lodestone": 3,
+      "oak_fence": 17636,
+      "sandstone": 7051257,
+      "soul_fire": 27,
+      "soul_sand": 40685,
+      "soul_soil": 25417,
+      "white_bed": 4,
+      "acacia_log": 56,
+      "blackstone": 830492,
+      "bone_block": 4821,
+      "cave_vines": 2731,
+      "comparator": 14,
+      "copper_ore": 770517,
+      "cornflower": 8,
+      "end_portal": 9,
+      "fire_coral": 646,
+      "flower_pot": 37,
+      "gold_block": 57,
+      "horn_coral": 621,
+      "iron_block": 24,
+      "kelp_plant": 11239,
+      "melon_stem": 2,
+      "moss_block": 41607,
+      "netherrack": 23263998,
+      "note_block": 2,
+      "oak_button": 140,
+      "oak_leaves": 3254,
+      "oak_planks": 31203,
+      "oak_stairs": 99,
+      "orange_bed": 4,
+      "packed_ice": 88,
+      "prismarine": 20,
+      "purple_bed": 8,
+      "red_candle": 72,
+      "sculk_vein": 15992,
+      "sea_pickle": 1998,
+      "stone_slab": 2,
+      "sugar_cane": 1273,
+      "tall_grass": 2282,
+      "terracotta": 11979516,
+      "tube_coral": 643,
+      "wall_torch": 454,
+      "white_wool": 1,
+      "yellow_bed": 2,
+      "azure_bluet": 3,
+      "brain_coral": 679,
+      "coarse_dirt": 1265,
+      "cobblestone": 24419,
+      "diamond_ore": 3875,
+      "end_gateway": 1,
+      "glow_lichen": 29324,
+      "grass_block": 38430,
+      "honey_block": 2,
+      "jungle_door": 40,
+      "jungle_slab": 12,
+      "leaf_litter": 940,
+      "magenta_bed": 4,
+      "magma_block": 304722,
+      "moss_carpet": 3026,
+      "oxeye_daisy": 6,
+      "piston_head": 1,
+      "powder_snow": 670,
+      "short_grass": 8665,
+      "shroomlight": 10388,
+      "slime_block": 14,
+      "tuff_bricks": 284299,
+      "warped_stem": 45295,
+      "big_dripleaf": 534,
+      "birch_leaves": 325,
+      "birch_planks": 290,
+      "bubble_coral": 614,
+      "chorus_plant": 2674,
+      "copper_block": 59,
+      "crimson_stem": 16297,
+      "dark_oak_log": 458,
+      "firefly_bush": 65,
+      "green_carpet": 4,
+      "jungle_fence": 9,
+      "mangrove_log": 956,
+      "oak_trapdoor": 4,
+      "powered_rail": 6,
+      "red_concrete": 82,
+      "red_mushroom": 636,
+      "redstone_ore": 24562,
+      "sculk_sensor": 337,
+      "smooth_stone": 2,
+      "spruce_fence": 10,
+      "stone_bricks": 35,
+      "stone_button": 24,
+      "sulfur_spike": 3014,
+      "warped_roots": 18329,
+      "acacia_leaves": 521,
+      "blast_furnace": 1,
+      "blue_concrete": 2,
+      "brewing_stand": 1,
+      "bubble_column": 14903,
+      "cactus_flower": 214,
+      "chiseled_tuff": 732,
+      "chorus_flower": 332,
+      "command_block": 20,
+      "crimson_roots": 8178,
+      "cut_sandstone": 397,
+      "cyan_concrete": 288,
+      "dark_oak_slab": 47,
+      "decorated_pot": 235,
+      "detector_rail": 4,
+      "diamond_block": 2,
+      "emerald_block": 2,
+      "gray_concrete": 13288,
+      "jungle_planks": 43,
+      "jungle_stairs": 8,
+      "lime_concrete": 259,
+      "mangrove_wood": 2,
+      "nether_bricks": 39,
+      "nether_portal": 24,
+      "pink_concrete": 162,
+      "polished_tuff": 26846,
+      "potent_sulfur": 51,
+      "potted_cactus": 14,
+      "red_sandstone": 1798,
+      "redstone_lamp": 28,
+      "redstone_wire": 38,
+      "smooth_basalt": 207877,
+      "spore_blossom": 52,
+      "spruce_planks": 88,
+      "spruce_stairs": 3,
+      "sticky_piston": 5,
+      "tall_seagrass": 51033,
+      "trial_spawner": 89,
+      "warped_fungus": 2883,
+      "warped_nylium": 158601,
+      "weeping_vines": 2828,
+      "activator_rail": 1,
+      "amethyst_block": 128987,
+      "ancient_debris": 2343,
+      "black_concrete": 25,
+      "brown_mushroom": 624,
+      "crafting_table": 3,
+      "crimson_fungus": 1164,
+      "crimson_nylium": 56128,
+      "dark_oak_fence": 8826,
+      "exposed_copper": 1,
+      "fire_coral_fan": 616,
+      "horn_coral_fan": 626,
+      "light_blue_bed": 4,
+      "light_gray_bed": 2,
+      "mangrove_roots": 1614,
+      "nether_sprouts": 14019,
+      "raw_iron_block": 740,
+      "red_terracotta": 2201067,
+      "redstone_block": 22,
+      "redstone_torch": 1,
+      "respawn_anchor": 1,
+      "sandstone_slab": 81,
+      "sandstone_wall": 12,
+      "sculk_catalyst": 105,
+      "sculk_shrieker": 39,
+      "small_dripleaf": 250,
+      "tall_dry_grass": 8358,
+      "tube_coral_fan": 633,
+      "twisting_vines": 2215,
+      "water_cauldron": 3,
+      "white_concrete": 269,
+      "blackstone_slab": 233,
+      "blackstone_wall": 80,
+      "brain_coral_fan": 619,
+      "crying_obsidian": 8,
+      "dark_oak_planks": 13390,
+      "dark_oak_stairs": 74,
+      "dripstone_block": 336189,
+      "mangrove_leaves": 14772,
+      "nether_gold_ore": 59370,
+      "orange_concrete": 1024,
+      "polished_basalt": 20,
+      "purple_concrete": 2048,
+      "short_dry_grass": 8504,
+      "suspicious_sand": 20,
+      "yellow_concrete": 119,
+      "amethyst_cluster": 517,
+      "brown_terracotta": 376798,
+      "bubble_coral_fan": 647,
+      "budding_amethyst": 11618,
+      "cave_vines_plant": 4833,
+      "cobblestone_slab": 4,
+      "cobblestone_wall": 8,
+      "end_portal_frame": 12,
+      "fire_coral_block": 6894,
+      "flowering_azalea": 410,
+      "horn_coral_block": 8125,
+      "polished_granite": 11,
+      "potted_dead_bush": 33,
+      "raw_copper_block": 712,
+      "sandstone_stairs": 12,
+      "smooth_sandstone": 1953,
+      "stone_brick_slab": 31,
+      "tube_coral_block": 7531,
+      "waxed_cut_copper": 262,
+      "white_terracotta": 1146938,
+      "big_dripleaf_stem": 571,
+      "blackstone_stairs": 35,
+      "brain_coral_block": 7272,
+      "cartography_table": 2,
+      "cobbled_deepslate": 105,
+      "dark_oak_trapdoor": 1,
+      "daylight_detector": 4,
+      "gilded_blackstone": 178,
+      "mossy_cobblestone": 10559,
+      "nether_quartz_ore": 172889,
+      "nether_wart_block": 82303,
+      "orange_terracotta": 5468660,
+      "pointed_dripstone": 76012,
+      "polished_andesite": 4,
+      "smooth_stone_slab": 10,
+      "suspicious_gravel": 1,
+      "warped_wart_block": 239712,
+      "waxed_copper_bulb": 1046,
+      "waxed_copper_door": 6,
+      "white_wall_banner": 8,
+      "yellow_terracotta": 664571,
+      "bubble_coral_block": 7410,
+      "chiseled_bookshelf": 2,
+      "chiseled_sandstone": 30,
+      "cobblestone_stairs": 33,
+      "deepslate_coal_ore": 6964,
+      "deepslate_gold_ore": 194390,
+      "deepslate_iron_ore": 248487,
+      "large_amethyst_bud": 481,
+      "mangrove_propagule": 252,
+      "mossy_stone_bricks": 1,
+      "oak_pressure_plate": 14,
+      "polished_tuff_slab": 72,
+      "small_amethyst_bud": 690,
+      "stone_brick_stairs": 9,
+      "waxed_copper_block": 26390,
+      "waxed_copper_grate": 4233,
+      "attached_melon_stem": 1,
+      "black_stained_glass": 20,
+      "chain_command_block": 2,
+      "deepslate_lapis_ore": 123953,
+      "exposed_copper_bulb": 1,
+      "fire_coral_wall_fan": 4516,
+      "horn_coral_wall_fan": 4536,
+      "light_gray_concrete": 2046,
+      "medium_amethyst_bud": 572,
+      "oxidized_cut_copper": 93,
+      "redstone_wall_torch": 5,
+      "tube_coral_wall_fan": 4615,
+      "weeping_vines_plant": 6771,
+      "white_stained_glass": 20,
+      "brain_coral_wall_fan": 4578,
+      "chiseled_tuff_bricks": 16492,
+      "cracked_stone_bricks": 6,
+      "deepslate_copper_ore": 82897,
+      "muddy_mangrove_roots": 638,
+      "twisting_vines_plant": 6532,
+      "bubble_coral_wall_fan": 4587,
+      "chiseled_stone_bricks": 1,
+      "deepslate_diamond_ore": 217444,
+      "light_gray_terracotta": 720051,
+      "red_glazed_terracotta": 72,
+      "smooth_sandstone_slab": 183,
+      "waxed_chiseled_copper": 886,
+      "waxed_cut_copper_slab": 478,
+      "waxed_oxidized_copper": 18088,
+      "weathered_copper_bulb": 1,
+      "deepslate_redstone_ore": 296290,
+      "mossy_stone_brick_slab": 1,
+      "calibrated_sculk_sensor": 3,
+      "repeating_command_block": 1,
+      "smooth_sandstone_stairs": 43,
+      "waxed_cut_copper_stairs": 11,
+      "light_blue_stained_glass": 1,
+      "light_gray_stained_glass": 222,
+      "oxidized_copper_trapdoor": 2,
+      "waxed_exposed_copper_bulb": 513,
+      "waxed_oxidized_cut_copper": 6636,
+      "polished_blackstone_bricks": 9741,
+      "waxed_oxidized_copper_bulb": 163,
+      "waxed_oxidized_copper_door": 66,
+      "waxed_oxidized_copper_grate": 523,
+      "waxed_weathered_copper_bulb": 445,
+      "chiseled_polished_blackstone": 30,
+      "waxed_oxidized_chiseled_copper": 5,
+      "waxed_oxidized_copper_trapdoor": 460,
+      "waxed_oxidized_cut_copper_slab": 14,
+      "polished_blackstone_brick_stairs": 177,
+      "waxed_oxidized_cut_copper_stairs": 1794,
+      "cracked_polished_blackstone_bricks": 2271
+     },
+     "e": {
+      "cat": 5,
+      "item": 4,
+      "camel": 2,
+      "hoglin": 11,
+      "piglin": 18,
+      "drowned": 3,
+      "minecart": 1,
+      "villager": 10,
+      "iron_golem": 2,
+      "end_crystal": 10,
+      "piglin_brute": 7,
+      "falling_block": 30,
+      "chest_minecart": 153
+     },
+     "o": {
+      "beef": 8,
+      "book": 3,
+      "coal": 12,
+      "apple": 8,
+      "arrow": 27,
+      "brush": 1,
+      "stick": 4,
+      "bamboo": 15,
+      "potion": 3,
+      "string": 3,
+      "barrier": 16,
+      "diamond": 47,
+      "emerald": 45,
+      "raw_gold": 8,
+      "raw_iron": 8,
+      "redstone": 113,
+      "gold_ingot": 10,
+      "iron_block": 1,
+      "iron_ingot": 154,
+      "sugar_cane": 12,
+      "cobblestone": 100,
+      "nether_star": 1,
+      "nether_wart": 1,
+      "blaze_powder": 4,
+      "water_bucket": 1,
+      "enchanted_book": 1,
+      "netherite_ingot": 5,
+      "music_disc_pigstep": 1
+     }
+    },
+    "cadres": 0,
+    "cartes": 0,
+    "objets": 4,
+    "coffres": 539,
+    "machines": 296,
+    "panneaux": 0,
+    "bannieres": 8,
+    "commandes": 23,
+    "creatures": 58,
+    "vehicules": 154,
+    "villageois": 10,
+    "apprivoises": 2,
+    "autresBlocs": 1356,
+    "objetsEnder": 0,
+    "objetsEntites": 35,
+    "objetsJoueurs": 0,
+    "objetsConteneurs": 612
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "bedrock": "written"
+    },
+    "coverage": {
+     "cartes": 0,
+     "profils": 1,
+     "entities": 256,
+     "sections": 99144,
+     "conteneurs": 2222,
+     "blockEntities": 2222,
+     "objetsEntites": 256
+    },
+    "fidelity": {
+     "total": 20,
+     "entries": [
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 13,
+       "detail": "block-entity Bedrock sans équivalent Java connu (id CamelCase = Bedrock-only)",
+       "family": "containers",
+       "subject": "PistonArm",
+       "category": "dropped",
+       "reasonId": "dropped.block_entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 5,
+       "detail": "chunks ne contenant qu’une englobante, dans des structures projetées sur d’autres chunks : minecraft:fortress (5) Les données Bedrock restent dans le sidecar. La reconnaissance et les apparitions peuvent changer dans Java.",
+       "family": "structures",
+       "subject": "STRUCTURE_PARTIAL_ENVELOPE",
+       "category": "archived",
+       "reasonId": "structures.generic:STRUCTURE_PARTIAL_ENVELOPE",
+       "consequence": "unknown",
+       "subjectCode": "STRUCTURE_PARTIAL_ENVELOPE"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "The datapack \"MCCB_J03_R6_5.zip\" is declared for another Java version and defines world_clock: whether Java 26.3 accepts them cannot be checked without the game; kept enabled",
+       "family": "world",
+       "subject": "datapack non vérifiable (MCCB_J03_R6_5.zip)",
+       "category": "approximated",
+       "reasonId": "world.datapack.unverified:DATAPACK_UNVERIFIED",
+       "consequence": "unknown",
+       "subjectCode": "DATAPACK_UNVERIFIED",
+       "subjectParams": {
+        "n": "MCCB_J03_R6_5.zip"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "écrit sous son vrai nom, qui n'existe qu'à partir de Java 26.2 : ouvrez le monde avec cette version ou une plus récente",
+       "family": "terrain",
+       "subject": "biome sulfur_caves",
+       "category": "normalized",
+       "reasonId": "terrain.biome:BIOME_NEEDS_JAVA",
+       "consequence": "minor",
+       "subjectCode": "BIOME_NEEDS_JAVA",
+       "subjectParams": {
+        "n": "sulfur_caves : Java 26.2"
+       }
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 4,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "dropped": 13,
+      "archived": 5,
+      "normalized": 1,
+      "approximated": 1
+     },
+     "byConsequence": {
+      "minor": 1,
+      "unknown": 19
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 336346085,
+      "etats": 0,
+      "subst": 0,
+      "retires": 0,
+      "sections": 98119
+     },
+     "ent": {
+      "d": 256,
+      "s": 256,
+      "aD": 2,
+      "aS": 2,
+      "cD": 58,
+      "cS": 58,
+      "mD": 0,
+      "mS": 0,
+      "mX": 0,
+      "nD": 0,
+      "nS": 0,
+      "tX": 0,
+      "mOk": 0,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 55,
+      "eC": 1,
+      "eD": 1,
+      "eP": 0,
+      "eS": 1,
+      "iA": 0,
+      "iC": 604,
+      "iP": 0,
+      "iR": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 100,
+      "pS": 100,
+      "uA": 0,
+      "uD": 604,
+      "uP": 0,
+      "uS": 604,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 0,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 0,
+      "pS": 0,
+      "uA": 0,
+      "uD": 0,
+      "uP": 0,
+      "uS": 0,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 0,
+      "enP": 0,
+      "enS": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 1
+    },
+    "commandObservations": 0
+   },
+   "commands": {
+    "total": 0,
+    "byKind": {},
+    "samples": [
+     {
+      "a": "execute if score \"#repeat_gate\" mccb_cmd matches 1 run scoreboard players add #repeat_ticks mccb_cmd 1",
+      "n": 1,
+      "p": "execute if score #repeat_gate mccb_cmd matches 1 run scoreboard players add #repeat_ticks mccb_cmd 1",
+      "s": "ok"
+     },
+     {
+      "a": "clone 170 301 10 172 301 10 170 301 14 replace force",
+      "n": 1,
+      "p": "clone 170 301 10 172 301 10 170 301 14 replace force",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players add #cmd01 mccb_cmd 1",
+      "n": 1,
+      "p": "scoreboard players add #cmd01 mccb_cmd 1",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players set #chain mccb_cmd 1",
+      "n": 1,
+      "p": "scoreboard players set #chain mccb_cmd 1",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players add #chain mccb_cmd 9",
+      "n": 1,
+      "p": "scoreboard players add #chain mccb_cmd 9",
+      "s": "ok"
+     },
+     {
+      "a": "fill 164 301 10 166 301 10 minecraft:glass replace",
+      "n": 1,
+      "p": "fill 164 301 10 166 301 10 minecraft:glass replace",
+      "s": "ok"
+     },
+     {
+      "a": "execute rotated 0 0 positioned ^ ^ ^3 run setblock ~ ~ ~ minecraft:diamond_block",
+      "n": 1,
+      "p": "execute rotated 0 0 positioned ^ ^ ^3 run setblock ~ ~ ~ minecraft:diamond_block",
+      "s": "ok"
+     },
+     {
+      "a": "particle minecraft:endrod ~ ~2 ~",
+      "n": 1,
+      "p": "particle minecraft:end_rod ~ ~2 ~ 0.2 0.2 0.2 0.01 12 force @a[tag=mccb_j03_cmd_tester,distance=..32]",
+      "s": "ok"
+     },
+     {
+      "a": "effect @p[tag=mccb_j03_cmd_tester,r=12] speed 10 1 true",
+      "n": 1,
+      "p": "effect give @p[tag=mccb_j03_cmd_tester,distance=..12] minecraft:speed 10 1 true",
+      "s": "ok"
+     },
+     {
+      "a": "playsound note.pling @p[tag=mccb_j03_cmd_tester,r=16] ~ ~ ~ 1 1 0",
+      "n": 1,
+      "p": "playsound minecraft:block.note_block.pling master @p[tag=mccb_j03_cmd_tester,distance=..16] ~ ~ ~ 1 1 0",
+      "s": "ok"
+     },
+     {
+      "a": "execute as @p[tag=mccb_j03_cmd_tester,r=16] at @s if score \"#gate\" mccb_cmd matches 7 if block ~ ~-1 ~ minecraft:gold_block run scoreboard players set #nested mccb_cmd 77",
+      "n": 1,
+      "p": "execute as @p[tag=mccb_j03_cmd_tester,distance=..16] at @s if score #gate mccb_cmd matches 7 if block ~ ~-1 ~ minecraft:gold_block run scoreboard players set #nested mccb_cmd 77",
+      "s": "ok"
+     },
+     {
+      "a": "execute as @p[tag=mccb_j03_cmd_tester,r=12] at @s run setblock ~ ~-1 ~ minecraft:gold_block",
+      "n": 1,
+      "p": "execute as @p[tag=mccb_j03_cmd_tester,distance=..12] at @s run setblock ~ ~-1 ~ minecraft:gold_block",
+      "s": "ok"
+     },
+     {
+      "a": "setblock ~2 ~ ~ minecraft:emerald_block",
+      "n": 1,
+      "p": "setblock ~2 ~ ~ minecraft:emerald_block",
+      "s": "ok"
+     },
+     {
+      "a": "effect @p[tag=mccb_j03_cmd_tester,r=12] jump_boost 8 2 true",
+      "n": 1,
+      "p": "effect give @p[tag=mccb_j03_cmd_tester,distance=..12] minecraft:jump_boost 8 2 true",
+      "s": "ok"
+     },
+     {
+      "a": "give @p[tag=mccb_j03_cmd_tester,r=12] minecraft:paper 3",
+      "n": 1,
+      "p": "give @p[tag=mccb_j03_cmd_tester,distance=..12] minecraft:paper 3",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 203 301 10 minecraft:redstone_block",
+      "n": 1,
+      "p": "setblock 203 301 10 minecraft:redstone_block",
+      "s": "ok"
+     },
+     {
+      "a": "execute if score \"#gate\" mccb_cmd matches 7 run setblock 194 301 2 minecraft:lapis_block",
+      "n": 1,
+      "p": "execute if score #gate mccb_cmd matches 7 run setblock 194 301 2 minecraft:lapis_block",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players set #multi mccb_cmd 20",
+      "n": 1,
+      "p": "scoreboard players set #multi mccb_cmd 20",
+      "s": "ok"
+     },
+     {
+      "a": "execute if score Alpha mccb_state matches 11 run scoreboard players set #score_read mccb_cmd 11",
+      "n": 1,
+      "p": "execute if score Alpha mccb_state matches 11 run scoreboard players set #score_read mccb_cmd 11",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand ~2 ~ ~",
+      "n": 1,
+      "p": "summon minecraft:armor_stand ~2 ~ ~ {Tags:[\"mccb_cmd_summon\"],NoGravity:1b}",
+      "s": "ok"
+     },
+     {
+      "a": "tp @p[tag=mccb_j03_cmd_tester,r=12] 205 302 28",
+      "n": 1,
+      "p": "tp @p[tag=mccb_j03_cmd_tester,distance=..12] 205 302 28",
+      "s": "ok"
+     },
+     {
+      "a": "replaceitem block 212 301 2 slot.container 0 minecraft:diamond 5",
+      "n": 1,
+      "p": "item replace block 212 301 2 container.0 with minecraft:diamond 5",
+      "s": "ok"
+     }
+    ],
+    "disabled": 0,
+    "reportFile": "worldswitch_command_report.json",
+    "approximated": 0
+   },
+   "fidelity": {
+    "total": 20,
+    "impacts": [
+     {
+      "en": "Dropped — block entity `PistonArm` (×13)",
+      "fr": "Supprimé — block entity `PistonArm` (×13)",
+      "category": "dropped"
+     },
+     {
+      "en": "Approximated — world data `datapack could not be checked (MCCB_J03_R6_5.zip)`",
+      "fr": "Approximé — donnée de monde `datapack non vérifiable (MCCB_J03_R6_5.zip)`",
+      "category": "approximated"
+     },
+     {
+      "en": "Normalized — world data `biome sulfur_caves : Java 26.2 or newer`",
+      "fr": "Normalisé — donnée de monde `biome sulfur_caves : Java 26.2 ou plus récent`",
+      "category": "normalized"
+     },
+     {
+      "en": "Archived — world data `chunks with only a bounding box in a partially projected structure` (×5)",
+      "fr": "Archivé — donnée de monde `chunks avec une englobante seule dans une structure partiellement projetée` (×5)",
+      "category": "archived"
+     }
+    ],
+    "detailed": 4,
+    "families": 4,
+    "truncated": 0,
+    "byCategory": {
+     "dropped": 13,
+     "archived": 5,
+     "normalized": 1,
+     "approximated": 1
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:39:15.721Z",
+    "bytes": 58080790,
+    "engine": "2.8.0",
+    "sha256": "b3b6fb2297ddc533006703c790872f22fc3e1bab72c46148eb8bc3e8dd4b6033",
+    "attempt": "1-w-ec88d3570291-1-145256e1-15ac-430d-9bca-829225cb95f5",
+    "reportSha256": "d0e9560b57dff645898da65d036b2e963f068e5cef9370bcc3b99975d5c45681",
+    "structuresSha256": "712ff573ef27e3053d8a6ef6eb417f68844b070cbeac8820806ad9e68282f836",
+    "constituantsSha256": "4f05316356c47d6299cae8c4cde1b9856a31835004b9917b2d90dbeab745d13d"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "btj",
+    "état": "complet",
+    "terrain": "cible",
+    "familles": [
+     {
+      "n": 9,
+      "id": "minecraft:trial_chambers",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 185,
+        "couverts": 185
+       },
+       "possible": "oui",
+       "complète": 9,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 185,
+        "présents": 185,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 9,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 13,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 1,
+      "id": "minecraft:fortress",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 1,
+        "couverts": 1
+       },
+       "possible": "oui",
+       "complète": 1,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 1,
+       "possible": true,
+       "instances": 1,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 6,
+        "présents": 6,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 1,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 0,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 1,
+      "id": "minecraft:pillager_outpost",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 25,
+        "couverts": 25
+       },
+       "possible": "oui",
+       "complète": 1,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 25,
+       "possible": true,
+       "instances": 1,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 25,
+        "présents": 25,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 1,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 0,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:abandoned_camp_wooded_badlands",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 1,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:bastion_remnant",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 3,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:buried_treasure",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 1,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:desert_pyramid",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 1,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:mineshaft",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 68,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:mineshaft_mesa",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 26,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:monument",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": true,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 1,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:nether_fossil",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 11,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:ocean_ruin_cold",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 1,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:ocean_ruin_warm",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 12,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:ruined_portal",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 1,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:ruined_portal_desert",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 3,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:ruined_portal_mountain",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 4,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:ruined_portal_nether",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 2,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:ruined_portal_ocean",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 2,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:shipwreck",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 8,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 0,
+      "id": "minecraft:village_desert",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 0,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 0
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 3,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     }
+    ],
+    "villages": {
+     "registres": 0
+    }
+   },
+   "sortiePubliee": {
+    "etag": "\"dc6ae4c6c9d3c585c73bb6f49bf659dd-mpu\"",
+    "bytes": 58080790,
+    "lastModified": "2026-12-21T15:39:15.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 795,
+  "analysis_ms": 3675,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "bedrock",
+    "seed": "1377170783025700458",
+    "lastPlayed": "1793146187",
+    "time": "18000",
+    "dataVersion": 10,
+    "chunks": 10807,
+    "regions": {
+     "nether": {
+      "0,0": "//8fAP//HwD//x8A//8fAP//HwD//w8A//8PAP//DwD//w8A//8PAP//DwD//w8A//8PAP//DwD//w8A//8PAP//DwD//w8A//8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8PAP//DwD//w8A//8PAP//DwD//w8A//8PAP//DwD//x8A//8fAP//HwD//x8A//8fAP//HwD//x8A//8PAP//DwD//w8A//8fAP//HwA=",
+      "-1,0": "APD//wDw//8A4P//AOD//wDg//8A8P//APD//wDw//8A8P//APD//wDw//8A8P//AOD//wDg//8A4P//AOD//wDg//8A4P//AOD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD//wDg//8A4P//AOD//wDg//8A4P//AOD//wDg//8A4P//AOD//wDg//8A4P//AOD//wDg//8A4P//APD//wDw//8A8P//APD//wDw//8="
+     },
+     "end": {
+      "0,0": "DwAAAA8AAAAPAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAADwAAAA8AAAA=",
+      "-2,3": "AAAAAAAAAAAAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,3": "AAAAAAAAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,0": "AAAA4AAAAOAAAADgAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAA4AAAAOA="
+     },
+     "overworld": {
+      "0,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,1": "//////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//fwD//38A//9/AP//fwD//38A//9/AP//fwD//38A//////////////////////////////////////////8=",
+      "0,-1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "1,0": "//8D4P//A+D//wPg//8D4P//A+D//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwA=",
+      "1,1": "//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "1,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wEAAP8BAAD/AwAA/wMAAP8fAAD//wEA//8BAP//AwA=",
+      "1,-1": "//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wPg//8D4P//A+A=",
+      "2,0": "HwAAAB8AAAAfAAAAHwAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "2,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAHwAAAB8AAAA=",
+      "3,3": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAA4AAAAOA=",
+      "3,4": "AAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "4,3": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/AAAAfwAAAH8AAAA=",
+      "4,4": "fwAAAH8AAAB/AAAAfwAAAH8AAAB/AAAAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-4,2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4fwAA+H8AAPh/AAD4fwAA+H8AAPh/AAA=",
+      "-4,3": "+H8AAPh/AAD4fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-4,1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wEAAP8BAAD/AQAA/wEAAP8BAAD/AQAA/wEAAP8BAAD/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-3,0": "AADw/wAA8P8AAPD/AAAA/gAAAP4AAAD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAfwAAwH8AAMB/AADAfwAAwH8AAMB/AADAfwAAwH8AAMB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-3,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAfAADwHwAA8B8AAPD/AADw/wAA8P8=",
+      "-3,1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAADwAAAA8AAAAPA=",
+      "-3,2": "AAAA8AAAAPAAAADwAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-587,585": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAIAAAACAAAAAgAAAAIA=",
+      "-587,586": "AAAAgAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-586,585": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAD8AAAA/AAAAPwAAAD8AAAA=",
+      "-586,586": "PwAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-2,0": "AwD//wMA//8DAP//AwD//wMA//8DAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//APj//wD4//8A+A/4APgP+AD4D/gA+A/4APgP+AD4D/gA+A/4AAAA+AAAAPg=",
+      "-2,1": "AAAA+AAAAPgAAAD4AAAA+AAAAPgAAAD4AAAAwAAAAAAAAAAAAAAAAID/AACA/wAAgP8AAID/AADg/wAA4P8AAOD/AADg/wAA4P8AAOA/AIDgPwCA4D8AgOA/AIAAAACAAAAAgAAAAIAAAACAAAAAgA8AAAAPAAAADwAAAA8AAAA=",
+      "-2,2": "DwAAAA8AAAAPAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-2,-1": "AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8DAP//AwD//wMA//8=",
+      "-2,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8AAP//AAD//wAA//8=",
+      "-1,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,1": "/////////////////////////////////////4D///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAP8AAAD/AAAA/wAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,-1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+     }
+    },
+    "secondes": []
+   },
+   "detectedType": "Bedrock",
+   "version": "Bedrock 1.26.50",
+   "sizeBytes": 131947514,
+   "sizeFormatted": "125.8 Mo",
+   "uncompressedBytes": 209677098,
+   "chunkCount": 1366,
+   "levelName": "J03",
+   "valid": true,
+   "gameMode": "creative",
+   "difficulty": "hard",
+   "spawn": "8, 301, 8",
+   "worldAgeTicks": 32713,
+   "worldRootPrefix": "",
+   "worldCount": 1,
+   "extractBytes": 209677098,
+   "players": [
+    {
+     "sourceId": "~local_player",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "xuid": null,
+     "msaId": null,
+     "identifiers": [],
+     "profile": {
+      "items": 0,
+      "armor": 0,
+      "ender": 0,
+      "xpLevel": 0,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 5,
+       "mode": "creative"
+      },
+      "slots": {
+       "inventory": [],
+       "armor": [],
+       "offhand": [],
+       "ender": []
+      },
+      "pos": [
+       148,
+       326,
+       -7
+      ],
+      "nameHints": [],
+      "empty": true
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "curedVillagers": 0,
+   "datapacks": [
+    {
+     "pack": "MCCB_J03_R6_5.zip",
+     "decision": "garde",
+     "declareCompatible": false,
+     "bloquants": [],
+     "nBloquants": 0,
+     "degrades": [],
+     "nDegrades": 0,
+     "nonVerifiables": [
+      "world_clock"
+     ],
+     "dependances": []
+    }
+   ]
+  },
+  "queue_to_done_ms": 18316,
+  "wall_s_worker_start_to_terminal": 18.637,
+  "converter": {
+   "memory_peak_bytes": 1984475136,
+   "cpu_usec": 58222027,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 301533996
+  },
+  "worker": {
+   "memory_peak_bytes": 100376576,
+   "cpu_usec": 1899174,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

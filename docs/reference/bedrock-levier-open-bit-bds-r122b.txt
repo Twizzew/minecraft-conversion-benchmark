@@ -1,0 +1,29 @@
+# Preuves R122b — serveur Bedrock officiel (BDS) 1.26.66.1, monde jetable mccb-r122b, 18/12/2026 23:54
+# Commandes : cmds-r122b.txt ; sortie brute : bds-sortie-r122b.txt
+# Levier posé (setblock avec états) sur un support, lampe de redstone posée À CÔTÉ après le levier ; testforblock du levier puis de la lampe allumée.
+# Lecture : lampe allumée ⇔ open_bit = 1, pour les 4 orientations au sol / au plafond (nord-sud, est-ouest) et au mur — open_bit EST l'état alimenté.
+levier up_north_south 0 -> lampe (3,150,2) : The block at 3,150,2 is Redstone Lamp (expected: Lit Redstone Lamp).
+levier up_north_south 1 -> lampe (7,150,2) : Successfully found the block at 7,150,2.
+levier up_east_west 0 -> lampe (11,150,2) : The block at 11,150,2 is Redstone Lamp (expected: Lit Redstone Lamp).
+levier up_east_west 1 -> lampe (15,150,2) : Successfully found the block at 15,150,2.
+levier down_north_south 0 -> lampe (19,150,2) : The block at 19,150,2 is Redstone Lamp (expected: Lit Redstone Lamp).
+levier down_north_south 1 -> lampe (23,150,2) : Successfully found the block at 23,150,2.
+levier down_east_west 0 -> lampe (27,150,2) : The block at 27,150,2 is Redstone Lamp (expected: Lit Redstone Lamp).
+levier down_east_west 1 -> lampe (31,150,2) : Successfully found the block at 31,150,2.
+levier north 1 -> lampe (35,150,2) : Successfully found the block at 35,150,2.
+levier north 0 -> lampe (39,150,2) : The block at 39,150,2 is Redstone Lamp (expected: Lit Redstone Lamp).
+# Urne (pitcher_crop) : growth 1 à 7 acceptés par le jeu (testforblock réussi) ; aucun objet relevé après destruction (pas de joueur, butin non observé) — stade non prouvé.
+[2026-12-18 23:55:01:583 INFO] Successfully found the block at 6,150,8.
+[2026-12-18 23:55:01:694 INFO] Successfully found the block at 10,150,8.
+[2026-12-18 23:55:01:816 INFO] Successfully found the block at 14,150,8.
+[2026-12-18 23:55:01:941 INFO] Successfully found the block at 18,150,8.
+[2026-12-18 23:55:02:065 INFO] Successfully found the block at 22,150,8.
+[2026-12-18 23:55:02:191 INFO] Successfully found the block at 26,150,8.
+[2026-12-18 23:55:02:314 INFO] Successfully found the block at 30,150,8.
+[2026-12-18 23:55:04:062 ERROR] No targets matched selector
+[2026-12-18 23:55:04:124 ERROR] No targets matched selector
+[2026-12-18 23:55:04:187 ERROR] No targets matched selector
+[2026-12-18 23:55:04:249 ERROR] No targets matched selector
+[2026-12-18 23:55:04:310 ERROR] No targets matched selector
+[2026-12-18 23:55:04:373 ERROR] No targets matched selector
+[2026-12-18 23:55:04:436 ERROR] No targets matched selector

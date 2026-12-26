@@ -1,0 +1,317 @@
+# R122c-B10 et R122c-B9 — serveur Bedrock officiel (bedrock_server 1.26.66.1), copie jetable _work-banc-mutations/audit-agent-6/bds-test,
+# localhost (ports 19632/19633), pic mémoire ≤ 625 Mo, 19/12/2026. Lanceur : audit-agent-6/lancer-bds.mjs ; commandes : bds-*.txt ; sorties brutes : bds-sortie-*.txt.
+#
+# QUESTION 1 (B10) : le jeu Bedrock RECALCULE-t-il au CHARGEMENT d'un chunk un état de voisinage ou de redstone incohérent écrit par une sortie ?
+# Méthode : la sortie J → B de Chunker 1.21.0 pour J01 (03-conversions-chunker-1.21.0/J01_aller/output.mcworld, inchangée, copiée dans le serveur
+# jetable) écrit, pour les blocs de la matrice J01 entourés de BARRIÈRES (aucun signal), les états Java traduits tels quels (lecteur MCCB :
+# audit-agent-6/murs-sortie.mjs, redstone-sortie.mjs). Chunk chargé du disque (zone de tick), « testforblock » de l'état ÉCRIT et de l'état
+# « au repos » : (a) tout de suite, (b) après 30 s de ticks, (c) après redémarrage ; témoin : mise à jour de voisin (barrière retirée).
+# Lecture : état écrit retrouvé en (a), (b) et (c) = GARDÉ au chargement ; état au repos trouvé dès (a) = RECALCULÉ au chargement.
+
+## Chargement 1 (murs, poudre, portillon, barrière, escalier)
+#note === CHARGEMENT 1 : premiers tests (chunk lu du disque, mis à jour vers 1.26.66) ===
+#note mur 1 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false]
+    → OUI (état trouvé)
+#note mur 2 1125 305 1045 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_west"="short","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_post_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1125 305 1045 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_west"="short","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_post_bit"=false]
+    → OUI (état trouvé)
+#note poudre 1059 305 1295 redstone_wire ["redstone_signal"=10] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1059 305 1295 redstone_wire ["redstone_signal"=10]
+    → NON (état différent)
+#note portillon 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true]
+    → OUI (état trouvé)
+#note portillon 2 1109 305 1245 fence_gate ["in_wall_bit"=true,"open_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1245 fence_gate ["in_wall_bit"=true,"open_bit"=false]
+    → OUI (état trouvé)
+#note barriere (aucune connexion écrite) 1091 305 1179 oak_fence ["minecraft:connection_north"=false,"minecraft:connection_east"=false,"minecraft:connection_west"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1091 305 1179 oak_fence ["minecraft:connection_north"=false,"minecraft:connection_east"=false,"minecraft:connection_west"=false]
+    → OUI (état trouvé)
+#note barriere : connexions recalculées ? 1091 305 1179 oak_fence ["minecraft:connection_north"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1091 305 1179 oak_fence ["minecraft:connection_north"=true]
+    → NON (état différent)
+#note escalier (pas de coin écrit) 1057 305 1311 oak_stairs ["minecraft:corner"="none"] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1057 305 1311 oak_stairs ["minecraft:corner"="none"]
+    → OUI (état trouvé)
+#note === après 30 s de ticks ===
+#note mur 1 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false]
+    → OUI (état trouvé)
+#note mur 2 1125 305 1045 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_west"="short","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_post_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1125 305 1045 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_west"="short","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_post_bit"=false]
+    → OUI (état trouvé)
+#note poudre 1059 305 1295 redstone_wire ["redstone_signal"=10] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1059 305 1295 redstone_wire ["redstone_signal"=10]
+    → NON (état différent)
+#note portillon 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true]
+    → OUI (état trouvé)
+#note portillon 2 1109 305 1245 fence_gate ["in_wall_bit"=true,"open_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1245 fence_gate ["in_wall_bit"=true,"open_bit"=false]
+    → OUI (état trouvé)
+#note barriere (aucune connexion écrite) 1091 305 1179 oak_fence ["minecraft:connection_north"=false,"minecraft:connection_east"=false,"minecraft:connection_west"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1091 305 1179 oak_fence ["minecraft:connection_north"=false,"minecraft:connection_east"=false,"minecraft:connection_west"=false]
+    → OUI (état trouvé)
+#note barriere : connexions recalculées ? 1091 305 1179 oak_fence ["minecraft:connection_north"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1091 305 1179 oak_fence ["minecraft:connection_north"=true]
+    → NON (état différent)
+#note escalier (pas de coin écrit) 1057 305 1311 oak_stairs ["minecraft:corner"="none"] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1057 305 1311 oak_stairs ["minecraft:corner"="none"]
+    → OUI (état trouvé)
+
+## Chargement 2 (redémarrage) puis témoin
+#note === CHARGEMENT 2 (redémarrage) ===
+#note mur 1 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false]
+    → OUI (état trouvé)
+#note mur 2 1125 305 1045 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_west"="short","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_post_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1125 305 1045 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_west"="short","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_post_bit"=false]
+    → OUI (état trouvé)
+#note poudre 1059 305 1295 redstone_wire ["redstone_signal"=10] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1059 305 1295 redstone_wire ["redstone_signal"=10]
+    → NON (état différent)
+#note portillon 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true]
+    → OUI (état trouvé)
+#note portillon 2 1109 305 1245 fence_gate ["in_wall_bit"=true,"open_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1245 fence_gate ["in_wall_bit"=true,"open_bit"=false]
+    → OUI (état trouvé)
+#note barriere (aucune connexion écrite) 1091 305 1179 oak_fence ["minecraft:connection_north"=false,"minecraft:connection_east"=false,"minecraft:connection_west"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1091 305 1179 oak_fence ["minecraft:connection_north"=false,"minecraft:connection_east"=false,"minecraft:connection_west"=false]
+    → OUI (état trouvé)
+#note barriere : connexions recalculées ? 1091 305 1179 oak_fence ["minecraft:connection_north"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1091 305 1179 oak_fence ["minecraft:connection_north"=true]
+    → NON (état différent)
+#note escalier (pas de coin écrit) 1057 305 1311 oak_stairs ["minecraft:corner"="none"] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1057 305 1311 oak_stairs ["minecraft:corner"="none"]
+    → OUI (état trouvé)
+#note === TÉMOIN : barrière retirée à côté du mur 1 et du portillon (mise à jour de voisin) ===
+#note mur 1 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1125 305 1043 cobblestone_wall ["wall_connection_type_north"="tall","wall_connection_type_east"="none","wall_connection_type_south"="none","wall_connection_type_west"="none","wall_post_bit"=false]
+    → NON (état différent)
+#note poudre 1059 305 1295 redstone_wire ["redstone_signal"=10] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1059 305 1295 redstone_wire ["redstone_signal"=10]
+    → NON (état différent)
+#note portillon 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true]
+    → NON (état différent)
+#note portillon 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true] (état ÉCRIT par la sortie, voisins : barrières)
+> testforblock 1109 305 1241 fence_gate ["in_wall_bit"=true,"open_bit"=true]
+    → NON (état différent)
+
+## Chargement 3 (distributeur, rail, poudre, bouton, fil)
+#note === CHARGEMENT (première lecture de ces chunks) ===
+#note minecraft:dispenser 1007 305 1191 → minecraft:dispenser triggered_bit=1 (écrit par la sortie)
+> testforblock 1007 305 1191 dispenser ["triggered_bit"=true]
+    → NON (état différent)
+> testforblock 1007 305 1191 dispenser ["triggered_bit"=false]
+    → OUI (état trouvé)
+#note minecraft:powered_rail 1025 305 1045 → minecraft:golden_rail rail_data_bit=1 (écrit par la sortie)
+> testforblock 1025 305 1045 golden_rail ["rail_data_bit"=true]
+    → NON (état différent)
+> testforblock 1025 305 1045 golden_rail ["rail_data_bit"=false]
+    → OUI (état trouvé)
+#note minecraft:redstone_wire 1063 305 1015 → minecraft:redstone_wire redstone_signal=4 (écrit par la sortie)
+> testforblock 1063 305 1015 redstone_wire ["redstone_signal"=4]
+    → NON (état différent)
+> testforblock 1063 305 1015 redstone_wire ["redstone_signal"=0]
+    → OUI (état trouvé)
+#note minecraft:stone_button 1091 305 1031 → minecraft:stone_button button_pressed_bit=1 (écrit par la sortie)
+> testforblock 1091 305 1031 stone_button ["button_pressed_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1091 305 1031 stone_button ["button_pressed_bit"=false]
+    → NON (état différent)
+#note minecraft:tripwire 1119 305 1263 → minecraft:trip_wire powered_bit=1 (écrit par la sortie)
+> testforblock 1119 305 1263 trip_wire ["powered_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1119 305 1263 trip_wire ["powered_bit"=false]
+    → NON (état différent)
+#note minecraft:light_weighted_pressure_plate 1137 305 1165 → minecraft:light_weighted_pressure_plate redstone_signal=4 (écrit par la sortie)
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=4]
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=0]
+#note minecraft:comparator 1137 305 1225 → minecraft:powered_comparator output_lit_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=true]
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=false]
+#note minecraft:daylight_detector 1137 305 1253 → minecraft:daylight_detector_inverted redstone_signal=5 (écrit par la sortie)
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=5]
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=0]
+#note minecraft:hopper 1137 305 1331 → minecraft:hopper toggle_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1331 hopper ["toggle_bit"=true]
+> testforblock 1137 305 1331 hopper ["toggle_bit"=false]
+#note minecraft:observer 1177 305 1227 → minecraft:observer powered_bit=1 (écrit par la sortie)
+> testforblock 1177 305 1227 observer ["powered_bit"=true]
+
+## Chargement 4 (redémarrage)
+#note === REDÉMARRAGE ===
+#note minecraft:dispenser 1007 305 1191 → minecraft:dispenser triggered_bit=1 (écrit par la sortie)
+> testforblock 1007 305 1191 dispenser ["triggered_bit"=true]
+    → NON (état différent)
+> testforblock 1007 305 1191 dispenser ["triggered_bit"=false]
+    → OUI (état trouvé)
+#note minecraft:powered_rail 1025 305 1045 → minecraft:golden_rail rail_data_bit=1 (écrit par la sortie)
+> testforblock 1025 305 1045 golden_rail ["rail_data_bit"=true]
+    → NON (état différent)
+> testforblock 1025 305 1045 golden_rail ["rail_data_bit"=false]
+    → OUI (état trouvé)
+#note minecraft:redstone_wire 1063 305 1015 → minecraft:redstone_wire redstone_signal=4 (écrit par la sortie)
+> testforblock 1063 305 1015 redstone_wire ["redstone_signal"=4]
+    → NON (état différent)
+> testforblock 1063 305 1015 redstone_wire ["redstone_signal"=0]
+    → OUI (état trouvé)
+#note minecraft:stone_button 1091 305 1031 → minecraft:stone_button button_pressed_bit=1 (écrit par la sortie)
+> testforblock 1091 305 1031 stone_button ["button_pressed_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1091 305 1031 stone_button ["button_pressed_bit"=false]
+
+## Chargement 5 (plaque pondérée, comparateur, capteur de lumière, entonnoir, observateur, paratonnerre)
+#note === CHARGEMENT (première lecture de ces chunks) ===
+#note minecraft:light_weighted_pressure_plate 1137 305 1165 → minecraft:light_weighted_pressure_plate redstone_signal=4 (écrit par la sortie)
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=4]
+    → OUI (état trouvé)
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=0]
+    → NON (état différent)
+#note minecraft:comparator 1137 305 1225 → minecraft:powered_comparator output_lit_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=false]
+    → NON (état différent)
+#note minecraft:daylight_detector 1137 305 1253 → minecraft:daylight_detector_inverted redstone_signal=5 (écrit par la sortie)
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=5]
+    → NON (état différent)
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=0]
+    → NON (état différent)
+#note minecraft:hopper 1137 305 1331 → minecraft:hopper toggle_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1331 hopper ["toggle_bit"=true]
+    → NON (état différent)
+> testforblock 1137 305 1331 hopper ["toggle_bit"=false]
+    → OUI (état trouvé)
+#note minecraft:observer 1177 305 1227 → minecraft:observer powered_bit=1 (écrit par la sortie)
+> testforblock 1177 305 1227 observer ["powered_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1177 305 1227 observer ["powered_bit"=false]
+    → NON (état différent)
+#note minecraft:lightning_rod 1351 305 1247 → minecraft:lightning_rod powered_bit=1 (écrit par la sortie)
+> testforblock 1351 305 1247 lightning_rod ["powered_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1351 305 1247 lightning_rod ["powered_bit"=false]
+    → NON (état différent)
+#note === après 30 s ===
+#note minecraft:light_weighted_pressure_plate 1137 305 1165 → minecraft:light_weighted_pressure_plate redstone_signal=4 (écrit par la sortie)
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=4]
+    → OUI (état trouvé)
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=0]
+    → NON (état différent)
+#note minecraft:comparator 1137 305 1225 → minecraft:powered_comparator output_lit_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=false]
+    → NON (état différent)
+#note minecraft:daylight_detector 1137 305 1253 → minecraft:daylight_detector_inverted redstone_signal=5 (écrit par la sortie)
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=5]
+    → NON (état différent)
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=0]
+    → NON (état différent)
+#note minecraft:hopper 1137 305 1331 → minecraft:hopper toggle_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1331 hopper ["toggle_bit"=true]
+    → NON (état différent)
+> testforblock 1137 305 1331 hopper ["toggle_bit"=false]
+    → OUI (état trouvé)
+#note minecraft:observer 1177 305 1227 → minecraft:observer powered_bit=1 (écrit par la sortie)
+> testforblock 1177 305 1227 observer ["powered_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1177 305 1227 observer ["powered_bit"=false]
+    → NON (état différent)
+#note minecraft:lightning_rod 1351 305 1247 → minecraft:lightning_rod powered_bit=1 (écrit par la sortie)
+> testforblock 1351 305 1247 lightning_rod ["powered_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1351 305 1247 lightning_rod ["powered_bit"=false]
+    → NON (état différent)
+
+## Chargement 6 (redémarrage)
+#note === REDÉMARRAGE ===
+#note minecraft:light_weighted_pressure_plate 1137 305 1165 → minecraft:light_weighted_pressure_plate redstone_signal=4 (écrit par la sortie)
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=4]
+    → OUI (état trouvé)
+> testforblock 1137 305 1165 light_weighted_pressure_plate ["redstone_signal"=0]
+    → NON (état différent)
+#note minecraft:comparator 1137 305 1225 → minecraft:powered_comparator output_lit_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1137 305 1225 powered_comparator ["output_lit_bit"=false]
+    → NON (état différent)
+#note minecraft:daylight_detector 1137 305 1253 → minecraft:daylight_detector_inverted redstone_signal=5 (écrit par la sortie)
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=5]
+    → NON (état différent)
+> testforblock 1137 305 1253 daylight_detector_inverted ["redstone_signal"=0]
+    → NON (état différent)
+#note minecraft:hopper 1137 305 1331 → minecraft:hopper toggle_bit=1 (écrit par la sortie)
+> testforblock 1137 305 1331 hopper ["toggle_bit"=true]
+    → NON (état différent)
+> testforblock 1137 305 1331 hopper ["toggle_bit"=false]
+    → OUI (état trouvé)
+#note minecraft:observer 1177 305 1227 → minecraft:observer powered_bit=1 (écrit par la sortie)
+> testforblock 1177 305 1227 observer ["powered_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1177 305 1227 observer ["powered_bit"=false]
+    → NON (état différent)
+#note minecraft:lightning_rod 1351 305 1247 → minecraft:lightning_rod powered_bit=1 (écrit par la sortie)
+> testforblock 1351 305 1247 lightning_rod ["powered_bit"=true]
+    → OUI (état trouvé)
+> testforblock 1351 305 1247 lightning_rod ["powered_bit"=false]
+    → NON (état différent)
+
+## Synthèse
+GARDÉS au chargement (jugés au retour Bedrock, R122c-B10) : wall_connection_type_* et wall_post_bit (mur), in_wall_bit (portillon), button_pressed_bit (bouton),
+  powered_bit (fil de déclenchement, observateur, paratonnerre), redstone_signal (plaque pondérée), output_lit_bit (comparateur).
+RECALCULÉS au chargement (restent dérivés) : redstone_signal (poudre, capteur de lumière inversé), triggered_bit (distributeur), rail_data_bit (rail),
+  toggle_bit (entonnoir).
+NON MESURÉS : minecraft:connection_* (barrière : la sortie n'écrit pas la clé ; défaut false trouvé), minecraft:corner (escalier : clé non écrite),
+  toggle_bit (cloche : écrit 0), et les autres clés de NON_JUGE (update_bit, stability_check, suspended_bit, phase sculk, inclinaison, locked, bottom…).
+
+# QUESTION 1 bis : placement PAR COMMANDE (setblock avec états, structure load d'un bloc copié seul) — l'état est recalculé à la POSE (murs,
+# barrière, portillon, poudre, entonnoir, distributeur, rail, observateur, fil) : bds-sortie-passe1.txt, bds-sortie-passe1b.txt. Ce n'est pas un
+# chargement ; c'est pourquoi la question 1 est mesurée sur une sortie réelle.
+
+# QUESTION 2 (B9) : un corail Bedrock VIVANT sans eau dans sa case meurt-il, ou doit-il être noyé ?
+# Méthode : monde jetable mccb-r122c ; éventails de corail (tube_coral_fan) et corail (tube_coral) posés (a) à l'air sec, sans eau autour ; (b)
+# entourés d'eau sur 4 côtés, sans eau dans leur case ; (c) éventail posé dans une case d'eau. Zone de tick ; randomtickspeed 4096 pendant 60 s ;
+# témoin des ticks aléatoires : terre posée à côté d'herbe, devenue herbe. Lecture : « Dead … » attendu si le corail meurt.
+#note === état de départ (coraux posés à la passe 1, 2,150,20 sec ; 8 et 16 entourés d'eau, sans eau dans leur case) ===
+> testforblock 2 150 20 tube_coral_fan
+    → OUI (état trouvé)
+> testforblock 8 150 20 tube_coral_fan
+    → OUI (état trouvé)
+> testforblock 16 150 20 tube_coral
+    → OUI (état trouvé)
+#note === nouveaux témoins : éventail sec, éventail entouré d'eau, éventail dans l'eau (eau posée puis éventail dans la même case) ; terre à côté d'herbe ===
+#note === après 60 s à randomtickspeed 4096 ===
+> testforblock 2 150 20 tube_coral_fan
+    → OUI (état trouvé)
+> testforblock 2 150 20 dead_tube_coral_fan
+    → NON : Tube Coral Fan (expected: Dead Tube Coral Fan).
+> testforblock 8 150 20 tube_coral_fan
+    → OUI (état trouvé)
+> testforblock 8 150 20 dead_tube_coral_fan
+    → NON : Tube Coral Fan (expected: Dead Tube Coral Fan).
+> testforblock 16 150 20 tube_coral
+    → OUI (état trouvé)
+> testforblock 16 150 20 dead_tube_coral
+    → NON : Tube Coral (expected: Dead Tube Coral).
+> testforblock 35 150 20 tube_coral_fan
+    → OUI (état trouvé)
+> testforblock 35 150 20 dead_tube_coral_fan
+    → NON : Tube Coral Fan (expected: Dead Tube Coral Fan).
+> testforblock 40 150 20 tube_coral_fan
+    → OUI (état trouvé)
+> testforblock 40 150 20 dead_tube_coral_fan
+    → NON : Tube Coral Fan (expected: Dead Tube Coral Fan).
+> testforblock 44 150 20 tube_coral_fan
+    → OUI (état trouvé)
+> testforblock 44 150 20 dead_tube_coral_fan
+    → NON : Tube Coral Fan (expected: Dead Tube Coral Fan).
+> testforblock 51 149 20 grass_block
+    → OUI (état trouvé)
+Synthèse : AUCUN corail ne meurt, même entièrement au sec (ticks aléatoires actifs : témoin herbe vérifié). En Bedrock 1.26.66, un corail vivant
+n'a PAS besoin d'eau dans sa case pour rester vivant : l'eau ajoutée dans la case d'un corail Java non noyé (J03) n'est pas une adaptation
+imposée par l'édition. Règle inchangée : eau ajoutée = écart (terrain.water).

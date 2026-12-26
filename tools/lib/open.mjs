@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { REPO_ROOT, WORK_ROOT, extractArchive, findWorldRoot, detectEdition, sha256File } from './archive.mjs';
+import { REPO_ROOT, WORK_ROOT, extractArchive, findWorldRoot, detectEdition, sha256File, releverArbre, arbreConforme, poserCache } from './archive.mjs';
 import { JavaWorld } from './java/world.mjs';
 import { BedrockWorld } from './bedrock/world.mjs';
 import { JAVA_REFERENCE_VERSION } from './registry.mjs';
@@ -51,10 +51,34 @@ export function javaJarSha256() {
   if (!jarSha) jarSha = crypto.createHash('sha256').update(fs.readFileSync(minecraftClasspath().split(path.delimiter)[0])).digest('hex');
   return jarSha;
 }
+/**
+ * R115-10 — IDENTITÉ de ce qui s'exécute réellement : jar, manifeste, chaque bibliothèque du classpath dans l'ordre (DataFixerUpper compris), moteur Java et
+ * normaliseur. `environnement` en est l'empreinte : écrite dans le monde normalisé, elle est exigée à sa relecture et citée par la notation. Le
+ * manifeste est relevé à part (déclaration, jamais exécutée : le lanceur la réécrit — 3 contenus du 09 au 14/12/2026 pour un même jar). Avant, le
+ * cache ne connaissait que huit caractères de l'empreinte du jar : un monde normalisé avec d'autres bibliothèques était repris sous une identité conforme.
+ */
+export function identiteDe(entries, { runtime = '', normaliseur = NORMALIZER_SHA256 } = {}) {
+  const h = (a, f) => crypto.createHash(a).update(fs.readFileSync(f)).digest('hex'), jar = entries[0], manifeste = path.join(path.dirname(jar), `${path.basename(jar, '.jar')}.json`);
+  const bibliotheques = entries.slice(1).map((f) => ({ fichier: f, sha1: h('sha1', f) })), classpath_sha256 = crypto.createHash('sha256').update(bibliotheques.map((b) => `${b.sha1}  ${path.basename(b.fichier)}\n`).join('')).digest('hex');
+  const r = { jar, manifeste, jar_sha256: h('sha256', jar), manifest_sha256: h('sha256', manifeste), bibliotheques, classpath_sha256, java_runtime: runtime };
+  r.environnement = crypto.createHash('sha256').update([r.jar_sha256, classpath_sha256, runtime, normaliseur].join('\n')).digest('hex'); return r;
+}
+let _identite = null;
+export function identiteJava() {
+  if (_identite) return _identite; const rt = spawnSync(javaExecutable(), ['-version'], { encoding: 'utf8' });
+  const runtime = String(rt.stderr || rt.stdout || '').split(/\r?\n/).filter((l) => l && !/^Picked up /.test(l)).slice(0, 2).join(' | ');
+  return (_identite = identiteDe(minecraftClasspath().split(path.delimiter).filter(Boolean), { runtime }));
+}
+/** Un monde normalisé gardé est-il réutilisable ? Relevé intact ET normalisé par CET environnement (relevé sans identité : refait). */
+export const cacheReutilisable = (out, releve, environnement) => { try { const r = JSON.parse(fs.readFileSync(releve, 'utf8')); return r.environnement === environnement && arbreConforme(out, r.fichiers); } catch { return false; } };
 export function normalizeJava(worldRoot, cacheKey) {
+  const { environnement } = identiteJava();
   const out = path.join(WORK_ROOT, 'normalized', `${cacheKey}-java${JAVA_REFERENCE_VERSION}-n${NORMALIZER_SHA256.slice(0, 8)}-j${javaJarSha256().slice(0, 8)}`);
   const report = path.join(out, 'normalize-report.json');
-  if (!fs.existsSync(report)) {
+  // Audit r114 (I33) : un monde normalisé en cache n'est réutilisé que s'il est intact (relevé pris à la normalisation) ;
+  // sinon il est refait à partir du monde extrait (lui-même contrôlé).
+  const releve = path.join(out, '.mccb-cache.json');
+  if (!(fs.existsSync(report) && cacheReutilisable(out, releve, environnement))) {
     const tmp = `${out}.tmp-${process.pid}`;
     // Minecraft's logger writes ./logs: run it in the work folder, never in the repository.
     const cwd = path.join(WORK_ROOT, 'java-cwd');
@@ -70,13 +94,14 @@ export function normalizeJava(worldRoot, cacheKey) {
       throw err;
     }
     fs.writeFileSync(path.join(tmp, 'normalize-stdout.txt'), (r.stdout || '').slice(-20000));
-    fs.renameSync(tmp, out);
+    fs.writeFileSync(path.join(tmp, '.mccb-cache.json'), JSON.stringify({ environnement, fichiers: releverArbre(tmp) }) + '\n');
+    poserCache(tmp, out, () => cacheReutilisable(out, releve, environnement));
   }
   const rep = readJson(report);
-  if (rep.world_opens === false) return { root: null, report: rep, opens: false };
+  if (rep.world_opens === false) return { root: null, report: rep, opens: false, environnement };
   const saves = path.join(out, 'saves');
   const name = fs.readdirSync(saves)[0];
-  return { root: path.join(saves, name), report: rep, opens: true };
+  return { root: path.join(saves, name), report: rep, opens: true, environnement };
 }
 
 /** Open an archive as a world. Java: normalised copy. Returns { edition, world, sha256, rawRoot, normalize }. */
@@ -89,12 +114,14 @@ export async function openArchive(file, { expectSha256 } = {}) {
     return { edition, world, sha256, rawRoot };
   }
   const norm = normalizeJava(rawRoot, sha256);
-  if (!norm.opens) return { edition, world: null, sha256, rawRoot, normalize: norm.report, worldOpens: false };
+  if (!norm.opens) return { edition, world: null, sha256, rawRoot, normalize: norm.report, environnement: norm.environnement, worldOpens: false };
   const world = await JavaWorld.open(norm.root);
   world.rawRoot = rawRoot;
-  return { edition, world, sha256, rawRoot, normalize: norm.report, worldOpens: true };
+  return { edition, world, sha256, rawRoot, normalize: norm.report, environnement: norm.environnement, worldOpens: true };
 }
 
+/** Monde source d'une évaluation (R128-76, R128-77) : déjà ouvert (`_mondeSource`, essais) ou rouvert d'après l'identifiant ; null si aucun des deux. */
+export const mondeSource = async (ctx) => ctx._mondeSource ?? (ctx.worldId ? (await openSource(ctx.worldId)).world : null);
 export async function openSource(worldId) {
   const w = worldEntry(worldId);
   const file = path.join(w.asset.local_dir ? path.join(REPO_ROOT, w.asset.local_dir) : sourcesDir(), w.asset.name);

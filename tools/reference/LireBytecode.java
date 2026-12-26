@@ -1,0 +1,4 @@
+// Lecture du code d’une méthode du jeu (JDK 25, java.lang.classfile — aucun javap sur ce poste) : java -cp <classpath 26.3> tools/reference/LireBytecode.java <classe> <expr. des méthodes>
+import java.lang.classfile.*;
+public class LireBytecode { public static void main(String[] a) throws Exception { var in = LireBytecode.class.getClassLoader().getResourceAsStream(a[0].replace('.','/')+".class"); var cm = ClassFile.of().parse(in.readAllBytes());
+ for (var m : cm.methods()) { String n = m.methodName().stringValue(); if (!n.matches(a[1])) continue; System.out.println("== "+n+m.methodType().stringValue()); m.code().ifPresent(c -> c.forEach(e -> { if (e instanceof Instruction i) System.out.println("  "+i); else if (e instanceof java.lang.classfile.instruction.LabelTarget l) System.out.println(" L"+l.label().hashCode()%10000);} )); } } }

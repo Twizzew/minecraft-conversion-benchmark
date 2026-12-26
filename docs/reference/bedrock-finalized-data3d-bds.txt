@@ -1,0 +1,20 @@
+Clé FinalizedState (0x36) et Data3D (0x2b) raccourci — mesures au serveur officiel, 06/12/2026 (audit O5, O6 ; règle 88)
+Serveur : Bedrock Dedicated Server 1.26.66.1, monde mccb-defauts ; chunks générés par le serveur lui-même
+(-30,-34), (2,-34), (-11,-10). Base modifiée hors jeu, puis chunk rechargé (zone active, rayon 1) et réenregistré
+(bloc posé puis retiré à y=318). Programmes : _work-banc-mutations/o5-finalise.mjs, o5b.mjs, o6-data3d.mjs.
+
+1. FinalizedState, chunk naturel avec marqueurs (bloc de diamant à y=200 et y=40)
+   A clé supprimée → relue 2 ; marqueurs gardés ; aucun sous-chunk changé
+   B 0              → relue 2 ; idem
+   C 1              → relue 2 ; idem
+   (2e passage, B=1 et C=0 : même résultat)
+2. Test décisif : les 3 chunks remplis de pierre de y=-60 à y=300 (92 416 blocs), puis A clé supprimée, B 1, C 2 (témoin)
+   relecture : A 2, B 2, C 2 ; 92 416 blocs de pierre dans chaque chunk — aucun minerai, arbre ni autre décoration ajouté.
+   => sur un chunk qui a des sous-chunks, le jeu ne régénère ni ne redécore, quelle que soit la clé : il la réécrit à 2.
+   Non mesuré : chunk SANS sous-chunk (rien à juger) ; tampon de version de chunk (0x2c) ancien.
+3. Data3D coupé après 8 piles (y -64..63 ; 24 piles écrites par le jeu, les dernières en « copie » 0xFF)
+   relecture : 24 piles ; piles 0–7 inchangées, piles 8–23 = « copie » (0xFF) de la pile 7.
+   => une pile non écrite prend la valeur de la dernière pile écrite.
+4. Java (jar 26.3, lu, non exécuté) : une section absente du chunk est créée au chargement par
+   net/minecraft/world/level/chunk/PalettedContainerFactory (champ defaultBiome = Biomes.PLAINS, méthode createForBiomes).
+   => biome `plains`.

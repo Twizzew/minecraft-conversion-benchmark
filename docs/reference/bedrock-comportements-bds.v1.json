@@ -1,0 +1,7113 @@
+{
+ "source": "serveur officiel Bedrock 1.26.70.3, packs vanilla",
+ "types": {
+  "minecraft:allay": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.pickup_items"
+     ]
+    ],
+    "composants": {
+     "behavior.pickup_items": {
+      "par": [
+       "pickup_item"
+      ],
+      "etat": [
+       "pickup_item_delay"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "pickup_item_delay"
+   ]
+  },
+  "minecraft:armadillo": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.look_at_player",
+      "behavior.random_look_around",
+      "behavior.random_stroll",
+      "behavior.tempt",
+      "breedable",
+      "damage_sensor",
+      "experience_reward",
+      "interact",
+      "leashable_to",
+      "spawn_entity"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "adult_unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.look_at_player": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.random_look_around": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.random_stroll": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "adult"
+      ]
+     },
+     "damage_sensor": {
+      "par": [
+       "unrolled",
+       "rolled_up"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "adult"
+      ]
+     },
+     "spawn_entity": {
+      "par": [
+       "adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "behavior.look_at_player",
+      "behavior.random_look_around",
+      "behavior.random_stroll",
+      "behavior.tempt",
+      "damage_sensor",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_unrolled"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "baby_unrolled"
+      ],
+      "etat": [
+       "adult",
+       "adult_unrolled",
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.look_at_player": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.random_look_around": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.random_stroll": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "unrolled"
+      ],
+      "etat": [
+       "rolled_up",
+       "rolled_up_with_threats"
+      ]
+     },
+     "damage_sensor": {
+      "par": [
+       "unrolled",
+       "rolled_up"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_unrolled"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "rolled_up",
+    "rolled_up_with_threats",
+    "rolled_up_without_threats"
+   ]
+  },
+  "minecraft:axolotl": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "environment_sensor",
+      "experience_reward",
+      "leashable_to"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "axolotl_adult"
+      ],
+      "etat": [
+       "axolotl_baby"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "axolotl_adult"
+      ],
+      "etat": [
+       "axolotl_baby"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "axolotl_in_water",
+       "axolotl_on_land_in_rain"
+      ],
+      "etat": [
+       "axolotl_on_land"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "axolotl_adult"
+      ],
+      "etat": [
+       "axolotl_baby"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "axolotl_adult"
+      ],
+      "etat": [
+       "axolotl_baby"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "environment_sensor",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "axolotl_baby"
+      ],
+      "etat": [
+       "axolotl_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "axolotl_baby"
+      ],
+      "etat": [
+       "axolotl_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "axolotl_in_water",
+       "axolotl_on_land_in_rain"
+      ],
+      "etat": [
+       "axolotl_on_land"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "axolotl_baby"
+      ],
+      "etat": [
+       "axolotl_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "axolotl_dried",
+    "axolotl_on_land",
+    "axolotl_on_land_in_rain"
+   ]
+  },
+  "minecraft:bee": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.hurt_by_target",
+      "behavior.move_to_block",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "timer"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "bee_adult"
+      ]
+     },
+     "behavior.hurt_by_target": {
+      "par": [
+       "track_attacker"
+      ],
+      "etat": [
+       "countdown_to_perish"
+      ]
+     },
+     "behavior.move_to_block": {
+      "par": [
+       "look_for_food",
+       "find_hive"
+      ],
+      "etat": [
+       "abort_shelter_detection",
+       "countdown_to_perish",
+       "has_nectar",
+       "return_to_home"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "bee_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "bee_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "bee_adult"
+      ]
+     },
+     "timer": {
+      "par": [
+       "escape_fire",
+       "countdown_to_perish",
+       "take_nearest_target",
+       "look_for_food",
+       "find_hive",
+       "hive_full"
+      ],
+      "etat": [
+       "abort_shelter_detection",
+       "has_nectar",
+       "return_to_home"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "environment_sensor"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "behavior.hurt_by_target",
+      "behavior.move_to_block",
+      "environment_sensor",
+      "is_baby",
+      "timer"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "bee_baby"
+      ],
+      "etat": [
+       "bee_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "bee_baby"
+      ],
+      "etat": [
+       "bee_adult"
+      ]
+     },
+     "behavior.hurt_by_target": {
+      "par": [
+       "track_attacker"
+      ],
+      "etat": [
+       "countdown_to_perish"
+      ]
+     },
+     "behavior.move_to_block": {
+      "par": [
+       "look_for_food",
+       "find_hive"
+      ],
+      "etat": [
+       "abort_shelter_detection",
+       "countdown_to_perish",
+       "has_nectar",
+       "return_to_home"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "shelter_detection",
+       "abort_shelter_detection"
+      ],
+      "etat": [
+       "take_nearest_target"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "bee_baby"
+      ],
+      "etat": [
+       "bee_adult"
+      ]
+     },
+     "timer": {
+      "par": [
+       "escape_fire",
+       "countdown_to_perish",
+       "take_nearest_target",
+       "look_for_food",
+       "find_hive",
+       "hive_full"
+      ],
+      "etat": [
+       "abort_shelter_detection",
+       "has_nectar",
+       "return_to_home"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "abort_shelter_detection",
+    "add_poison_effect",
+    "add_wither_effect",
+    "angry_bee",
+    "countdown_to_perish",
+    "escape_fire",
+    "find_hive",
+    "has_nectar",
+    "hive_full",
+    "perish",
+    "return_to_home",
+    "take_nearest_target"
+   ]
+  },
+  "minecraft:blaze": {
+   "adulte": {
+    "naissances": [
+     [
+      "target_nearby_sensor"
+     ]
+    ],
+    "composants": {
+     "target_nearby_sensor": {
+      "par": [
+       "mode_switcher"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "melee_mode",
+    "ranged_mode"
+   ]
+  },
+  "minecraft:boat": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "above_bubble_column_down",
+    "above_bubble_column_up",
+    "floating"
+   ]
+  },
+  "minecraft:bogged": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "bogged_sheared",
+    "melee_attack"
+   ]
+  },
+  "minecraft:camel": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "equippable",
+      "experience_reward",
+      "interact",
+      "inventory",
+      "leashable_to",
+      "pushable_by_block",
+      "pushable_by_entity",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "camel_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "camel_adult"
+      ]
+     },
+     "equippable": {
+      "par": [
+       "camel_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "camel_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "camel_adult"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "camel_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "camel_adult"
+      ]
+     },
+     "pushable_by_block": {
+      "par": [
+       "camel_standing",
+       "camel_baby_standing",
+       "camel_sitting",
+       "camel_baby_sitting"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "camel_standing",
+       "camel_baby_standing"
+      ],
+      "etat": [
+       "camel_baby_sitting",
+       "camel_sitting"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "camel_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby",
+      "pushable_by_block",
+      "pushable_by_entity"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "camel_baby"
+      ],
+      "etat": [
+       "camel_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "camel_baby"
+      ],
+      "etat": [
+       "camel_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "camel_baby"
+      ],
+      "etat": [
+       "camel_adult"
+      ]
+     },
+     "pushable_by_block": {
+      "par": [
+       "camel_standing",
+       "camel_baby_standing",
+       "camel_sitting",
+       "camel_baby_sitting"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "camel_standing",
+       "camel_baby_standing"
+      ],
+      "etat": [
+       "camel_baby_sitting",
+       "camel_sitting"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "camel_baby_sitting",
+    "camel_saddled",
+    "camel_sitting"
+   ]
+  },
+  "minecraft:camel_husk": {
+   "adulte": {
+    "naissances": [
+     [
+      "pushable_by_block",
+      "pushable_by_entity"
+     ]
+    ],
+    "composants": {
+     "pushable_by_block": {
+      "par": [
+       "camel_husk_sitting",
+       "camel_husk_standing"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "camel_husk_standing"
+      ],
+      "etat": [
+       "camel_husk_sitting"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "camel_husk_saddled",
+    "camel_husk_sitting"
+   ]
+  },
+  "minecraft:cat": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.avoid_mob_type",
+      "behavior.move_towards_dwelling_restriction",
+      "behavior.nearest_attackable_target",
+      "behavior.tempt",
+      "is_baby",
+      "rideable",
+      "tameable"
+     ],
+     [
+      "ageable",
+      "behavior.follow_owner",
+      "behavior.ocelot_sit_on_block",
+      "behavior.pet_sleep_with_owner",
+      "behavior.stay_while_sitting",
+      "behavior.teleport_to_owner",
+      "behavior.tempt",
+      "is_baby",
+      "is_dyeable",
+      "is_tamed",
+      "on_wake_with_owner",
+      "sittable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "cat_baby"
+      ],
+      "etat": [
+       "cat_adult"
+      ]
+     },
+     "behavior.avoid_mob_type": {
+      "par": [
+       "cat_wild"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.follow_owner": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.move_towards_dwelling_restriction": {
+      "par": [
+       "cat_wild"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "cat_wild"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.ocelot_sit_on_block": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.pet_sleep_with_owner": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.stay_while_sitting": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.teleport_to_owner": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "cat_wild",
+       "cat_tame"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "cat_baby"
+      ],
+      "etat": [
+       "cat_adult"
+      ]
+     },
+     "is_dyeable": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "on_wake_with_owner": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "cat_wild"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "sittable": {
+      "par": [
+       "cat_tame"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     },
+     "tameable": {
+      "par": [
+       "cat_wild"
+      ],
+      "etat": [
+       "cat_adult",
+       "cat_gift_for_owner"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "cat_gift_for_owner"
+   ]
+  },
+  "minecraft:cave_spider": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "spider_angry",
+    "spider_hostile"
+   ]
+  },
+  "minecraft:chest_boat": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "above_bubble_column_down",
+    "above_bubble_column_up",
+    "floating"
+   ]
+  },
+  "minecraft:chicken": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "spawn_entity"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "chicken_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "chicken_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "chicken_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "chicken_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "chicken_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "chicken_adult"
+      ]
+     },
+     "spawn_entity": {
+      "par": [
+       "chicken_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "chicken_baby"
+      ],
+      "etat": [
+       "chicken_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "chicken_baby"
+      ],
+      "etat": [
+       "chicken_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "chicken_baby"
+      ],
+      "etat": [
+       "chicken_adult"
+      ]
+     }
+    }
+   },
+   "etats": []
+  },
+  "minecraft:command_block_minecart": {
+   "adulte": {
+    "naissances": [
+     [
+      "rail_sensor"
+     ]
+    ],
+    "composants": {
+     "rail_sensor": {
+      "par": [
+       "command_block_active",
+       "command_block_inactive"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "command_block_active"
+   ]
+  },
+  "minecraft:copper_golem": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.place_block"
+     ],
+     [
+      "timer"
+     ]
+    ],
+    "composants": {
+     "behavior.place_block": {
+      "par": [
+       "becoming_statue"
+      ],
+      "etat": [
+       "became_statue"
+      ]
+     },
+     "timer": {
+      "par": [
+       "copper_oxidizing"
+      ],
+      "etat": [
+       "became_statue"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "became_statue"
+   ]
+  },
+  "minecraft:cow": {
+   "adulte": {
+    "naissances": [
+     [
+      "breedable",
+      "experience_reward",
+      "interact",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "breedable": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "cow_baby",
+       "cow_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "is_baby",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "cow_baby"
+      ],
+      "etat": [
+       "cow_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "cow_baby"
+      ],
+      "etat": [
+       "cow_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "cow_baby",
+       "cow_adult"
+      ]
+     }
+    }
+   },
+   "etats": []
+  },
+  "minecraft:creaking": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.float",
+      "behavior.random_stroll",
+      "environment_sensor",
+      "hurt_on_condition",
+      "looked_at",
+      "navigation.walk",
+      "pushable_by_block",
+      "pushable_by_entity"
+     ]
+    ],
+    "composants": {
+     "behavior.float": {
+      "par": [
+       "mobile"
+      ],
+      "etat": [
+       "crumbling",
+       "hostile",
+       "immobile",
+       "twitching"
+      ]
+     },
+     "behavior.random_stroll": {
+      "par": [
+       "neutral"
+      ],
+      "etat": [
+       "crumbling",
+       "hostile",
+       "hostile_unobserved",
+       "immobile",
+       "twitching"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "spawned_by_player",
+       "spawned_by_creaking_heart"
+      ]
+     },
+     "hurt_on_condition": {
+      "par": [
+       "spawned_by_player"
+      ]
+     },
+     "looked_at": {
+      "par": [
+       "neutral",
+       "hostile"
+      ],
+      "etat": [
+       "crumbling",
+       "immobile",
+       "twitching"
+      ]
+     },
+     "navigation.walk": {
+      "par": [
+       "spawned_by_player",
+       "spawned_by_creaking_heart"
+      ]
+     },
+     "pushable_by_block": {
+      "par": [
+       "mobile"
+      ],
+      "etat": [
+       "crumbling",
+       "hostile",
+       "immobile",
+       "twitching"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "mobile"
+      ],
+      "etat": [
+       "crumbling",
+       "hostile",
+       "immobile",
+       "twitching"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "crumbling",
+    "hostile",
+    "hostile_unobserved",
+    "immobile",
+    "spawned_by_creaking_heart",
+    "twitching"
+   ]
+  },
+  "minecraft:creeper": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "charged_creeper",
+    "charged_exploding",
+    "exploding",
+    "forced_charged_exploding",
+    "forced_exploding"
+   ]
+  },
+  "minecraft:dolphin": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.look_at_player",
+      "behavior.melee_box_attack",
+      "bribeable",
+      "environment_sensor",
+      "experience_reward",
+      "loot"
+     ]
+    ],
+    "composants": {
+     "behavior.look_at_player": {
+      "par": [
+       "dolphin_swimming_navigation"
+      ],
+      "etat": [
+       "dolphin_on_land"
+      ]
+     },
+     "behavior.melee_box_attack": {
+      "par": [
+       "dolphin_adult"
+      ]
+     },
+     "bribeable": {
+      "par": [
+       "dolphin_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "dolphin_swimming_navigation",
+       "dolphin_on_land_in_rain"
+      ],
+      "etat": [
+       "dolphin_on_land"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "dolphin_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "dolphin_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "behavior.look_at_player",
+      "behavior.panic",
+      "environment_sensor",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "dolphin_baby"
+      ],
+      "etat": [
+       "dolphin_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "dolphin_baby"
+      ],
+      "etat": [
+       "dolphin_adult"
+      ]
+     },
+     "behavior.look_at_player": {
+      "par": [
+       "dolphin_swimming_navigation"
+      ],
+      "etat": [
+       "dolphin_on_land"
+      ]
+     },
+     "behavior.panic": {
+      "par": [
+       "dolphin_baby"
+      ],
+      "etat": [
+       "dolphin_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "dolphin_swimming_navigation",
+       "dolphin_on_land_in_rain"
+      ],
+      "etat": [
+       "dolphin_on_land"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "dolphin_baby"
+      ],
+      "etat": [
+       "dolphin_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "dolphin_angry",
+    "dolphin_dried",
+    "dolphin_on_land",
+    "dolphin_on_land_in_rain"
+   ]
+  },
+  "minecraft:donkey": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.mount_pathing",
+      "behavior.run_around_like_crazy",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "tamemount"
+     ],
+     [
+      "behavior.breed",
+      "behavior.player_ride_tamed",
+      "behavior.run_around_like_crazy",
+      "breedable",
+      "equippable",
+      "experience_reward",
+      "interact",
+      "inventory",
+      "is_tamed",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "donkey_adult"
+      ]
+     },
+     "behavior.mount_pathing": {
+      "par": [
+       "donkey_wild"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_chested",
+       "donkey_saddled"
+      ]
+     },
+     "behavior.player_ride_tamed": {
+      "par": [
+       "donkey_tamed"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_chested",
+       "donkey_saddled"
+      ]
+     },
+     "behavior.run_around_like_crazy": {
+      "par": [
+       "donkey_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "donkey_tamed"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_chested",
+       "donkey_saddled"
+      ]
+     },
+     "equippable": {
+      "par": [
+       "donkey_tamed"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_chested",
+       "donkey_saddled"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "donkey_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "donkey_tamed",
+       "donkey_unchested",
+       "donkey_chested"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_saddled"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "donkey_tamed"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_chested",
+       "donkey_saddled"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "donkey_tamed"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_chested",
+       "donkey_saddled"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "donkey_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "donkey_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "donkey_wild",
+       "donkey_tamed"
+      ]
+     },
+     "tamemount": {
+      "par": [
+       "donkey_wild"
+      ],
+      "etat": [
+       "donkey_baby",
+       "donkey_chested",
+       "donkey_saddled"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "donkey_baby"
+      ],
+      "etat": [
+       "donkey_adult",
+       "donkey_wild"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "donkey_baby"
+      ],
+      "etat": [
+       "donkey_adult",
+       "donkey_wild"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "donkey_baby"
+      ],
+      "etat": [
+       "donkey_adult",
+       "donkey_wild"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "donkey_chested",
+    "donkey_saddled"
+   ]
+  },
+  "minecraft:drowned": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.melee_box_attack",
+      "experience_reward"
+     ],
+     [
+      "behavior.ranged_attack",
+      "experience_reward",
+      "shooter",
+      "target_nearby_sensor"
+     ]
+    ],
+    "composants": {
+     "behavior.melee_box_attack": {
+      "par": [
+       "melee_mode"
+      ],
+      "etat": [
+       "baby_drowned",
+       "convert_to_zombie",
+       "drowned_jockey",
+       "drowned_rider",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     },
+     "behavior.ranged_attack": {
+      "par": [
+       "ranged_mode"
+      ],
+      "etat": [
+       "baby_drowned",
+       "convert_to_zombie",
+       "drowned_jockey",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "baby_drowned",
+       "adult_drowned"
+      ]
+     },
+     "shooter": {
+      "par": [
+       "ranged_mode"
+      ],
+      "etat": [
+       "baby_drowned",
+       "convert_to_zombie",
+       "drowned_jockey",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     },
+     "target_nearby_sensor": {
+      "par": [
+       "mode_switcher"
+      ],
+      "etat": [
+       "baby_drowned",
+       "convert_to_zombie",
+       "drowned_jockey",
+       "drowned_rider",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "environment_sensor"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "behavior.melee_box_attack",
+      "experience_reward",
+      "is_baby"
+     ],
+     [
+      "behavior.ranged_attack",
+      "experience_reward",
+      "is_baby",
+      "shooter",
+      "target_nearby_sensor"
+     ]
+    ],
+    "composants": {
+     "behavior.melee_box_attack": {
+      "par": [
+       "melee_mode"
+      ],
+      "etat": [
+       "adult_drowned",
+       "convert_to_baby_zombie",
+       "drowned_rider",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     },
+     "behavior.ranged_attack": {
+      "par": [
+       "ranged_mode"
+      ],
+      "etat": [
+       "adult_drowned",
+       "convert_to_baby_zombie",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "baby_drowned",
+       "adult_drowned"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby_drowned"
+      ],
+      "etat": [
+       "adult_drowned",
+       "drowned_rider"
+      ]
+     },
+     "shooter": {
+      "par": [
+       "ranged_mode"
+      ],
+      "etat": [
+       "adult_drowned",
+       "convert_to_baby_zombie",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     },
+     "target_nearby_sensor": {
+      "par": [
+       "mode_switcher"
+      ],
+      "etat": [
+       "adult_drowned",
+       "convert_to_baby_zombie",
+       "drowned_rider",
+       "hunter_mode",
+       "start_zombie_transformation"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "convert_to_baby_zombie",
+    "convert_to_zombie",
+    "drowned_rider",
+    "hunter_mode",
+    "start_zombie_transformation"
+   ]
+  },
+  "minecraft:ender_crystal": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "crystal_exploding"
+   ]
+  },
+  "minecraft:ender_dragon": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.dragonchargeplayer",
+      "behavior.dragonholdingpattern",
+      "behavior.dragonstrafeplayer",
+      "behavior.dragontakeoff",
+      "shooter"
+     ]
+    ],
+    "composants": {
+     "behavior.dragonchargeplayer": {
+      "par": [
+       "dragon_flying"
+      ],
+      "etat": [
+       "dragon_death",
+       "dragon_sitting"
+      ]
+     },
+     "behavior.dragonholdingpattern": {
+      "par": [
+       "dragon_flying"
+      ],
+      "etat": [
+       "dragon_death",
+       "dragon_sitting"
+      ]
+     },
+     "behavior.dragonstrafeplayer": {
+      "par": [
+       "dragon_flying"
+      ],
+      "etat": [
+       "dragon_death",
+       "dragon_sitting"
+      ]
+     },
+     "behavior.dragontakeoff": {
+      "par": [
+       "dragon_flying"
+      ],
+      "etat": [
+       "dragon_death",
+       "dragon_sitting"
+      ]
+     },
+     "shooter": {
+      "par": [
+       "dragon_flying"
+      ],
+      "etat": [
+       "dragon_death",
+       "dragon_sitting"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "dragon_death",
+    "dragon_sitting"
+   ]
+  },
+  "minecraft:enderman": {
+   "adulte": {
+    "naissances": [
+     [
+      "on_target_acquired"
+     ]
+    ],
+    "composants": {
+     "on_target_acquired": {
+      "par": [
+       "enderman_calm"
+      ],
+      "etat": [
+       "enderman_angry"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "environment_sensor"
+   ],
+   "etats": [
+    "enderman_angry",
+    "riding"
+   ]
+  },
+  "minecraft:evocation_illager": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "celebrate"
+   ]
+  },
+  "minecraft:fireball": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "exploding"
+   ]
+  },
+  "minecraft:fox": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.melee_box_attack",
+      "behavior.panic",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "loot"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "fox_adult"
+      ]
+     },
+     "behavior.melee_box_attack": {
+      "par": [
+       "docile_fox",
+       "defending_fox"
+      ]
+     },
+     "behavior.panic": {
+      "par": [
+       "docile_fox",
+       "defending_fox"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "fox_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "fox_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "fox_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "fox_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "behavior.melee_box_attack",
+      "behavior.panic",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "fox_baby"
+      ],
+      "etat": [
+       "fox_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "fox_baby"
+      ],
+      "etat": [
+       "fox_adult"
+      ]
+     },
+     "behavior.melee_box_attack": {
+      "par": [
+       "docile_fox",
+       "defending_fox"
+      ]
+     },
+     "behavior.panic": {
+      "par": [
+       "docile_fox",
+       "defending_fox"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "fox_baby"
+      ],
+      "etat": [
+       "fox_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "defending_fox",
+    "fox_day",
+    "fox_night",
+    "fox_thunderstorm"
+   ]
+  },
+  "minecraft:frog": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "pregnant"
+   ]
+  },
+  "minecraft:frostbite": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.melee_box_attack",
+      "behavior.mount_pathing",
+      "experience_reward",
+      "rideable"
+     ],
+     [
+      "behavior.mount_pathing",
+      "experience_reward",
+      "rideable",
+      "target_nearby_sensor"
+     ]
+    ],
+    "composants": {
+     "behavior.melee_box_attack": {
+      "par": [
+       "melee_mode"
+      ],
+      "etat": [
+       "convert_to_zombie",
+       "frostbite_baby",
+       "frostbite_baby_jockey",
+       "look_to_start_transformations",
+       "start_zombie_transformation"
+      ]
+     },
+     "behavior.mount_pathing": {
+      "par": [
+       "adult_frostbite"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult_frostbite",
+       "frostbite_baby"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "adult_frostbite"
+      ]
+     },
+     "target_nearby_sensor": {
+      "par": [
+       "mode_switcher"
+      ],
+      "etat": [
+       "convert_to_zombie",
+       "frostbite_baby",
+       "frostbite_baby_jockey",
+       "look_to_start_transformations",
+       "start_zombie_transformation"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "behavior.melee_box_attack",
+      "experience_reward",
+      "is_baby"
+     ],
+     [
+      "experience_reward",
+      "is_baby",
+      "target_nearby_sensor"
+     ]
+    ],
+    "composants": {
+     "behavior.melee_box_attack": {
+      "par": [
+       "melee_mode"
+      ],
+      "etat": [
+       "adult_frostbite",
+       "convert_to_baby_zombie",
+       "look_to_start_transformations",
+       "start_zombie_transformation"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult_frostbite",
+       "frostbite_baby"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "frostbite_baby"
+      ]
+     },
+     "target_nearby_sensor": {
+      "par": [
+       "mode_switcher"
+      ],
+      "etat": [
+       "adult_frostbite",
+       "convert_to_baby_zombie",
+       "look_to_start_transformations",
+       "start_zombie_transformation"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "convert_to_baby_zombie",
+    "convert_to_zombie",
+    "look_to_start_transformations",
+    "start_zombie_transformation"
+   ]
+  },
+  "minecraft:glow_squid": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "tolere": [
+    "leashable_to"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "squid_baby"
+      ],
+      "etat": [
+       "squid_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "squid_baby"
+      ],
+      "etat": [
+       "squid_adult"
+      ]
+     }
+    }
+   },
+   "etats": []
+  },
+  "minecraft:goat": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "loot"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "goat_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "goat_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "goat_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "goat_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "goat_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "goat_baby"
+      ],
+      "etat": [
+       "goat_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "goat_baby"
+      ],
+      "etat": [
+       "goat_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "goat_baby"
+      ],
+      "etat": [
+       "goat_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "interact_default",
+    "interact_screamer",
+    "ram_default",
+    "ram_screamer"
+   ]
+  },
+  "minecraft:guardian": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "guardian_aggressive",
+    "guardian_passive"
+   ]
+  },
+  "minecraft:happy_ghast": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.float_tempt",
+      "behavior.float_wander",
+      "breathable",
+      "entity_sensor",
+      "experience_reward",
+      "home",
+      "interact",
+      "leashable_to",
+      "navigation.float",
+      "pushable_by_block",
+      "pushable_by_entity"
+     ]
+    ],
+    "composants": {
+     "behavior.float_tempt": {
+      "par": [
+       "adult_unharnessed",
+       "adult_harnessed"
+      ]
+     },
+     "behavior.float_wander": {
+      "par": [
+       "adult_mobile"
+      ],
+      "etat": [
+       "adult_immobile"
+      ]
+     },
+     "breathable": {
+      "par": [
+       "baby",
+       "adult"
+      ]
+     },
+     "entity_sensor": {
+      "par": [
+       "adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult"
+      ]
+     },
+     "home": {
+      "par": [
+       "baby",
+       "adult_unharnessed",
+       "adult_harnessed"
+      ]
+     },
+     "interact": {
+      "par": [
+       "adult_unharnessed",
+       "adult_harnessed"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "adult"
+      ]
+     },
+     "navigation.float": {
+      "par": [
+       "adult"
+      ]
+     },
+     "pushable_by_block": {
+      "par": [
+       "baby",
+       "adult_mobile",
+       "adult_immobile"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "baby",
+       "adult_mobile"
+      ],
+      "etat": [
+       "adult_immobile"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_mob",
+      "behavior.panic",
+      "behavior.random_hover",
+      "behavior.tempt",
+      "breathable",
+      "home",
+      "is_baby",
+      "movement.hover",
+      "navigation.hover",
+      "pushable_by_block",
+      "pushable_by_entity"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "behavior.follow_mob": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "behavior.panic": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "behavior.random_hover": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "breathable": {
+      "par": [
+       "baby",
+       "adult"
+      ]
+     },
+     "home": {
+      "par": [
+       "baby",
+       "adult_unharnessed",
+       "adult_harnessed"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "movement.hover": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "navigation.hover": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_mobile",
+       "adult_unharnessed"
+      ]
+     },
+     "pushable_by_block": {
+      "par": [
+       "baby",
+       "adult_mobile",
+       "adult_immobile"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "baby",
+       "adult_mobile"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "adult_harnessed",
+    "adult_immobile"
+   ]
+  },
+  "minecraft:hoglin": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.hurt_by_target",
+      "behavior.melee_box_attack",
+      "breedable",
+      "custom_hit_test",
+      "environment_sensor",
+      "group_size",
+      "leashable_to",
+      "loot",
+      "on_target_acquired"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "hoglin_adult"
+      ]
+     },
+     "behavior.hurt_by_target": {
+      "par": [
+       "hoglin_adult"
+      ]
+     },
+     "behavior.melee_box_attack": {
+      "par": [
+       "hoglin_baby",
+       "hoglin_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "hoglin_adult"
+      ]
+     },
+     "custom_hit_test": {
+      "par": [
+       "hoglin_baby",
+       "hoglin_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "zombification_sensor",
+       "start_zombification"
+      ]
+     },
+     "group_size": {
+      "par": [
+       "hoglin_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "hoglin_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "hoglin_adult"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "hoglin_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "behavior.melee_box_attack",
+      "behavior.panic",
+      "custom_hit_test",
+      "environment_sensor",
+      "is_baby",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "hoglin_baby"
+      ],
+      "etat": [
+       "hoglin_adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "hoglin_baby"
+      ],
+      "etat": [
+       "hoglin_adult"
+      ]
+     },
+     "behavior.melee_box_attack": {
+      "par": [
+       "hoglin_baby",
+       "hoglin_adult"
+      ]
+     },
+     "behavior.panic": {
+      "par": [
+       "hoglin_baby"
+      ],
+      "etat": [
+       "hoglin_adult"
+      ]
+     },
+     "custom_hit_test": {
+      "par": [
+       "hoglin_baby",
+       "hoglin_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "zombification_sensor",
+       "start_zombification"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "hoglin_baby"
+      ],
+      "etat": [
+       "hoglin_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "hoglin_baby"
+      ],
+      "etat": [
+       "hoglin_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "angry_hoglin",
+    "become_zombie",
+    "start_zombification"
+   ]
+  },
+  "minecraft:hopper_minecart": {
+   "adulte": {
+    "naissances": [
+     [
+      "item_hopper",
+      "rail_sensor"
+     ]
+    ],
+    "composants": {
+     "item_hopper": {
+      "par": [
+       "hopper_active"
+      ],
+      "etat": [
+       "hopper_inactive"
+      ]
+     },
+     "rail_sensor": {
+      "par": [
+       "hopper_active",
+       "hopper_inactive"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "hopper_inactive"
+   ]
+  },
+  "minecraft:horse": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.mount_pathing",
+      "behavior.run_around_like_crazy",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "tamemount"
+     ],
+     [
+      "behavior.breed",
+      "behavior.run_around_like_crazy",
+      "breedable",
+      "experience_reward",
+      "interact",
+      "inventory",
+      "is_tamed",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "behavior.mount_pathing": {
+      "par": [
+       "horse_wild"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "behavior.run_around_like_crazy": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "horse_tamed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "horse_tamed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "horse_tamed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "horse_tamed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "horse_wild",
+       "horse_tamed"
+      ]
+     },
+     "tamemount": {
+      "par": [
+       "horse_wild"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "horse_baby"
+      ],
+      "etat": [
+       "horse_adult",
+       "horse_wild"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "horse_baby"
+      ],
+      "etat": [
+       "horse_adult",
+       "horse_wild"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "horse_baby"
+      ],
+      "etat": [
+       "horse_adult",
+       "horse_wild"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "horse_saddled"
+   ]
+  },
+  "minecraft:husk": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.mount_pathing",
+      "experience_reward",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.mount_pathing": {
+      "par": [
+       "zombie_husk_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "zombie_husk_adult",
+       "zombie_husk_baby"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "zombie_husk_adult"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "behavior.use_kinetic_weapon"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "experience_reward",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "experience_reward": {
+      "par": [
+       "zombie_husk_adult",
+       "zombie_husk_baby"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "zombie_husk_baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "convert_to_baby_zombie",
+    "convert_to_zombie",
+    "look_to_start_transformations",
+    "start_frostbite_transformation",
+    "start_zombie_transformation"
+   ]
+  },
+  "minecraft:llama": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "tamemount"
+     ],
+     [
+      "behavior.breed",
+      "breedable",
+      "equippable",
+      "experience_reward",
+      "interact",
+      "inventory",
+      "is_tamed",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "equippable": {
+      "par": [
+       "llama_tamed"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "llama_unchested",
+       "llama_chested"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "llama_tamed"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "llama_tamed"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "llama_wild",
+       "llama_tamed"
+      ]
+     },
+     "tamemount": {
+      "par": [
+       "llama_wild"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "behavior.follow_caravan"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "llama_baby"
+      ],
+      "etat": [
+       "llama_adult",
+       "llama_wild"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "llama_baby"
+      ],
+      "etat": [
+       "llama_adult",
+       "llama_wild"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "llama_baby"
+      ],
+      "etat": [
+       "llama_adult",
+       "llama_wild"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "in_caravan",
+    "llama_angry",
+    "llama_angry_wolf",
+    "llama_chested"
+   ]
+  },
+  "minecraft:magma_cube": {
+   "adulte": {
+    "naissances": [
+     [
+      "area_attack"
+     ]
+    ],
+    "composants": {
+     "area_attack": {
+      "par": [
+       "slime_large",
+       "slime_medium",
+       "slime_small"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "slime_aggressive"
+   ]
+  },
+  "minecraft:mooshroom": {
+   "adulte": {
+    "naissances": [
+     [
+      "breedable",
+      "experience_reward",
+      "interact",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "breedable": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "cow_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "cow_baby",
+       "cow_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "is_baby",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "cow_baby"
+      ],
+      "etat": [
+       "cow_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "cow_baby"
+      ],
+      "etat": [
+       "cow_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "cow_baby",
+       "cow_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "mooshroom_become_cow"
+   ]
+  },
+  "minecraft:mule": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.mount_pathing",
+      "behavior.run_around_like_crazy",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "tamemount"
+     ],
+     [
+      "behavior.run_around_like_crazy",
+      "equippable",
+      "experience_reward",
+      "interact",
+      "inventory",
+      "is_tamed",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.mount_pathing": {
+      "par": [
+       "mule_wild"
+      ],
+      "etat": [
+       "mule_baby",
+       "mule_chested",
+       "mule_saddled"
+      ]
+     },
+     "behavior.run_around_like_crazy": {
+      "par": [
+       "mule_adult"
+      ]
+     },
+     "equippable": {
+      "par": [
+       "mule_tamed"
+      ],
+      "etat": [
+       "mule_baby",
+       "mule_chested",
+       "mule_saddled"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "mule_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "mule_unchested",
+       "mule_chested"
+      ],
+      "etat": [
+       "mule_baby",
+       "mule_saddled"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "mule_tamed"
+      ],
+      "etat": [
+       "mule_baby",
+       "mule_chested",
+       "mule_saddled"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "mule_tamed"
+      ],
+      "etat": [
+       "mule_baby",
+       "mule_chested",
+       "mule_saddled"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "mule_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "mule_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "mule_wild",
+       "mule_tamed"
+      ]
+     },
+     "tamemount": {
+      "par": [
+       "mule_wild"
+      ],
+      "etat": [
+       "mule_baby",
+       "mule_chested",
+       "mule_saddled"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "mule_baby"
+      ],
+      "etat": [
+       "mule_adult",
+       "mule_wild"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "mule_baby"
+      ],
+      "etat": [
+       "mule_adult",
+       "mule_wild"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "mule_baby"
+      ],
+      "etat": [
+       "mule_adult",
+       "mule_wild"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "mule_chested",
+    "mule_saddled"
+   ]
+  },
+  "minecraft:nautilus": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.nearest_attackable_target",
+      "behavior.tempt",
+      "breedable",
+      "leashable",
+      "leashable_to",
+      "on_target_acquired",
+      "tameable"
+     ],
+     [
+      "behavior.breed",
+      "behavior.panic",
+      "behavior.tempt",
+      "breedable",
+      "equippable",
+      "healable",
+      "interact",
+      "inventory",
+      "is_tamed",
+      "leashable",
+      "leashable_to",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "nautilus_adult"
+      ]
+     },
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "nautilus_wild_adult_calm"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "behavior.panic": {
+      "par": [
+       "nautilus_baby",
+       "nautilus_tame"
+      ],
+      "etat": [
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "nautilus_baby",
+       "nautilus_wild_adult_calm",
+       "nautilus_tame"
+      ],
+      "etat": [
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "nautilus_adult"
+      ]
+     },
+     "equippable": {
+      "par": [
+       "nautilus_tame_adult"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "healable": {
+      "par": [
+       "nautilus_tame"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "interact": {
+      "par": [
+       "nautilus_tame_adult"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "nautilus_tame_adult"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "nautilus_tame"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "leashable": {
+      "par": [
+       "nautilus_leashable"
+      ],
+      "etat": [
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "nautilus_adult"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "nautilus_wild_adult_calm"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "nautilus_tame_adult"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     },
+     "tameable": {
+      "par": [
+       "nautilus_wild_adult_calm"
+      ],
+      "etat": [
+       "nautilus_baby",
+       "nautilus_tame_saddled",
+       "nautilus_tame_saddled_in_water",
+       "nautilus_tame_saddled_on_ground",
+       "nautilus_wild_adult_angry"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.panic",
+      "behavior.tempt",
+      "is_baby",
+      "leashable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "nautilus_baby"
+      ],
+      "etat": [
+       "nautilus_adult",
+       "nautilus_tame_adult",
+       "nautilus_wild_adult_calm"
+      ]
+     },
+     "behavior.panic": {
+      "par": [
+       "nautilus_baby",
+       "nautilus_tame"
+      ],
+      "etat": [
+       "nautilus_adult",
+       "nautilus_wild_adult_calm"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "nautilus_baby",
+       "nautilus_wild_adult_calm",
+       "nautilus_tame"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "nautilus_baby"
+      ],
+      "etat": [
+       "nautilus_adult",
+       "nautilus_tame_adult",
+       "nautilus_wild_adult_calm"
+      ]
+     },
+     "leashable": {
+      "par": [
+       "nautilus_leashable"
+      ],
+      "etat": [
+       "nautilus_wild_adult_angry"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "nautilus_tame_saddled",
+    "nautilus_tame_saddled_in_water",
+    "nautilus_tame_saddled_on_ground",
+    "nautilus_wild_adult_angry"
+   ]
+  },
+  "minecraft:ocelot": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.avoid_mob_type",
+      "behavior.tempt",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "trusting"
+     ]
+    ],
+    "composants": {
+     "behavior.avoid_mob_type": {
+      "par": [
+       "ocelot_wild"
+      ],
+      "etat": [
+       "ocelot_trusting"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "ocelot_wild",
+       "ocelot_trusting"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "ocelot_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "ocelot_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "ocelot_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "ocelot_wild"
+      ],
+      "etat": [
+       "ocelot_trusting"
+      ]
+     },
+     "trusting": {
+      "par": [
+       "ocelot_wild"
+      ],
+      "etat": [
+       "ocelot_trusting"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "spawn_entity"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.breed",
+      "behavior.tempt",
+      "breedable",
+      "is_baby"
+     ],
+     [
+      "ageable",
+      "behavior.avoid_mob_type",
+      "behavior.tempt",
+      "is_baby",
+      "rideable",
+      "trusting"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "ocelot_baby"
+      ],
+      "etat": [
+       "ocelot_adult"
+      ]
+     },
+     "behavior.avoid_mob_type": {
+      "par": [
+       "ocelot_wild"
+      ],
+      "etat": [
+       "ocelot_adult"
+      ]
+     },
+     "behavior.breed": {
+      "par": [
+       "ocelot_trusting"
+      ],
+      "etat": [
+       "ocelot_adult",
+       "wild_child_ocelot_spawn"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "ocelot_wild",
+       "ocelot_trusting"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "ocelot_trusting"
+      ],
+      "etat": [
+       "ocelot_adult",
+       "wild_child_ocelot_spawn"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "ocelot_baby"
+      ],
+      "etat": [
+       "ocelot_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "ocelot_wild"
+      ],
+      "etat": [
+       "ocelot_adult"
+      ]
+     },
+     "trusting": {
+      "par": [
+       "ocelot_wild"
+      ],
+      "etat": [
+       "ocelot_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "ocelot_tame"
+   ]
+  },
+  "minecraft:panda": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.melee_box_attack",
+      "breedable",
+      "experience_reward",
+      "loot",
+      "on_target_acquired",
+      "on_target_escape",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.melee_box_attack": {
+      "par": [
+       "panda_adult",
+       "panda_aggressive"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "panda_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "panda_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "panda_adult"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "panda_baby",
+       "panda_adult",
+       "panda_angry"
+      ]
+     },
+     "on_target_escape": {
+      "par": [
+       "panda_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "panda_baby",
+       "panda_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "behavior.roll",
+      "behavior.sneeze",
+      "is_baby",
+      "on_target_acquired",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "panda_baby"
+      ],
+      "etat": [
+       "panda_adult",
+       "panda_aggressive",
+       "panda_playful"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "panda_baby"
+      ],
+      "etat": [
+       "panda_adult",
+       "panda_aggressive",
+       "panda_playful"
+      ]
+     },
+     "behavior.roll": {
+      "par": [
+       "panda_baby",
+       "panda_playful"
+      ],
+      "etat": [
+       "panda_adult",
+       "panda_aggressive"
+      ]
+     },
+     "behavior.sneeze": {
+      "par": [
+       "panda_baby",
+       "panda_sneezing"
+      ],
+      "etat": [
+       "panda_adult",
+       "panda_aggressive",
+       "panda_playful"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "panda_baby"
+      ],
+      "etat": [
+       "panda_adult",
+       "panda_aggressive",
+       "panda_playful"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "panda_baby",
+       "panda_adult",
+       "panda_angry"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "panda_baby",
+       "panda_adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "baby_scared",
+    "panda_aggressive",
+    "panda_angry",
+    "panda_lazy",
+    "panda_playful",
+    "panda_sneezing",
+    "panda_worried"
+   ]
+  },
+  "minecraft:parched": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "melee_attack"
+   ]
+  },
+  "minecraft:parrot": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.follow_mob",
+      "behavior.look_at_player",
+      "behavior.random_fly",
+      "entity_sensor",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "tameable"
+     ]
+    ],
+    "composants": {
+     "behavior.follow_mob": {
+      "par": [
+       "parrot_wild"
+      ],
+      "etat": [
+       "parrot_tame"
+      ]
+     },
+     "behavior.look_at_player": {
+      "par": [
+       "parrot_not_riding_player"
+      ],
+      "etat": [
+       "parrot_riding_player"
+      ]
+     },
+     "behavior.random_fly": {
+      "par": [
+       "parrot_wild"
+      ],
+      "etat": [
+       "parrot_tame"
+      ]
+     },
+     "entity_sensor": {
+      "par": [
+       "parrot_not_riding_player",
+       "parrot_riding_player"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "parrot_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "parrot_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "parrot_adult"
+      ]
+     },
+     "tameable": {
+      "par": [
+       "parrot_wild"
+      ],
+      "etat": [
+       "parrot_tame"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "parrot_riding_player",
+    "parrot_tame"
+   ]
+  },
+  "minecraft:pig": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "experience_reward",
+      "interact",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "pig_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "pig_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "pig_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "pig_unsaddled",
+       "pig_saddled"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "pig_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "pig_adult",
+       "pig_saddled"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "pig_unsaddled",
+       "pig_saddled"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "pig_baby"
+      ],
+      "etat": [
+       "pig_adult",
+       "pig_unsaddled"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "pig_baby"
+      ],
+      "etat": [
+       "pig_adult",
+       "pig_unsaddled"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "pig_baby"
+      ],
+      "etat": [
+       "pig_adult",
+       "pig_unsaddled"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "pig_saddled",
+    "pig_transform"
+   ]
+  },
+  "minecraft:piglin": {
+   "adulte": {
+    "naissances": [
+     [
+      "barter",
+      "behavior.melee_box_attack",
+      "behavior.nearest_attackable_target",
+      "behavior.use_kinetic_weapon",
+      "block_sensor",
+      "celebrate_hunt",
+      "environment_sensor",
+      "experience_reward",
+      "group_size"
+     ],
+     [
+      "barter",
+      "behavior.charge_held_item",
+      "behavior.nearest_attackable_target",
+      "behavior.ranged_attack",
+      "block_sensor",
+      "celebrate_hunt",
+      "environment_sensor",
+      "experience_reward",
+      "group_size",
+      "shooter"
+     ]
+    ],
+    "composants": {
+     "barter": {
+      "par": [
+       "piglin_adult"
+      ]
+     },
+     "behavior.charge_held_item": {
+      "par": [
+       "ranged_unit"
+      ],
+      "etat": [
+       "angry",
+       "become_zombie",
+       "piglin_baby",
+       "piglin_jockey",
+       "start_zombification",
+       "take_target_as_response_to_block_break"
+      ]
+     },
+     "behavior.melee_box_attack": {
+      "par": [
+       "melee_unit"
+      ],
+      "etat": [
+       "angry",
+       "become_zombie",
+       "piglin_baby",
+       "piglin_jockey",
+       "start_zombification",
+       "take_target_as_response_to_block_break"
+      ]
+     },
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "alert_for_attack_targets",
+       "take_target_as_response_to_block_break"
+      ]
+     },
+     "behavior.ranged_attack": {
+      "par": [
+       "ranged_unit"
+      ],
+      "etat": [
+       "angry",
+       "become_zombie",
+       "piglin_baby",
+       "piglin_jockey",
+       "start_zombification",
+       "take_target_as_response_to_block_break"
+      ]
+     },
+     "behavior.use_kinetic_weapon": {
+      "par": [
+       "melee_unit"
+      ],
+      "etat": [
+       "angry",
+       "become_zombie",
+       "piglin_baby",
+       "piglin_jockey",
+       "start_zombification",
+       "take_target_as_response_to_block_break"
+      ]
+     },
+     "block_sensor": {
+      "par": [
+       "piglin_adult"
+      ]
+     },
+     "celebrate_hunt": {
+      "par": [
+       "piglin_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "zombification_sensor",
+       "start_zombification"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "piglin_baby",
+       "piglin_adult"
+      ]
+     },
+     "group_size": {
+      "par": [
+       "piglin_adult"
+      ]
+     },
+     "shooter": {
+      "par": [
+       "ranged_unit"
+      ],
+      "etat": [
+       "angry",
+       "become_zombie",
+       "piglin_baby",
+       "piglin_jockey",
+       "start_zombification",
+       "take_target_as_response_to_block_break"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "interact"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "behavior.panic",
+      "environment_sensor",
+      "experience_reward",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "behavior.panic": {
+      "par": [
+       "piglin_baby"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "zombification_sensor",
+       "start_zombification"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "piglin_baby",
+       "piglin_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "piglin_baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "angry",
+    "become_zombie",
+    "start_zombification",
+    "take_target_as_response_to_block_break"
+   ]
+  },
+  "minecraft:piglin_brute": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.melee_box_attack",
+      "behavior.nearest_prioritized_attackable_target",
+      "environment_sensor"
+     ]
+    ],
+    "composants": {
+     "behavior.melee_box_attack": {
+      "par": [
+       "melee_unit"
+      ]
+     },
+     "behavior.nearest_prioritized_attackable_target": {
+      "par": [
+       "alert_for_attack_targets"
+      ],
+      "etat": [
+       "take_target_as_response_to_block_break"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "zombification_sensor",
+       "start_zombification"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "behavior.go_home"
+   ],
+   "etats": [
+    "angry",
+    "become_zombie",
+    "start_zombification",
+    "take_target_as_response_to_block_break"
+   ]
+  },
+  "minecraft:pillager": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.ranged_attack",
+      "environment_sensor",
+      "shooter"
+     ]
+    ],
+    "composants": {
+     "behavior.ranged_attack": {
+      "par": [
+       "ranged_attack"
+      ],
+      "etat": [
+       "melee_attack"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "melee_attack",
+       "ranged_attack"
+      ]
+     },
+     "shooter": {
+      "par": [
+       "ranged_attack"
+      ],
+      "etat": [
+       "melee_attack"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "celebrate",
+    "melee_attack",
+    "patrol_captain"
+   ]
+  },
+  "minecraft:player": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "add_raid_omen",
+    "raid_trigger"
+   ]
+  },
+  "minecraft:polar_bear": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.nearest_attackable_target",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "on_friendly_anger",
+      "on_target_acquired"
+     ]
+    ],
+    "composants": {
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "baby_wild",
+       "adult_wild"
+      ],
+      "etat": [
+       "adult_hostile"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "adult"
+      ]
+     },
+     "on_friendly_anger": {
+      "par": [
+       "adult_wild"
+      ],
+      "etat": [
+       "adult_hostile"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "baby_wild",
+       "adult_wild"
+      ],
+      "etat": [
+       "adult_hostile"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "behavior.nearest_attackable_target",
+      "is_baby",
+      "on_target_acquired"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_wild"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_wild"
+      ]
+     },
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "baby_wild",
+       "adult_wild"
+      ],
+      "etat": [
+       "baby_scared"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "adult_wild"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "baby_wild",
+       "adult_wild"
+      ],
+      "etat": [
+       "baby_scared"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "adult_hostile",
+    "baby_scared"
+   ]
+  },
+  "minecraft:pufferfish": {
+   "adulte": {
+    "naissances": [
+     [
+      "entity_sensor"
+     ],
+     [
+      "timer"
+     ]
+    ],
+    "composants": {
+     "entity_sensor": {
+      "par": [
+       "deflate_sensor",
+       "half_puff_secondary",
+       "normal_puff"
+      ],
+      "etat": [
+       "deflate_sensor_buffer",
+       "full_puff",
+       "half_puff_primary"
+      ]
+     },
+     "timer": {
+      "par": [
+       "deflate_sensor_buffer",
+       "half_puff_primary",
+       "half_puff_secondary",
+       "start_deflate"
+      ],
+      "etat": [
+       "deflate_sensor"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "deflate_sensor",
+    "deflate_sensor_buffer",
+    "full_puff",
+    "half_puff_primary",
+    "half_puff_secondary"
+   ]
+  },
+  "minecraft:rabbit": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "loot"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     }
+    }
+   },
+   "etats": []
+  },
+  "minecraft:ravager": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.delayed_attack",
+      "behavior.hurt_by_target",
+      "behavior.look_at_entity",
+      "behavior.look_at_player",
+      "behavior.mount_pathing",
+      "behavior.nearest_attackable_target",
+      "behavior.random_stroll"
+     ]
+    ],
+    "composants": {
+     "behavior.delayed_attack": {
+      "par": [
+       "hostile"
+      ],
+      "etat": [
+       "stunned"
+      ]
+     },
+     "behavior.hurt_by_target": {
+      "par": [
+       "hostile"
+      ],
+      "etat": [
+       "stunned"
+      ]
+     },
+     "behavior.look_at_entity": {
+      "par": [
+       "hostile"
+      ],
+      "etat": [
+       "stunned"
+      ]
+     },
+     "behavior.look_at_player": {
+      "par": [
+       "hostile"
+      ],
+      "etat": [
+       "stunned"
+      ]
+     },
+     "behavior.mount_pathing": {
+      "par": [
+       "hostile"
+      ],
+      "etat": [
+       "stunned"
+      ]
+     },
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "hostile"
+      ],
+      "etat": [
+       "stunned"
+      ]
+     },
+     "behavior.random_stroll": {
+      "par": [
+       "raid_configuration",
+       "hostile"
+      ],
+      "etat": [
+       "stunned"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "celebrate",
+    "roaring",
+    "stunned"
+   ]
+  },
+  "minecraft:salmon": {
+   "adulte": {
+    "naissances": [
+     [
+      "loot"
+     ]
+    ],
+    "composants": {
+     "loot": {
+      "par": [
+       "scale_large",
+       "scale_normal",
+       "scale_small"
+      ]
+     }
+    }
+   },
+   "etats": []
+  },
+  "minecraft:sheep": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "experience_reward",
+      "is_dyeable",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "sheep_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "sheep_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "sheep_adult"
+      ]
+     },
+     "is_dyeable": {
+      "par": [
+       "sheep_dyeable"
+      ],
+      "etat": [
+       "loot_sheared",
+       "rideable_sheared",
+       "sheep_sheared"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "sheep_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "loot_sheared",
+       "loot_wooly"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "rideable_sheared",
+       "rideable_wooly",
+       "sheep_baby"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "is_baby",
+      "is_dyeable",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "sheep_baby"
+      ],
+      "etat": [
+       "loot_wooly",
+       "rideable_wooly",
+       "sheep_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "sheep_baby"
+      ],
+      "etat": [
+       "loot_wooly",
+       "rideable_wooly",
+       "sheep_adult"
+      ]
+     },
+     "is_dyeable": {
+      "par": [
+       "sheep_dyeable"
+      ],
+      "etat": [
+       "loot_sheared",
+       "rideable_sheared",
+       "sheep_sheared"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "rideable_sheared",
+       "rideable_wooly",
+       "sheep_baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "loot_sheared",
+    "rideable_sheared",
+    "sheep_sheared"
+   ]
+  },
+  "minecraft:silverfish": {
+   "adulte": {
+    "naissances": [
+     [
+      "on_target_acquired"
+     ]
+    ],
+    "composants": {
+     "on_target_acquired": {
+      "par": [
+       "silverfish_calm"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "silverfish_angry"
+   ]
+  },
+  "minecraft:skeleton": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "become_stray",
+    "got_out_of_powder_snow_environment_sensor",
+    "in_powder_snow",
+    "lightning_immune",
+    "melee_attack"
+   ]
+  },
+  "minecraft:skeleton_horse": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "tolere": [
+    "experience_reward",
+    "leashable_to",
+    "loot"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "behavior.follow_parent": {
+      "par": [
+       "skeleton_horse_baby"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "skeleton_horse_baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "lightning_immune",
+    "skeleton_horse_r5_upgrade",
+    "skeleton_trap"
+   ]
+  },
+  "minecraft:slime": {
+   "adulte": {
+    "naissances": [
+     [
+      "area_attack"
+     ],
+     [
+      "loot"
+     ]
+    ],
+    "composants": {
+     "area_attack": {
+      "par": [
+       "slime_large",
+       "slime_medium"
+      ],
+      "etat": [
+       "slime_aggressive"
+      ]
+     },
+     "loot": {
+      "par": [
+       "slime_small"
+      ],
+      "etat": [
+       "slime_aggressive"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "slime_aggressive"
+   ]
+  },
+  "minecraft:sniffer": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "pushable_by_block",
+      "pushable_by_entity"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "sniffer_adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "sniffer_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "sniffer_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "sniffer_adult"
+      ]
+     },
+     "pushable_by_block": {
+      "par": [
+       "pushable"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "pushable"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "is_baby",
+      "pushable_by_block",
+      "pushable_by_entity"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "sniffer_baby"
+      ],
+      "etat": [
+       "sniffer_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "sniffer_baby"
+      ],
+      "etat": [
+       "sniffer_adult"
+      ]
+     },
+     "pushable_by_block": {
+      "par": [
+       "pushable"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "pushable"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "feeling_happy",
+    "sniffer_pregnant",
+    "sniffer_search_and_dig",
+    "stand_up"
+   ]
+  },
+  "minecraft:snow_golem": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "snowman_sheared"
+   ]
+  },
+  "minecraft:spider": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "spider_angry",
+    "spider_hostile"
+   ]
+  },
+  "minecraft:squid": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "tolere": [
+    "leashable_to"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "squid_baby"
+      ],
+      "etat": [
+       "squid_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "squid_baby"
+      ],
+      "etat": [
+       "squid_adult"
+      ]
+     }
+    }
+   },
+   "etats": []
+  },
+  "minecraft:stray": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "melee_attack",
+    "revert_to_skeleton"
+   ]
+  },
+  "minecraft:strider": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.move_to_liquid",
+      "behavior.random_stroll",
+      "behavior.rise_to_liquid_level",
+      "breedable",
+      "environment_sensor",
+      "experience_reward",
+      "interact",
+      "leashable_to",
+      "loot"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "strider_adult"
+      ]
+     },
+     "behavior.move_to_liquid": {
+      "par": [
+       "strider_pathing_behaviors"
+      ]
+     },
+     "behavior.random_stroll": {
+      "par": [
+       "strider_pathing_behaviors"
+      ]
+     },
+     "behavior.rise_to_liquid_level": {
+      "par": [
+       "strider_pathing_behaviors"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "strider_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "start_suffocating",
+       "detect_suffocating"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "strider_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "strider_saddled",
+       "strider_unsaddled"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "strider_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "strider_saddled",
+       "strider_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_parent",
+      "environment_sensor",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "strider_baby"
+      ],
+      "etat": [
+       "strider_adult",
+       "strider_unsaddled"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "strider_baby"
+      ],
+      "etat": [
+       "strider_adult",
+       "strider_unsaddled"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "start_suffocating",
+       "detect_suffocating"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "strider_baby"
+      ],
+      "etat": [
+       "strider_adult",
+       "strider_unsaddled"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "start_suffocating"
+   ]
+  },
+  "minecraft:sulfur_cube": {
+   "adulte": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.slime_float",
+      "behavior.slime_keep_on_jumping",
+      "behavior.slime_random_direction",
+      "behavior.tempt",
+      "breathable",
+      "can_climb",
+      "jump.static",
+      "movement.jump",
+      "navigation.walk",
+      "pushable_by_entity",
+      "variable_max_auto_step"
+     ],
+     [
+      "behavior.equip_item",
+      "behavior.pickup_items",
+      "behavior.slime_float",
+      "behavior.slime_keep_on_jumping",
+      "behavior.slime_random_direction",
+      "behavior.tempt",
+      "breathable",
+      "can_climb",
+      "equip_item",
+      "experience_reward",
+      "interact",
+      "jump.static",
+      "movement.jump",
+      "navigation.walk",
+      "pushable_by_entity",
+      "shareables",
+      "variable_max_auto_step"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "sulfur_cube_small"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_primed",
+       "sulfur_cube_medium_primed_by_explosion",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_medium_without_block_pickup_timeout",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_with_target"
+      ]
+     },
+     "behavior.equip_item": {
+      "par": [
+       "sulfur_cube_medium_without_block"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_primed",
+       "sulfur_cube_medium_primed_by_explosion",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_with_target"
+      ]
+     },
+     "behavior.pickup_items": {
+      "par": [
+       "sulfur_cube_medium_without_block_can_pickup"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_primed",
+       "sulfur_cube_medium_primed_by_explosion",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_medium_without_block_pickup_timeout",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_with_target"
+      ]
+     },
+     "behavior.slime_float": {
+      "par": [
+       "sulfur_cube_ai"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "behavior.slime_keep_on_jumping": {
+      "par": [
+       "sulfur_cube_ai"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "behavior.slime_random_direction": {
+      "par": [
+       "sulfur_cube_ai"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "sulfur_cube_small",
+       "sulfur_cube_medium_without_block"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "breathable": {
+      "par": [
+       "sulfur_cube_ai",
+       "sulfur_cube_medium_with_block"
+      ]
+     },
+     "can_climb": {
+      "par": [
+       "sulfur_cube_ai"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "equip_item": {
+      "par": [
+       "sulfur_cube_medium"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_primed",
+       "sulfur_cube_medium_primed_by_explosion",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_medium_without_block_pickup_timeout",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_with_target"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "sulfur_cube_medium"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_primed",
+       "sulfur_cube_medium_primed_by_explosion",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_medium_without_block_pickup_timeout",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_with_target"
+      ]
+     },
+     "interact": {
+      "par": [
+       "sulfur_cube_medium_without_block",
+       "sulfur_cube_medium_with_block_interactable"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_primed",
+       "sulfur_cube_medium_primed_by_explosion",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_with_target"
+      ]
+     },
+     "jump.static": {
+      "par": [
+       "sulfur_cube_ai"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "movement.jump": {
+      "par": [
+       "sulfur_cube_without_target",
+       "sulfur_cube_with_target"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "navigation.walk": {
+      "par": [
+       "sulfur_cube_ai"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky"
+      ]
+     },
+     "pushable_by_entity": {
+      "par": [
+       "sulfur_cube_small",
+       "sulfur_cube_medium_without_block",
+       "sulfur_cube_bouncy",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_light",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_explosive",
+       "sulfur_cube_hot",
+       "sulfur_cube_cold"
+      ],
+      "etat": [
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable"
+      ]
+     },
+     "shareables": {
+      "par": [
+       "sulfur_cube_medium_without_block"
+      ],
+      "etat": [
+       "sulfur_cube_bouncy",
+       "sulfur_cube_cold",
+       "sulfur_cube_explosive",
+       "sulfur_cube_fast_flat",
+       "sulfur_cube_fast_sliding",
+       "sulfur_cube_high_resistance",
+       "sulfur_cube_hot",
+       "sulfur_cube_light",
+       "sulfur_cube_medium_primed",
+       "sulfur_cube_medium_primed_by_explosion",
+       "sulfur_cube_medium_with_block",
+       "sulfur_cube_medium_with_block_interactable",
+       "sulfur_cube_regular",
+       "sulfur_cube_slow_bouncy",
+       "sulfur_cube_slow_flat",
+       "sulfur_cube_slow_sliding",
+       "sulfur_cube_sticky",
+       "sulfur_cube_with_target"
+      ]
+     },
+     "variable_max_auto_step": {
+      "par": [
+       "sulfur_cube_ai",
+       "sulfur_cube_medium_with_block"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "sulfur_cube_bouncy",
+    "sulfur_cube_cold",
+    "sulfur_cube_explosive",
+    "sulfur_cube_fast_flat",
+    "sulfur_cube_fast_sliding",
+    "sulfur_cube_high_resistance",
+    "sulfur_cube_hot",
+    "sulfur_cube_light",
+    "sulfur_cube_medium_primed",
+    "sulfur_cube_medium_primed_by_explosion",
+    "sulfur_cube_medium_with_block",
+    "sulfur_cube_medium_with_block_interactable",
+    "sulfur_cube_medium_without_block_pickup_timeout",
+    "sulfur_cube_regular",
+    "sulfur_cube_slow_bouncy",
+    "sulfur_cube_slow_flat",
+    "sulfur_cube_slow_sliding",
+    "sulfur_cube_sticky",
+    "sulfur_cube_with_target"
+   ]
+  },
+  "minecraft:tadpole": {
+   "bebe": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "grow_up"
+   ]
+  },
+  "minecraft:tnt": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "from_explosion"
+   ]
+  },
+  "minecraft:tnt_minecart": {
+   "adulte": {
+    "naissances": [
+     [
+      "interact",
+      "rail_sensor"
+     ]
+    ],
+    "composants": {
+     "interact": {
+      "par": [
+       "inactive"
+      ],
+      "etat": [
+       "instant_explode_tnt",
+       "primed_tnt"
+      ]
+     },
+     "rail_sensor": {
+      "par": [
+       "inactive",
+       "instant_explode_tnt",
+       "primed_tnt"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "instant_explode_tnt",
+    "primed_tnt"
+   ]
+  },
+  "minecraft:trader_llama": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "breedable",
+      "environment_sensor",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "on_friendly_anger"
+     ],
+     [
+      "behavior.breed",
+      "behavior.follow_caravan",
+      "breedable",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "tamemount"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "behavior.follow_caravan": {
+      "par": [
+       "llama_unleashed"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_chested",
+       "llama_defend_trader",
+       "llama_tamed",
+       "llama_unchested"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "environment_sensor": {
+      "par": [
+       "llama_wandering_trader"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested",
+       "llama_defend_trader",
+       "llama_tamed",
+       "llama_unchested"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "llama_adult"
+      ]
+     },
+     "on_friendly_anger": {
+      "par": [
+       "llama_wandering_trader"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested",
+       "llama_defend_trader",
+       "llama_tamed",
+       "llama_unchested"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "llama_wild",
+       "llama_tamed"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested",
+       "llama_defend_trader"
+      ]
+     },
+     "tamemount": {
+      "par": [
+       "llama_wild"
+      ],
+      "etat": [
+       "in_caravan",
+       "llama_angry",
+       "llama_angry_wolf",
+       "llama_baby",
+       "llama_chested",
+       "llama_defend_trader",
+       "llama_tamed",
+       "llama_unchested"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.follow_caravan",
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "llama_baby"
+      ],
+      "etat": [
+       "llama_adult",
+       "llama_wild"
+      ]
+     },
+     "behavior.follow_caravan": {
+      "par": [
+       "llama_unleashed"
+      ]
+     },
+     "behavior.follow_parent": {
+      "par": [
+       "llama_baby"
+      ],
+      "etat": [
+       "llama_adult",
+       "llama_wild"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "llama_baby"
+      ],
+      "etat": [
+       "llama_adult",
+       "llama_wild"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "in_caravan",
+    "llama_angry",
+    "llama_angry_wolf",
+    "llama_chested",
+    "llama_defend_trader",
+    "llama_tamed",
+    "llama_unchested"
+   ]
+  },
+  "minecraft:turtle": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.breed",
+      "behavior.move_to_land",
+      "behavior.random_stroll",
+      "breedable",
+      "experience_reward",
+      "loot"
+     ]
+    ],
+    "composants": {
+     "behavior.breed": {
+      "par": [
+       "adult"
+      ]
+     },
+     "behavior.move_to_land": {
+      "par": [
+       "adult"
+      ]
+     },
+     "behavior.random_stroll": {
+      "par": [
+       "adult"
+      ]
+     },
+     "breedable": {
+      "par": [
+       "adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "pregnant",
+    "wants_to_lay_egg"
+   ]
+  },
+  "minecraft:vex": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "periodic_damage",
+    "start_damage_timer"
+   ]
+  },
+  "minecraft:villager": {
+   "adulte": {
+    "naissances": [
+     [
+      "shareables",
+      "trade_table"
+     ]
+    ],
+    "composants": {
+     "shareables": {
+      "par": [
+       "behavior_peasant",
+       "behavior_non_peasant"
+      ]
+     },
+     "trade_table": {
+      "par": [
+       "armorer",
+       "weaponsmith",
+       "butcher",
+       "cartographer",
+       "cleric",
+       "farmer",
+       "fisherman",
+       "fletcher",
+       "leatherworker",
+       "librarian",
+       "shepherd",
+       "toolsmith"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.play",
+      "behavior.take_flower",
+      "is_baby",
+      "shareables",
+      "trade_table"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     },
+     "behavior.play": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     },
+     "behavior.take_flower": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult"
+      ]
+     },
+     "shareables": {
+      "par": [
+       "behavior_peasant",
+       "behavior_non_peasant"
+      ]
+     },
+     "trade_table": {
+      "par": [
+       "armorer",
+       "weaponsmith",
+       "butcher",
+       "cartographer",
+       "cleric",
+       "farmer",
+       "fisherman",
+       "fletcher",
+       "leatherworker",
+       "librarian",
+       "shepherd",
+       "toolsmith"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "become_villager_v2",
+    "become_witch",
+    "become_zombie",
+    "celebrate"
+   ]
+  },
+  "minecraft:villager_v2": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.make_love",
+      "behavior.receive_love",
+      "scheduler",
+      "shareables"
+     ],
+     [
+      "behavior.trade_interest",
+      "economy_trade_table",
+      "scheduler",
+      "shareables"
+     ]
+    ],
+    "composants": {
+     "behavior.make_love": {
+      "par": [
+       "make_and_receive_love"
+      ],
+      "etat": [
+       "baby",
+       "become_witch",
+       "become_zombie",
+       "bed_schedule_villager",
+       "celebrate",
+       "child_schedule",
+       "play_schedule_villager",
+       "trade_resupply_component_group"
+      ]
+     },
+     "behavior.receive_love": {
+      "par": [
+       "make_and_receive_love"
+      ],
+      "etat": [
+       "baby",
+       "become_witch",
+       "become_zombie",
+       "bed_schedule_villager",
+       "celebrate",
+       "child_schedule",
+       "play_schedule_villager",
+       "trade_resupply_component_group"
+      ]
+     },
+     "behavior.trade_interest": {
+      "par": [
+       "armorer",
+       "cartographer",
+       "weaponsmith",
+       "butcher",
+       "cleric",
+       "farmer",
+       "fisherman",
+       "fletcher",
+       "librarian",
+       "leatherworker",
+       "mason",
+       "shepherd",
+       "toolsmith",
+       "trade_components"
+      ],
+      "etat": [
+       "baby",
+       "become_witch",
+       "become_zombie",
+       "bed_schedule_villager",
+       "celebrate",
+       "child_schedule",
+       "gather_schedule_villager",
+       "play_schedule_villager",
+       "trade_resupply_component_group",
+       "wander_schedule_villager",
+       "work_schedule_farmer",
+       "work_schedule_fisher",
+       "work_schedule_librarian",
+       "work_schedule_villager"
+      ]
+     },
+     "economy_trade_table": {
+      "par": [
+       "armorer",
+       "cartographer",
+       "weaponsmith",
+       "butcher",
+       "cleric",
+       "farmer",
+       "fisherman",
+       "fletcher",
+       "librarian",
+       "leatherworker",
+       "mason",
+       "shepherd",
+       "toolsmith",
+       "trade_components"
+      ],
+      "etat": [
+       "baby",
+       "become_witch",
+       "become_zombie",
+       "bed_schedule_villager",
+       "celebrate",
+       "child_schedule",
+       "gather_schedule_villager",
+       "play_schedule_villager",
+       "trade_resupply_component_group",
+       "wander_schedule_villager",
+       "work_schedule_farmer",
+       "work_schedule_fisher",
+       "work_schedule_librarian",
+       "work_schedule_villager"
+      ]
+     },
+     "scheduler": {
+      "par": [
+       "basic_schedule",
+       "child_schedule",
+       "farmer_schedule",
+       "work_schedule",
+       "fisher_schedule",
+       "jobless_schedule",
+       "librarian_schedule"
+      ]
+     },
+     "shareables": {
+      "par": [
+       "behavior_non_peasant",
+       "behavior_peasant",
+       "work_schedule_farmer"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "preferred_path"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.take_flower",
+      "is_baby",
+      "preferred_path",
+      "scheduler"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "armorer",
+       "basic_schedule",
+       "behavior_non_peasant",
+       "behavior_peasant",
+       "butcher",
+       "cartographer",
+       "cleric",
+       "farmer",
+       "farmer_schedule",
+       "fisher_schedule",
+       "fisherman",
+       "fletcher",
+       "jobless_schedule",
+       "leatherworker",
+       "librarian",
+       "librarian_schedule",
+       "make_and_receive_love",
+       "mason",
+       "shepherd",
+       "toolsmith",
+       "weaponsmith",
+       "work_schedule"
+      ]
+     },
+     "behavior.take_flower": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "armorer",
+       "basic_schedule",
+       "behavior_non_peasant",
+       "behavior_peasant",
+       "butcher",
+       "cartographer",
+       "cleric",
+       "farmer",
+       "farmer_schedule",
+       "fisher_schedule",
+       "fisherman",
+       "fletcher",
+       "jobless_schedule",
+       "leatherworker",
+       "librarian",
+       "librarian_schedule",
+       "make_and_receive_love",
+       "mason",
+       "shepherd",
+       "toolsmith",
+       "weaponsmith",
+       "work_schedule"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ],
+      "etat": [
+       "adult",
+       "armorer",
+       "basic_schedule",
+       "behavior_non_peasant",
+       "behavior_peasant",
+       "butcher",
+       "cartographer",
+       "cleric",
+       "farmer",
+       "farmer_schedule",
+       "fisher_schedule",
+       "fisherman",
+       "fletcher",
+       "jobless_schedule",
+       "leatherworker",
+       "librarian",
+       "librarian_schedule",
+       "make_and_receive_love",
+       "mason",
+       "shepherd",
+       "toolsmith",
+       "weaponsmith",
+       "work_schedule"
+      ]
+     },
+     "preferred_path": {
+      "par": [
+       "adult",
+       "baby"
+      ],
+      "etat": [
+       "basic_schedule",
+       "behavior_non_peasant",
+       "cartographer"
+      ]
+     },
+     "scheduler": {
+      "par": [
+       "basic_schedule",
+       "child_schedule",
+       "farmer_schedule",
+       "work_schedule",
+       "fisher_schedule",
+       "jobless_schedule",
+       "librarian_schedule"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "become_witch",
+    "become_zombie",
+    "bed_schedule_villager",
+    "celebrate",
+    "farmer_schedule",
+    "fisher_schedule",
+    "gather_schedule_villager",
+    "job_specific_goals",
+    "librarian_schedule",
+    "play_schedule_villager",
+    "trade_components",
+    "trade_resupply_component_group",
+    "wander_schedule_villager",
+    "work_schedule_farmer",
+    "work_schedule_fisher",
+    "work_schedule_librarian",
+    "work_schedule_villager"
+   ]
+  },
+  "minecraft:vindicator": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.nearest_attackable_target"
+     ]
+    ],
+    "composants": {
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "default_targeting",
+       "vindicator_johnny"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "celebrate",
+    "patrol_captain",
+    "vindicator_aggro",
+    "vindicator_johnny"
+   ]
+  },
+  "minecraft:wandering_trader": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "managed",
+    "scared"
+   ]
+  },
+  "minecraft:warden": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.emerge"
+     ],
+     [
+      "pushable"
+     ]
+    ],
+    "composants": {
+     "behavior.emerge": {
+      "par": [
+       "emerging"
+      ]
+     },
+     "pushable": {
+      "par": [
+       "pushable"
+      ]
+     }
+    }
+   },
+   "etats": []
+  },
+  "minecraft:witch": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "celebrate"
+   ]
+  },
+  "minecraft:wither_skull": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "exploding"
+   ]
+  },
+  "minecraft:wither_skull_dangerous": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "etats": [
+    "exploding"
+   ]
+  },
+  "minecraft:wolf": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "ageable",
+      "behavior.avoid_mob_type",
+      "behavior.nearest_attackable_target",
+      "is_baby",
+      "on_target_acquired",
+      "rideable",
+      "tameable"
+     ],
+     [
+      "ageable",
+      "behavior.breed",
+      "behavior.follow_owner",
+      "behavior.nearest_attackable_target",
+      "behavior.owner_hurt_by_target",
+      "behavior.owner_hurt_target",
+      "behavior.teleport_to_owner",
+      "is_baby",
+      "is_dyeable",
+      "is_tamed",
+      "sittable"
+     ]
+    ],
+    "composants": {
+     "ageable": {
+      "par": [
+       "wolf_baby"
+      ],
+      "etat": [
+       "wolf_adult"
+      ]
+     },
+     "behavior.avoid_mob_type": {
+      "par": [
+       "wolf_wild"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "behavior.breed": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "behavior.follow_owner": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "wolf_wild",
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_angry"
+      ]
+     },
+     "behavior.owner_hurt_by_target": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "behavior.owner_hurt_target": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "behavior.teleport_to_owner": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "wolf_baby"
+      ],
+      "etat": [
+       "wolf_adult"
+      ]
+     },
+     "is_dyeable": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "wolf_angry",
+       "wolf_wild"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_armorable"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "wolf_angry",
+       "wolf_wild"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_armorable"
+      ]
+     },
+     "sittable": {
+      "par": [
+       "wolf_tame"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     },
+     "tameable": {
+      "par": [
+       "wolf_wild"
+      ],
+      "etat": [
+       "wolf_adult",
+       "wolf_angry",
+       "wolf_armorable"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "leashable"
+   ],
+   "etats": [
+    "wolf_angry",
+    "wolf_armorable"
+   ]
+  },
+  "minecraft:zoglin": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.hurt_by_target",
+      "custom_hit_test",
+      "leashable_to"
+     ]
+    ],
+    "composants": {
+     "behavior.hurt_by_target": {
+      "par": [
+       "zoglin_adult"
+      ]
+     },
+     "custom_hit_test": {
+      "par": [
+       "zoglin_adult",
+       "zoglin_baby"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "zoglin_adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "custom_hit_test",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "custom_hit_test": {
+      "par": [
+       "zoglin_adult",
+       "zoglin_baby"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "zoglin_baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "angry_zoglin"
+   ]
+  },
+  "minecraft:zombie": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.mount_pathing",
+      "experience_reward",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.mount_pathing": {
+      "par": [
+       "zombie_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "zombie_adult",
+       "zombie_baby"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "zombie_adult"
+      ]
+     }
+    }
+   },
+   "tolere": [
+    "behavior.use_kinetic_weapon",
+    "loot"
+   ],
+   "bebe": {
+    "naissances": [
+     [
+      "experience_reward",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "experience_reward": {
+      "par": [
+       "zombie_adult",
+       "zombie_baby"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "zombie_baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "convert_to_baby_drowned",
+    "convert_to_drowned",
+    "convert_to_frostbite",
+    "convert_to_frostbite_baby",
+    "look_to_start_transformations",
+    "start_drowned_transformation",
+    "start_frostbite_transformation"
+   ]
+  },
+  "minecraft:zombie_horse": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.mount_pathing",
+      "behavior.run_around_like_crazy",
+      "equippable",
+      "experience_reward",
+      "leashable_to",
+      "loot",
+      "rideable",
+      "tamemount"
+     ],
+     [
+      "behavior.mount_pathing",
+      "behavior.run_around_like_crazy",
+      "equippable",
+      "experience_reward",
+      "interact",
+      "inventory",
+      "is_tamed",
+      "leashable",
+      "leashable_to",
+      "loot",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.mount_pathing": {
+      "par": [
+       "horse_adult",
+       "horse_wild"
+      ]
+     },
+     "behavior.run_around_like_crazy": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "equippable": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "interact": {
+      "par": [
+       "horse_tamed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "horse_tamed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "horse_tamed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "leashable": {
+      "par": [
+       "horse_can_be_leashed"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     },
+     "leashable_to": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "loot": {
+      "par": [
+       "horse_adult"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "horse_wild",
+       "horse_tamed"
+      ]
+     },
+     "tamemount": {
+      "par": [
+       "horse_wild"
+      ],
+      "etat": [
+       "horse_baby",
+       "horse_saddled"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "behavior.follow_parent",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "behavior.follow_parent": {
+      "par": [
+       "horse_baby"
+      ],
+      "etat": [
+       "horse_adult",
+       "horse_wild",
+       "horse_wild_with_rider"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "horse_baby"
+      ],
+      "etat": [
+       "horse_adult",
+       "horse_wild",
+       "horse_wild_with_rider"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "horse_saddled"
+   ]
+  },
+  "minecraft:zombie_nautilus": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.nearest_attackable_target",
+      "behavior.tempt",
+      "leashable",
+      "on_target_acquired",
+      "rideable",
+      "tameable"
+     ],
+     [
+      "behavior.tempt",
+      "equippable",
+      "healable",
+      "interact",
+      "inventory",
+      "is_tamed",
+      "leashable",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.nearest_attackable_target": {
+      "par": [
+       "zombie_nautilus_wild_unmounted"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "behavior.tempt": {
+      "par": [
+       "zombie_nautilus_tame",
+       "zombie_nautilus_tameable"
+      ],
+      "etat": [
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "equippable": {
+      "par": [
+       "zombie_nautilus_tame"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "healable": {
+      "par": [
+       "zombie_nautilus_tame"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "interact": {
+      "par": [
+       "zombie_nautilus_tame"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "inventory": {
+      "par": [
+       "zombie_nautilus_tame"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "is_tamed": {
+      "par": [
+       "zombie_nautilus_tame"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "leashable": {
+      "par": [
+       "zombie_nautilus_leashable"
+      ],
+      "etat": [
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "zombie_nautilus_wild_calm"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "zombie_nautilus_tame",
+       "zombie_nautilus_wild"
+      ]
+     },
+     "tameable": {
+      "par": [
+       "zombie_nautilus_tameable"
+      ],
+      "etat": [
+       "zombie_nautilus_tame_saddled",
+       "zombie_nautilus_tame_saddled_in_water",
+       "zombie_nautilus_tame_saddled_on_ground",
+       "zombie_nautilus_wild_angry",
+       "zombie_nautilus_wild_mounted"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "zombie_nautilus_tame_saddled",
+    "zombie_nautilus_tame_saddled_in_water",
+    "zombie_nautilus_tame_saddled_on_ground",
+    "zombie_nautilus_wild_angry",
+    "zombie_nautilus_wild_mounted"
+   ]
+  },
+  "minecraft:zombie_pigman": {
+   "adulte": {
+    "naissances": [
+     []
+    ],
+    "composants": {}
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "experience_reward",
+      "is_baby",
+      "on_target_acquired"
+     ]
+    ],
+    "composants": {
+     "experience_reward": {
+      "par": [
+       "pig_zombie_baby",
+       "pig_zombie_adult"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "pig_zombie_baby"
+      ]
+     },
+     "on_target_acquired": {
+      "par": [
+       "pig_zombie_calm"
+      ],
+      "etat": [
+       "pig_zombie_angry"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "pig_zombie_angry",
+    "pig_zombie_jockey"
+   ]
+  },
+  "minecraft:zombie_villager": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.mount_pathing",
+      "experience_reward",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.mount_pathing": {
+      "par": [
+       "adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult",
+       "baby"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "experience_reward",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "experience_reward": {
+      "par": [
+       "adult",
+       "baby"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "become_zombie_villager_v2",
+    "from_abandoned_village",
+    "to_villager"
+   ]
+  },
+  "minecraft:zombie_villager_v2": {
+   "adulte": {
+    "naissances": [
+     [
+      "behavior.mount_pathing",
+      "experience_reward",
+      "rideable"
+     ]
+    ],
+    "composants": {
+     "behavior.mount_pathing": {
+      "par": [
+       "adult"
+      ]
+     },
+     "experience_reward": {
+      "par": [
+       "adult",
+       "baby"
+      ]
+     },
+     "rideable": {
+      "par": [
+       "adult"
+      ]
+     }
+    }
+   },
+   "bebe": {
+    "naissances": [
+     [
+      "experience_reward",
+      "is_baby"
+     ]
+    ],
+    "composants": {
+     "experience_reward": {
+      "par": [
+       "adult",
+       "baby"
+      ]
+     },
+     "is_baby": {
+      "par": [
+       "baby"
+      ]
+     }
+    }
+   },
+   "etats": [
+    "from_abandoned_village",
+    "to_villager"
+   ]
+  }
+ }
+}

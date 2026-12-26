@@ -1,0 +1,15 @@
+Zone de tick CIRCULAIRE : quels chunks le jeu charge-t-il ? — serveur officiel BDS 1.26.66.1, 08/12/2026 (audit r114, constat I28)
+Outil : _work-banc-mutations/lancer-bds.mjs. `testforblock` répond « Successfully found the block » dans un chunk chargé et
+« Cannot test for block outside of the world » dans un chunk non chargé (témoin ci-dessous).
+
+  tickingarea add circle 1000 0 1000 4 cercle   -> Added ticking area centered at 1000, 0, 1000 with a radius of 4 chunks.
+  (centre : chunk 62,62 ; carré englobant : chunks 58..66 ; un coin du carré est à 5,66 chunks du centre, donc HORS d'un vrai disque de rayon 4)
+  testforblock 1000 300 1000 air   (centre, chunk 62,62)      -> Successfully found the block
+  testforblock 936 300 1000 air    (milieu d'un côté, 58,62)  -> Successfully found the block
+  testforblock 936 300 936 air     (COIN du carré, 58,58)     -> Successfully found the block
+  testforblock 1064 300 1064 air   (COIN opposé, 66,66)       -> Successfully found the block
+  testforblock 920 300 1000 air    (témoin : chunk 57,62)     -> Cannot test for block outside of the world
+  tickingarea list                 -> - cercle (Circle): 1000 0 1000 Radius: 4 chunks
+
+Conclusion : une zone « circulaire » charge tout le CARRÉ englobant (rayon 4 → 9 × 9 chunks, coins compris). Le calcul par bornes
+min/max du correcteur (families/world.mjs `chunksOfArea`, qui ignore `IsCircle`) est donc exact : le constat I28 est réfuté.

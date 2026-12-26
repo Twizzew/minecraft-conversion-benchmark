@@ -1,5 +1,7 @@
 # UMT in MCCB 2026-11
 
+**MCCB 2026-12** grades again the worlds UMT converted for MCCB 2026-11 (same version, same files); results in `results/2026-12/`.
+
 Universal Minecraft Tool (Pryze Software LLC) is a paid Windows application. It has no command-line mode, so it could
 not run in the Linux lab like the other tools: it was run on a Windows 11 PC (16 cores, 31 GB of RAM, no limit set)
 by driving its window.

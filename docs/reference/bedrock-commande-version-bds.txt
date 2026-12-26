@@ -1,0 +1,56 @@
+MCCB — audit r114, constat I8 : lecture d'une commande de bloc de commande par le jeu Bedrock
+Serveur officiel Bedrock Dedicated Server 1.26.66.1 (Windows), mesures du 08/12/2026.
+Rejouable : _work-banc-mutations/commande-version.mjs (mesure 1), tools/reference/lire-commandes-bedrock.mjs (instrument),
+_work-banc-mutations/controle-fonctions-i8.mjs (contrôle indépendant).
+
+1. LA CLÉ `Version` DU BLOC DÉCIDE DE LA GRAMMAIRE
+   27 blocs de commande posés par le jeu (`setblock … command_block`), commande et `Version` écrites dans la base du monde,
+   blocs alimentés par un bloc de redstone, réponse relue dans `LastOutput` (écrite par le jeu).
+   Sondes : « nouvelle »  execute positioned ~ ~ ~ run setblock ~ ~3 ~ gold_block
+            « ancienne »  setblock ~ ~3 ~ stone 0          (valeur de donnée numérique)
+            « témoin »    setblock ~ ~3 ~ gold_block
+
+   Version écrite | relue | nouvelle           | ancienne           | témoin
+   absente        | 55    | lue (succès)       | REFUSÉE (syntaxe)  | lue
+   0              | 0     | REFUSÉE            | REFUSÉE            | REFUSÉE
+   10             | 10    | REFUSÉE            | lue                | lue
+   25             | 25    | lue                | lue                | lue
+   26             | 26    | lue                | lue                | lue
+   38             | 38    | lue                | REFUSÉE            | lue
+   39             | 39    | lue                | REFUSÉE            | lue
+   42             | 42    | lue                | REFUSÉE            | lue
+   99             | 99    | REFUSÉE            | REFUSÉE            | lue
+
+   → Un bloc SANS clé `Version` est lu avec la grammaire courante ; le jeu lui écrit 55 (sa version courante).
+   → Un bloc avec `Version` est lu avec la grammaire de CETTE version (et la garde).
+   → Un refus de lecture s'enregistre `LastOutput = commands.generic.syntax` (commande inconnue comprise), `SuccessCount = 0`.
+   → `LastExecution` vaut 0 tant que le bloc n'a jamais été exécuté ; une commande réussie sans message (`say`) laisse
+     `LastOutput` vide et `SuccessCount = 1`.
+   Ce qu'écrivent les sorties de J04 (4 369 blocs de commande dans la source) :
+     Chunker 1.21.0 : 4 369 blocs, sans `Version` · UMT 1.5.10 : 4 369 blocs, sans `Version`
+     WorldSwitch c33 : 4 369 blocs, `Version` 38, dont 794 vidés · je2be 8dfc4de : aucun bloc de commande.
+
+2. L'INSTRUMENT : de vrais blocs de commande
+   Chaque texte de sortie distinct, avec la `Version` de son bloc, est écrit dans un bloc de commande d'un monde de travail
+   (carré de 64 × 64 blocs, loin de l'origine), alimenté, puis relu. 8 témoins par lot (réponses de la mesure 1) : un témoin
+   lu autrement qu'attendu rejette le lot. Une commande du lot peut gêner les autres (bloc voisin détruit, règle
+   `commandblocksenabled` ou `sendcommandfeedback` coupée) : les règles sont remises à chaque lancement, une réponse vide ne
+   vaut « lue » qu'avec un succès compté, et ce qui n'est pas lu est repris à l'écart puis seul. Sinon : « non_lue », sans verdict.
+   Lecture du 08/12/2026 (sorties J04 et J03 de Chunker, UMT, WorldSwitch c33) : 7 955 textes distincts, 7 955 lus.
+     sans `Version` (Chunker, UMT) : 2 806 lus, 1 569 refusés
+     `Version` 38 (WorldSwitch)    : 3 580 lus, 0 refusé
+   Refus par commande : data 490, summon 332 ({NBT}), execute 213, scoreboard 94, effect 79, tag 67, tp 59, bossbar 50,
+   item 50, team 40, tellraw 20, setblock 9, give 8, advancement 7, particle 5, attribute 4, compute 4, forceload 4,
+   playsound 4, swing 3, clear 2, clone 2…
+
+3. CONTRÔLES DE L'INSTRUMENT
+   a. Répétabilité : deux lectures complètes indépendantes (lots composés autrement) — 7 944 textes communs, 7 944 mêmes
+      lectures. La RÉPONSE d'exécution change pour 583 textes lus (elle dépend de l'état du monde) : elle n'est pas jugée.
+   b. Lecture indépendante : les 4 375 textes sans `Version`, écrits comme lignes d'un fichier de fonctions d'un pack
+      (min_engine_version 1.26.60) — le serveur lit ce fichier au chargement, SANS exécuter, et nomme chaque ligne refusée.
+      Refusés des deux côtés 1 569, lus des deux côtés 2 806, désaccords 0.
+      (Même fichier sous un pack 1.19.0 : l'ancien `execute @e ~ ~ ~ …` est lu, le nouveau refusé — la grammaire suit la version.)
+
+4. CE QUE LA LECTURE NE PROUVE PAS
+   Qu'une commande lue fasse ce que faisait la commande source : son effet dépend du monde (cibles, blocs, scores) et n'est
+   pas jugé. Le correcteur garde donc « non évalué » pour une commande lue, en la disant lue ; seul le refus est un verdict.

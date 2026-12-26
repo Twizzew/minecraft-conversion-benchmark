@@ -11,7 +11,16 @@ export const PRIVATE_DIR = path.join(REPO_ROOT, '_staging', 'private');
 export function isPrivateWorld(worldId) {
   try { return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'manifests', 'worlds.json'), 'utf8')).worlds.some((w) => w.id === worldId && w.status === 'PRIVATE'); } catch { return false; }
 }
-export const fixtureFile = (worldId) => path.join(isPrivateWorld(worldId) ? path.join(PRIVATE_DIR, 'fixtures') : path.join(REPO_ROOT, 'fixtures'), `${worldId.replace('@', '_')}.jsonl.gz`);
+/** Registre de BASE d'un monde (celui de la v1.3, sans révision). */
+export const registreDeBase = (worldId) => path.join(isPrivateWorld(worldId) ? path.join(PRIVATE_DIR, 'fixtures') : path.join(REPO_ROOT, 'fixtures'), `${worldId.replace('@', '_')}.jsonl.gz`);
+
+/**
+ * Rapport F/G (F01) — registre CANONIQUE d'un monde : celui que désigne `manifests/registres-courants.json` (révision, fichier, empreintes),
+ * sinon le registre de base. Le contenu est contrôlé à la lecture : un registre modifié ou remplacé sans mise à jour du routage est refusé.
+ */
+const ROUTAGE = path.join(REPO_ROOT, 'manifests', 'registres-courants.json');
+export function registreRoute(worldId) { try { return JSON.parse(fs.readFileSync(ROUTAGE, 'utf8')).registres?.[worldId] || null; } catch (e) { if (e.code === 'ENOENT') return null; throw e; } }
+export const fixtureFile = (worldId) => { const x = registreRoute(worldId); return x ? path.join(REPO_ROOT, x.file) : registreDeBase(worldId); };
 
 /** Lines joined with '\n' plus a final '\n', as one Buffer (no ~512 MB string limit). */
 export function joinLines(lines) {
@@ -54,6 +63,7 @@ export function readFixtures(worldId, { file: explicit = null } = {}) {
     throw new Error(`fixture registry not found: ${file}${hint}`);
   }
   const text = zlib.gunzipSync(fs.readFileSync(file));
+  if (!explicit) { const x = registreRoute(worldId); if (x && x.content_sha256 !== sha256Buf(text)) throw new Error(`registre canonique de ${worldId} différent du routage (${x.file} : contenu ${sha256Buf(text).slice(0, 12)}, attendu ${String(x.content_sha256).slice(0, 12)})`); }
   const rows = parseJsonlBuffer(text);
   return {
     file: path.relative(REPO_ROOT, file).replace(/\\/g, '/'),

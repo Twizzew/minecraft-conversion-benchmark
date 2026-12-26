@@ -26,9 +26,22 @@ import { REPO_ROOT } from './archive.mjs';
 const ENTRY_POINTS = ['tools/oracles/evaluate.mjs', 'tools/oracles/evaluate-suite.mjs', 'tools/results/table-v13.mjs'];
 const SCORER_DIRS = ['tools/families', 'tools/lib', 'tools/oracles', 'tools/reference', 'tools/java/src'];
 const SCORER_FILES = ['tools/java/classpath.mjs', 'manifests/worlds.json', 'tools/package.json', 'tools/package-lock.json',
-  'docs/reference/identity-equivalence.v1.json', 'docs/reference/bedrock-default-states.v1.json', 'docs/reference/java-gamerule-defaults.v1.json',
+  'docs/reference/identity-equivalence.v1.json', 'docs/reference/bedrock-default-states.v1.json', 'docs/reference/bedrock-omitted-defaults-bds.v1.json', 'docs/reference/bedrock-unknown-state-key-bds.txt', 'docs/reference/bedrock-etats-traduits-1.26.70.v1.json', 'docs/reference/java-connexions-26.3.v1.json', 'docs/reference/defauts-cle-absente.v1.json', 'docs/reference/tableaux-java-26.3.json', 'docs/reference/bedrock-suspicious-hanging-bds.txt', 'docs/reference/bedrock-biomes-complets-bds.txt', 'docs/reference/bedrock-finalized-data3d-bds.txt', 'docs/reference/java-unknown-property-26.3.txt', 'docs/reference/java-chunk-pyramid-26.3.txt', 'docs/reference/java-gamerule-defaults.v1.json',
   // audit du 09/11/2026 : la table de gravité, son tri et la santé max par type changent les comptes publiés
-  'docs/reference/impact-classes.v1.json', 'docs/reference/java-default-max-health.v1.json', 'tools/results/impact-report.mjs'];
+  'docs/reference/impact-classes.v1.json', 'docs/reference/java-default-max-health.v1.json', 'docs/reference/java-attributs-defaut-26.3.v1.json', 'docs/reference/java-archetypes-cube-soufre-26.3.v1.json', 'docs/reference/cles-natives-par-type.v1.json', 'tools/results/impact-report.mjs',
+  // contre-audit r114 (A25) : la chaîne de PUBLICATION (comparatif) change ce qui est publié — dans la frontière du correcteur
+  'tools/results/comparer-2026-11.mjs', 'tools/banc-mutations/justesse.mjs',
+  // rapport F/G (F01) : registres canoniques désignés
+  'manifests/registres-courants.json',
+  // MCCB 2026-12 : références tirées du serveur Bedrock officiel (règles par défaut, commandes, santé, variantes)
+  'docs/reference/bedrock-bds-refs.v1.json', 'docs/reference/bedrock-attributs-defaut-bds.v1.json', 'docs/reference/bedrock-structures-natives.v1.json', 'docs/reference/biome-names.v1.json', 'docs/reference/etapes-rejouees-mesurees.v1.json',
+  'docs/reference/java-map-colors.v1.json', 'docs/reference/geyser-mappings/blocks.nbt', 'docs/reference/geyser-mappings/biomes.json',
+  // audit r114 (I20) : noms connus de chaque jeu (critère « clé inconnue du jeu »)
+  'docs/reference/cles-du-jeu-java-26.3.txt.gz', 'docs/reference/cles-du-jeu-bedrock-1.26.66.1.txt.gz',
+  // audit r114 (I8) : commandes de sortie lues par le serveur Bedrock officiel (refusées / lues)
+  'docs/reference/commandes-lues-bedrock-1.26.66.1.jsonl.gz',
+  // rapport F/G (F14) : formes officielles des commandes Bedrock (réponse du serveur à `/help`)
+  'docs/reference/bedrock-aide-commandes-1.26.66.1.txt'];
 const RULESET_FILES = ['docs/fixture-rules.md', 'docs/reference/identity-equivalence.v1.json', 'docs/reference/bedrock-default-states.v1.json', 'docs/reference/java-gamerule-defaults.v1.json', 'tools/reference/identity-rules.v1.mjs', 'tools/reference/gamerules.v1.mjs'];
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
@@ -58,7 +71,17 @@ function digest(files) {
   const list = Object.fromEntries([...new Set(files)].filter(exists).sort().map((f) => [f, sha(fs.readFileSync(path.join(REPO_ROOT, f)))]));
   return { fingerprint: sha(Object.entries(list).map(([f, h]) => `${h}  ${f}\n`).join('')), files: list };
 }
-export const scorerIdentity = () => digest([...importClosure(ENTRY_POINTS), ...SCORER_DIRS.flatMap(walk), ...SCORER_FILES]);
+// MCCB 2026-12 (constat E-2) : variables d'environnement qui changent un verdict. Elles entrent dans l'empreinte (une
+// notation faite avec une autre règle n'a plus la même empreinte) et sont enregistrées par evaluate.mjs.
+// (audit r114, C3 : MCCB_REGLE_ZONE retirée — la règle de zone est celle du jeu, sans choix à l'exécution)
+export const ENV_VERDICT = ['MCCB_NBT_PRISMARINE'];
+export const envVerdict = () => Object.fromEntries(ENV_VERDICT.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]]));
+export const scorerIdentity = () => {
+  const d = digest([...importClosure(ENTRY_POINTS), ...SCORER_DIRS.flatMap(walk), ...SCORER_FILES]);
+  const env = envVerdict();
+  if (!Object.keys(env).length) return d;
+  return { fingerprint: sha(d.fingerprint + JSON.stringify(env)), files: d.files, env };
+};
 export const rulesetIdentity = () => digest(RULESET_FILES);
 
 // `node tools/lib/fingerprint.mjs --print` → the scorer identity of this tree (JSON)

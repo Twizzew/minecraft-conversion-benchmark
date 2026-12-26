@@ -7,12 +7,15 @@ import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { readFixtures, readJsonlGz } from '../lib/fixtures-io.mjs';
 import { scorerIdentity } from '../lib/fingerprint.mjs';
+import { verifierNotation } from '../lib/verif-notation.mjs';
 
 const R = path.resolve('..');
 // Racine des notations `04-notation-*` : MCCB-2026-11 par défaut ; MCCB_NOTATION_RACINE pour vérifier une répétition (09/11/2026).
 // Version de la table de gravité sur le disque (09/11/2026 : n'est plus écrite en dur).
 const TABLE_ACTUELLE = JSON.parse(fs.readFileSync(path.join(R, '02-mccb', 'docs', 'reference', 'impact-classes.v1.json'), 'utf8')).version;
 const NR = process.env.MCCB_NOTATION_RACINE ? path.resolve(process.env.MCCB_NOTATION_RACINE) : R;
+// Révision du registre vérifiée (MCCB 2026-12 : r114 par défaut ; MCCB_REVISION=r113 pour l'ancienne notation).
+const REV = process.env.MCCB_REVISION || 'r114';
 const CONV = [
   ['worldswitch-avant-table18', '03-conversions-worldswitch'],
   ['worldswitch-c25', '03-conversions-worldswitch-c25'],
@@ -43,6 +46,7 @@ const lignes = (f) => zlib.gunzipSync(fs.readFileSync(f)).toString('utf8').split
 const sums = Object.fromEntries(fs.readFileSync(path.join(R, '01-sources', 'SHA256SUMS.txt'), 'utf8').split(/\r?\n/)
   .filter((l) => l && !l.startsWith('#')).map((l) => { const [h, ...n] = l.trim().split(/\s+/); return [n.join(' ').replace(/^\*/, ''), h]; }));
 const probs = [];
+const avert = new Set();
 const ko = (c, m, msg) => probs.push(`${c} ${m} : ${msg}`);
 const fixCache = new Map();
 const fixtureSujets = (file) => {
@@ -55,7 +59,7 @@ const empreintes = {};
 const scorerActuel = scorerIdentity().fingerprint;
 for (const [c, runs] of CONV) for (const m of MONDES) {
   // révision 1.13 (rapport du 09/11/2026) : notation et tri dans le même dossier `04-notation-<conv>-r113/<MONDE>`
-  const nd = path.join(NR, `04-notation-${c}-r113`, m);
+  const nd = path.join(NR, `04-notation-${c}-${REV}`, m);
   const gd = nd;
   // Audit du 09/11/2026 : une cellule absente est une ANOMALIE signalée, pas un plantage.
   const manque = ['summary.json', 'results.jsonl.gz', 'pertes-par-gravite.json'].filter((f) => !fs.existsSync(path.join(nd, f)))
@@ -68,11 +72,17 @@ for (const [c, runs] of CONV) for (const m of MONDES) {
   // 0. même script pour toutes les cellules, et c'est celui du disque (pas une notation périmée).
   (empreintes[s.scorer?.fingerprint] ||= []).push(`${c} ${m}`);
   if (s.scorer?.fingerprint !== scorerActuel) ko(c, m, `script de notation ≠ script actuel (${String(s.scorer?.fingerprint).slice(0, 12)} ≠ ${scorerActuel.slice(0, 12)})`);
-  if (!/-r113\.jsonl\.gz$/.test(String(s.fixtures?.file))) ko(c, m, `registre ${s.fixtures?.file} (r113 attendu)`);
+  if (!String(s.fixtures?.file).endsWith(`-${REV}.jsonl.gz`)) ko(c, m, `registre ${s.fixtures?.file} (${REV} attendu)`);
+  // MCCB 2026-12 (constat E-7) : environnement et oracle Java de la notation.
+  if (Object.keys(s.environnement_verdict || {}).length) ko(c, m, `notée avec des variables qui changent les verdicts : ${JSON.stringify(s.environnement_verdict)}`);
+  if (s.grading?.mode !== 'official') avert.add(`notations en mode « ${s.grading?.mode} » (pas de gel ni de registre des sorties) : non publiables en l'état`);
+  const pbJava = (s.java_oracle?.problems || []).filter((x) => !/no reference for the Java game jar|manifest libraries not on the classpath|lwjgl-freetype/.test(x));
+  if (pbJava.length) ko(c, m, `oracle Java : ${pbJava.join(' ; ').slice(0, 200)}`);
   // 1. source = fichier publié (SHA256SUMS) = source déclarée par l'aller et par la notation
   const srcF = path.join(R, '01-sources', aller.source.file);
   const hs = sha(srcF);
-  if (sums[aller.source.file] && sums[aller.source.file] !== hs) ko(c, m, `source modifiée (${aller.source.file})`);
+  if (!sums[aller.source.file]) ko(c, m, `source absente de SHA256SUMS.txt (${aller.source.file})`);
+  else if (sums[aller.source.file] !== hs) ko(c, m, `source modifiée (${aller.source.file})`);
   if (aller.source.sha256 !== hs) ko(c, m, 'aller : empreinte de la source ≠ fichier');
   if (s.source_sha256 !== hs) ko(c, m, 'notation : empreinte de la source ≠ fichier');
   // 2. sorties sur disque = déclarées ; le retour part de la sortie de l'aller
@@ -95,6 +105,8 @@ for (const [c, runs] of CONV) for (const m of MONDES) {
   const nsuj = fixtureSujets(ff);
   if (rows.length !== s.results_file.subjects || rows.length !== nsuj) ko(c, m, `résultats ${rows.length} ≠ sujets ${s.results_file.subjects}/${nsuj}`);
   if (new Set(rows.map((r) => r.id)).size !== rows.length) ko(c, m, 'sujet noté deux fois');
+  // R117 (R116-01, Q01) : voie actuelle de publication = MÊME validateur commun que la porte et le comparatif (assertions attendues, couverture, rattachement)
+  try { for (const p of verifierNotation(nd, { racine: path.join(R, '02-mccb') }).problemes) ko(c, m, `validateur commun : ${p}`); } catch (e) { ko(c, m, `validateur commun : ${String(e.message).slice(0, 120)}`); }
   // 5. tri 1.10 : chaque FAIL/PARTIAL compté une fois, sans en perdre
   const g = J(path.join(gd, 'pertes-par-gravite.json'));
   if (g.table.version !== TABLE_ACTUELLE) ko(c, m, `tri : table ${g.table.version} ≠ table du disque ${TABLE_ACTUELLE}`);
@@ -109,3 +121,4 @@ for (const [m, set] of Object.entries(fixParMonde)) if (set.size !== 1) probs.pu
 if (Object.keys(empreintes).length > 1) probs.push(`SCRIPTS DE NOTATION MÉLANGÉS : ${Object.entries(empreintes).map(([f, l]) => `${String(f).slice(0, 12)} (${l.length} cellules)`).join(', ')}`);
 console.log(`${ok}/${CONV.length * MONDES.length} couples convertisseur × monde sans anomalie`);
 console.log(probs.length ? probs.join('\n') : 'aucune anomalie');
+for (const a of avert) console.log(`AVERTISSEMENT : ${a}`);

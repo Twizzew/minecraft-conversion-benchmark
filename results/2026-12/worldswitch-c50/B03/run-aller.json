@@ -1,0 +1,929 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "B03_aller",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "bedrock_to_java",
+ "source": {
+  "ref": "source",
+  "file": "MCCB_B03_SYSTEMS_BEDROCK.mcworld",
+  "sha256": "fd16e5d795f6b707fb48bce821e09dcad5a8e15c87e101d6e080bb24c911a838",
+  "bytes": 779237
+ },
+ "options": {
+  "recoverUnlinked": true,
+  "locale": "en",
+  "javaUuid": null,
+  "playerMap": null
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:36:58.024Z",
+ "finished_at": "2026-12-26T17:36:59.704Z",
+ "duration_ms": 1680,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.zip",
+  "sha256": "86e1a4c99d32eb242e2fb6356de2381758638b748dce7b30ee2968185828048b",
+  "bytes": 933513,
+  "engine_filename": "BO3_SYSTEMS_java.zip"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 308838400,
+  "worker_memory_bytes": 65265664
+ },
+ "lab": {
+  "job_id": "74b83216-f5a3-46ea-bc55-03398ac0e269",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 4595172,
+    "types": {
+     "b": {
+      "bell": 1,
+      "clay": 883,
+      "dirt": 52333,
+      "fire": 96,
+      "lava": 79422,
+      "rail": 6,
+      "sand": 24132,
+      "tuff": 99192,
+      "vine": 10,
+      "chest": 28,
+      "lever": 3,
+      "poppy": 6,
+      "stone": 828607,
+      "torch": 20,
+      "water": 69957,
+      "azalea": 30,
+      "barrel": 2,
+      "cactus": 22,
+      "cobweb": 40,
+      "gravel": 50946,
+      "hopper": 2,
+      "ladder": 7,
+      "piston": 2,
+      "bedrock": 184948,
+      "calcite": 823,
+      "carrots": 16,
+      "diorite": 79734,
+      "end_rod": 10,
+      "granite": 67950,
+      "lectern": 1,
+      "oak_log": 31,
+      "red_bed": 2,
+      "spawner": 10,
+      "andesite": 80135,
+      "coal_ore": 5786,
+      "cyan_bed": 4,
+      "farmland": 32,
+      "gold_ore": 262,
+      "iron_ore": 4625,
+      "lime_bed": 8,
+      "oak_door": 16,
+      "oak_sign": 1,
+      "observer": 1,
+      "obsidian": 40293,
+      "potatoes": 8,
+      "repeater": 7,
+      "seagrass": 246,
+      "beetroots": 8,
+      "bookshelf": 373,
+      "composter": 4,
+      "dandelion": 5,
+      "dead_bush": 16,
+      "deepslate": 1114326,
+      "end_stone": 426135,
+      "glowstone": 388,
+      "green_bed": 2,
+      "hay_block": 12,
+      "iron_bars": 282,
+      "iron_door": 16,
+      "lapis_ore": 709,
+      "lodestone": 1,
+      "oak_fence": 73,
+      "sandstone": 75341,
+      "soul_sand": 35,
+      "acacia_log": 232,
+      "blackstone": 11363,
+      "cave_vines": 25,
+      "copper_ore": 6495,
+      "dragon_egg": 1,
+      "end_portal": 18,
+      "gold_block": 3,
+      "moss_block": 868,
+      "netherrack": 1156309,
+      "oak_leaves": 322,
+      "oak_planks": 252,
+      "sugar_cane": 9,
+      "tall_grass": 155,
+      "terracotta": 46,
+      "wall_torch": 39,
+      "cobblestone": 777,
+      "diamond_ore": 45,
+      "ender_chest": 1,
+      "glow_lichen": 107,
+      "grass_block": 9608,
+      "jungle_door": 30,
+      "lime_carpet": 1,
+      "magma_block": 19490,
+      "moss_carpet": 80,
+      "short_grass": 3371,
+      "shroomlight": 411,
+      "slime_block": 2,
+      "stonecutter": 1,
+      "chorus_plant": 17,
+      "crimson_stem": 2138,
+      "firefly_bush": 4,
+      "powered_rail": 1,
+      "purpur_block": 42,
+      "red_mushroom": 42,
+      "redstone_ore": 151,
+      "smooth_stone": 487,
+      "soul_lantern": 1,
+      "stone_bricks": 4310,
+      "stone_button": 13,
+      "white_carpet": 2,
+      "acacia_leaves": 2037,
+      "blue_concrete": 95,
+      "bubble_column": 74,
+      "cactus_flower": 2,
+      "chorus_flower": 10,
+      "command_block": 21,
+      "crimson_roots": 2426,
+      "cut_sandstone": 319,
+      "diamond_block": 3,
+      "emerald_block": 3,
+      "jungle_button": 3,
+      "nether_bricks": 1612,
+      "nether_portal": 12,
+      "potted_cactus": 11,
+      "purpur_pillar": 16,
+      "redstone_lamp": 7,
+      "redstone_wire": 4,
+      "smooth_basalt": 940,
+      "tall_seagrass": 558,
+      "warped_fungus": 25,
+      "warped_nylium": 49,
+      "weeping_vines": 492,
+      "amethyst_block": 569,
+      "ancient_debris": 285,
+      "brown_mushroom": 40,
+      "crafting_table": 1,
+      "crimson_fungus": 422,
+      "crimson_nylium": 30827,
+      "raw_iron_block": 44,
+      "redstone_block": 6,
+      "respawn_anchor": 2,
+      "sandstone_slab": 55,
+      "sandstone_wall": 21,
+      "small_dripleaf": 2,
+      "tall_dry_grass": 18,
+      "water_cauldron": 1,
+      "white_concrete": 194,
+      "crying_obsidian": 20,
+      "dripstone_block": 608,
+      "lime_terracotta": 3,
+      "nether_gold_ore": 2873,
+      "short_dry_grass": 17,
+      "amethyst_cluster": 3,
+      "budding_amethyst": 53,
+      "cave_vines_plant": 32,
+      "end_portal_frame": 24,
+      "end_stone_bricks": 574,
+      "flowering_azalea": 13,
+      "potted_dead_bush": 2,
+      "smooth_sandstone": 1662,
+      "stone_brick_slab": 98,
+      "mossy_cobblestone": 307,
+      "nether_quartz_ore": 8187,
+      "nether_wart_block": 13499,
+      "pointed_dripstone": 139,
+      "smooth_stone_slab": 30,
+      "cobblestone_stairs": 54,
+      "deepslate_coal_ore": 115,
+      "deepslate_gold_ore": 1764,
+      "deepslate_iron_ore": 4550,
+      "large_amethyst_bud": 4,
+      "mossy_stone_bricks": 2552,
+      "nether_brick_fence": 21,
+      "purple_shulker_box": 1,
+      "small_amethyst_bud": 7,
+      "stone_brick_stairs": 8,
+      "chain_command_block": 2,
+      "deepslate_lapis_ore": 1099,
+      "medium_amethyst_bud": 3,
+      "polished_blackstone": 264,
+      "weeping_vines_plant": 823,
+      "cracked_stone_bricks": 1646,
+      "deepslate_copper_ore": 1349,
+      "deepslate_diamond_ore": 1464,
+      "infested_stone_bricks": 446,
+      "smooth_sandstone_slab": 87,
+      "deepslate_redstone_ore": 2645,
+      "repeating_command_block": 2,
+      "smooth_sandstone_stairs": 79,
+      "white_glazed_terracotta": 1,
+      "polished_blackstone_bricks": 812,
+      "infested_mossy_stone_bricks": 1,
+      "chiseled_polished_blackstone": 6,
+      "light_weighted_pressure_plate": 1,
+      "cracked_polished_blackstone_bricks": 325
+     },
+     "e": {
+      "cat": 1,
+      "item": 6,
+      "camel": 1,
+      "hoglin": 3,
+      "piglin": 11,
+      "zombie": 2,
+      "creeper": 4,
+      "enderman": 10,
+      "minecart": 1,
+      "villager": 7,
+      "iron_golem": 1,
+      "armor_stand": 1,
+      "end_crystal": 10,
+      "ender_dragon": 1,
+      "zombified_piglin": 1
+     },
+     "o": {
+      "diamond": 5,
+      "emerald": 7,
+      "redstone": 32,
+      "glowstone": 32,
+      "gold_ingot": 16,
+      "iron_ingot": 16,
+      "end_crystal": 4,
+      "chorus_fruit": 16,
+      "crying_obsidian": 16,
+      "netherite_ingot": 1,
+      "popped_chorus_fruit": 16
+     }
+    },
+    "cadres": 1,
+    "cartes": 0,
+    "objets": 6,
+    "coffres": 31,
+    "machines": 2,
+    "panneaux": 1,
+    "bannieres": 0,
+    "commandes": 25,
+    "creatures": 42,
+    "vehicules": 1,
+    "villageois": 7,
+    "apprivoises": 1,
+    "autresBlocs": 46,
+    "objetsEnder": 0,
+    "objetsEntites": 31,
+    "objetsJoueurs": 0,
+    "objetsConteneurs": 161
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "bedrock": "written"
+    },
+    "coverage": {
+     "cartes": 0,
+     "profils": 1,
+     "entities": 60,
+     "sections": 1529,
+     "conteneurs": 106,
+     "blockEntities": 106,
+     "objetsEntites": 60
+    },
+    "fidelity": {
+     "total": 124,
+     "entries": [
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "37 behavior pack function file(s) (MCCBB03SYS(5)) will not run in Java: behavior packs are not converted (they are kept for a return to Bedrock). tick.json functions and every command they ran stop working; command blocks calling them are reported one by one",
+       "family": "commands",
+       "subject": "fonctions de behavior pack",
+       "category": "dropped",
+       "reasonId": "commands.pack.functions:PACK_FUNCTIONS_NOT_CONVERTED",
+       "consequence": "functional",
+       "subjectCode": "PACK_FUNCTIONS_NOT_CONVERTED",
+       "subjectParams": {
+        "n": 37
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 41,
+       "detail": "chunks ne contenant qu’une englobante, dans des structures projetées sur d’autres chunks : minecraft:fortress (41) Les données Bedrock restent dans le sidecar. La reconnaissance et les apparitions peuvent changer dans Java.",
+       "family": "structures",
+       "subject": "STRUCTURE_PARTIAL_ENVELOPE",
+       "category": "archived",
+       "reasonId": "structures.generic:STRUCTURE_PARTIAL_ENVELOPE",
+       "consequence": "unknown",
+       "subjectCode": "STRUCTURE_PARTIAL_ENVELOPE"
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 2,
+       "detail": "block-entity Bedrock sans équivalent Java connu (id CamelCase = Bedrock-only)",
+       "family": "containers",
+       "subject": "PistonArm",
+       "category": "dropped",
+       "reasonId": "dropped.block_entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 1,
+       "detail": "block-entity Bedrock sans équivalent Java connu (id CamelCase = Bedrock-only)",
+       "family": "containers",
+       "subject": "Lodestone",
+       "category": "dropped",
+       "reasonId": "dropped.block_entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "1 real-player score holder(s) kept under their UUID: Bedrock stores no gamertag, and Java tracks players by name, so these scores no longer follow the live player",
+       "family": "world",
+       "subject": "scoreboard : détenteur de score (UUID)",
+       "category": "approximated",
+       "reasonId": "approximated.world_data:SCOREBOARD_HOLDER_UUID",
+       "consequence": "unknown",
+       "subjectCode": "SCOREBOARD_HOLDER_UUID"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "1 zone(s) de tick CIRCULAIRE(s) : Java ne force que des chunks, sans notion de disque. Les chunks du disque sont forcés un par un ; les chunks de bord peuvent différer de ce que Bedrock tenait exactement chargé.",
+       "family": "world",
+       "subject": "zone de tick circulaire",
+       "category": "approximated",
+       "reasonId": "approximated.world_data:TICKING_AREA_CIRCLE",
+       "consequence": "unknown",
+       "subjectCode": "TICKING_AREA_CIRCLE"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "Bedrock stocke un biome par BLOC, Java un par cube 4x4x4 : dans les zones ou plusieurs biomes se melangent a l'interieur d'un meme cube, la cellule Java garde le biome MAJORITAIRE. Perte de RESOLUTION inevitable entre les deux formats, releve une fois par dimension. Le terrain, les blocs et les con…",
+       "family": "terrain",
+       "subject": "biomes 4x4x4 (dim0)",
+       "category": "approximated",
+       "reasonId": "terrain.biome:BIOME_RESOLUTION_4X4X4",
+       "consequence": "minor",
+       "subjectCode": "BIOME_RESOLUTION_4X4X4",
+       "subjectParams": {
+        "n": "dim0"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 1,
+       "detail": "`serverChunkTickRange` = 4 (défaut 6) : rayon de chunks simulés (fermes, pousses, mobs) — côté Java c'est la distance de simulation, un réglage du client/serveur et non du monde. Le réglage ne peut pas être posé dans un monde Java ; il est conservé hors-jeu et revient à l'aller-retour.",
+       "family": "world",
+       "subject": "réglage Bedrock serverChunkTickRange",
+       "category": "archived",
+       "reasonId": "world.setting:BEDROCK_SETTING",
+       "consequence": "minor",
+       "subjectCode": "BEDROCK_SETTING",
+       "subjectParams": {
+        "n": "serverChunkTickRange"
+       }
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 75,
+       "detail": "block-entity Bedrock sans équivalent Java connu (id CamelCase = Bedrock-only)",
+       "family": "containers",
+       "subject": "SporeBlossom",
+       "category": "dropped",
+       "reasonId": "technical.bedrock_carrier_be",
+       "consequence": "none_known"
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 9,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "dropped": 79,
+      "archived": 42,
+      "approximated": 3
+     },
+     "byConsequence": {
+      "minor": 2,
+      "unknown": 46,
+      "functional": 1,
+      "none_known": 75
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 4595172,
+      "etats": 0,
+      "subst": 0,
+      "retires": 0,
+      "sections": 1529
+     },
+     "ent": {
+      "d": 60,
+      "s": 60,
+      "aD": 1,
+      "aS": 1,
+      "cD": 42,
+      "cS": 42,
+      "mD": 0,
+      "mS": 0,
+      "mX": 0,
+      "nD": 0,
+      "nS": 0,
+      "tX": 0,
+      "mOk": 0,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 8,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 161,
+      "iP": 0,
+      "iR": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 13,
+      "pS": 13,
+      "uA": 0,
+      "uD": 161,
+      "uP": 0,
+      "uS": 161,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 0,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 0,
+      "pS": 0,
+      "uA": 0,
+      "uD": 0,
+      "uP": 0,
+      "uS": 0,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 0,
+      "enP": 0,
+      "enS": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 1
+    },
+    "commandObservations": 23
+   },
+   "commands": {
+    "total": 23,
+    "byKind": {
+     "approximate_translation": 23
+    },
+    "samples": [
+     {
+      "a": "tp @p 1288 -19 -819",
+      "n": 1,
+      "p": "tp @p 1288 -19 -819",
+      "s": "approx"
+     }
+    ],
+    "disabled": 0,
+    "instances": {
+     "total": 23,
+     "inexact": 0,
+     "disabled": 0,
+     "approximated": 23
+    },
+    "reportFile": "worldswitch_command_report.json",
+    "approximated": 23
+   },
+   "fidelity": {
+    "total": 124,
+    "impacts": [
+     {
+      "en": "Dropped — world data `pack functions not converted (37)`",
+      "fr": "Supprimé — donnée de monde `fonctions de pack non converties (37)`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — block entity `PistonArm` (×2)",
+      "fr": "Supprimé — block entity `PistonArm` (×2)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — block entity `Lodestone`",
+      "fr": "Supprimé — block entity `Lodestone`",
+      "category": "dropped"
+     },
+     {
+      "en": "Approximated — world data `scoreboard: score holder (UUID)`",
+      "fr": "Approximé — donnée de monde `scoreboard : détenteur de score (UUID)`",
+      "category": "approximated"
+     },
+     {
+      "en": "Approximated — world data `circular ticking area`",
+      "fr": "Approximé — donnée de monde `zone de tick circulaire`",
+      "category": "approximated"
+     },
+     {
+      "en": "Approximated — world data `4x4x4 biomes (dim0)`",
+      "fr": "Approximé — donnée de monde `biomes 4x4x4 (dim0)`",
+      "category": "approximated"
+     },
+     {
+      "en": "Dropped — block entity `SporeBlossom` (×75)",
+      "fr": "Supprimé — block entity `SporeBlossom` (×75)",
+      "category": "dropped"
+     },
+     {
+      "en": "Archived — world data `chunks with only a bounding box in a partially projected structure` (×41)",
+      "fr": "Archivé — donnée de monde `chunks avec une englobante seule dans une structure partiellement projetée` (×41)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — world data `Bedrock setting serverChunkTickRange`",
+      "fr": "Archivé — donnée de monde `réglage Bedrock serverChunkTickRange`",
+      "category": "archived"
+     }
+    ],
+    "detailed": 9,
+    "families": 9,
+    "truncated": 0,
+    "byCategory": {
+     "dropped": 79,
+     "archived": 42,
+     "approximated": 3
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:36:54.285Z",
+    "bytes": 930973,
+    "engine": "2.8.0",
+    "sha256": "577039a6227a6a4efddf397a940a32b7690963c489102d1573eed0c3544fb197",
+    "attempt": "1-w-57ed24dc2781-1-1943ec90-4ad0-4c7e-af21-3851b31335aa",
+    "reportSha256": "2d183fe7aa04dfc57e480e68e1b94e17f60e1496346b6cf534e54bab02fa2fbc",
+    "structuresSha256": "7e39d5225fc7dfb81bae03e8691cd708b902373b66c851fe0257e9291c9c29b2",
+    "constituantsSha256": "42fe996b572359e988d38e11384728d338847de63f00e5b643040b60f5f399ed"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "btj",
+    "état": "complet",
+    "terrain": "cible",
+    "familles": [
+     {
+      "n": 4,
+      "id": "minecraft:trial_chambers",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 4
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 4,
+       "chunks": {
+        "total": 52,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 52
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 0,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 1,
+      "id": "minecraft:desert_pyramid",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 0,
+        "couverts": 0
+       },
+       "possible": "oui",
+       "complète": 0,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 1
+      },
+      "zones": {
+       "total": 0,
+       "possible": false,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 1,
+       "chunks": {
+        "total": 3,
+        "présents": 0,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 3
+       },
+       "complet": 0,
+       "partiel": 0,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 0,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     },
+     {
+      "n": 1,
+      "id": "minecraft:fortress",
+      "méta": {
+       "aucune": 0,
+       "chunks": {
+        "attendus": 1,
+        "couverts": 1
+       },
+       "possible": "oui",
+       "complète": 1,
+       "partielle": 0,
+       "nonMesurée": 0,
+       "sansTerrain": 0
+      },
+      "zones": {
+       "total": 0,
+       "possible": true,
+       "instances": 0,
+       "nonMesurées": 0,
+       "sansStructure": 0
+      },
+      "unité": "estimation",
+      "terrain": {
+       "absent": 0,
+       "chunks": {
+        "total": 47,
+        "présents": 42,
+        "illisibles": 0,
+        "indéterminés": 0,
+        "jamaisGénérés": 5
+       },
+       "complet": 0,
+       "partiel": 1,
+       "nonMesuré": 0
+      },
+      "ambiguës": 0,
+      "sansSource": 0,
+      "restituées": 0,
+      "nonAttribuées": 0,
+      "nonRattachées": 0
+     }
+    ],
+    "villages": {
+     "registres": 1
+    }
+   },
+   "sortiePubliee": {
+    "etag": "\"4d5046049279cd745452d7e5b72a2cd3\"",
+    "bytes": 930973,
+    "lastModified": "2026-12-21T15:36:54.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 67,
+  "analysis_ms": 636,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "bedrock",
+    "seed": "26062026",
+    "lastPlayed": "1789489288",
+    "time": "6000",
+    "dataVersion": 10,
+    "chunks": 200,
+    "regions": {
+     "nether": {
+      "0,0": "HwAAAB8AAAAPAAAABwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAHAAAAHwAAAB8AAAA=",
+      "-1,0": "AAAA+AAAAPgAAADwAAAA4AAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAADgAAAA8AAAAPg="
+     },
+     "end": {
+      "0,0": "/wAAAHcAAAAzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAANAAAAfwAAAP8AAAA=",
+      "-1,0": "AAAA4AAAAOAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAA4AAAAKA="
+     },
+     "overworld": {
+      "0,0": "HwAAAA8AAAAPAAAACwAAAAMAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAA=",
+      "1953,1953": "AAAAAAAAAAAAAAAAGAAAADgAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "2,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAgAcAAJAfAAAAFwAAgAIAAMANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1954,-1954": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAABgAAAAAAAAAAAAAAAA=",
+      "-1,0": "AAAA+AAAAPQAAADwAAAAwAAAAEgAAABAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAIAAAACAAAAAIAAAADg="
+     }
+    },
+    "secondes": []
+   },
+   "detectedType": "Bedrock",
+   "version": "Bedrock 1.26.45",
+   "sizeBytes": 779237,
+   "sizeFormatted": "761 Ko",
+   "uncompressedBytes": 854712,
+   "chunkCount": 20,
+   "levelName": "BO3 SYSTEMS",
+   "valid": true,
+   "gameMode": "creative",
+   "difficulty": "hard",
+   "spawn": "0, 201, 0",
+   "worldAgeTicks": 13206,
+   "worldRootPrefix": "",
+   "worldCount": 1,
+   "extractBytes": 854712,
+   "players": [
+    {
+     "sourceId": "~local_player",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "xuid": null,
+     "msaId": null,
+     "identifiers": [],
+     "profile": {
+      "items": 0,
+      "armor": 0,
+      "ender": 0,
+      "xpLevel": 0,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 5,
+       "mode": "creative"
+      },
+      "slots": {
+       "inventory": [],
+       "armor": [],
+       "offhand": [],
+       "ender": []
+      },
+      "pos": [
+       19,
+       202,
+       39
+      ],
+      "nameHints": [],
+      "empty": true
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "curedVillagers": 0
+  },
+  "queue_to_done_ms": 3283,
+  "wall_s_worker_start_to_terminal": 3.03,
+  "converter": {
+   "memory_peak_bytes": 308838400,
+   "cpu_usec": 4558761,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 0
+  },
+  "worker": {
+   "memory_peak_bytes": 65265664,
+   "cpu_usec": 824407,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

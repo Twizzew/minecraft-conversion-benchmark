@@ -1,0 +1,148 @@
+# R125-FN2 — minecraft:despawn dans les définitions vanilla du serveur officiel BDS 1.26.70 (_work-banc-mutations/bds-r124/behavior_packs, dernière définition de chaque entité), 21/12/2026. Par rapport aux packs 1.26.66 : seules frostbite (despawn permanent) et ice_ball (projectile) s'ajoutent.
+# perm = composant permanent ; groupes_despawn = groupes qui l'ajoutent ; groupes_persistent = groupes qui ajoutent minecraft:persistent.
+minecraft:agent | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:allay | perm=- | groupes_despawn=- |  
+minecraft:area_effect_cloud | perm=- | groupes_despawn=- |  
+minecraft:armadillo | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:armor_stand | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:arrow | perm=- | groupes_despawn=- |  
+minecraft:axolotl | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:bat | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:bee | perm=- | groupes_despawn=- |  
+minecraft:blaze | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:boat | perm=- | groupes_despawn=- |  
+minecraft:bogged | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:breeze | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:breeze_wind_charge_projectile | perm=- | groupes_despawn=- |  
+minecraft:camel | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:camel_husk | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:cat | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:cave_spider | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:chest_boat | perm=- | groupes_despawn=- |  
+minecraft:chest_minecart | perm=- | groupes_despawn=- |  
+minecraft:chicken | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:command_block_minecart | perm=- | groupes_despawn=- |  
+minecraft:copper_golem | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:cow | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:creaking | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:creeper | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:cushion | perm=- | groupes_despawn=- |  
+minecraft:dolphin | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:donkey | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:dragon_fireball | perm=- | groupes_despawn=- |  
+minecraft:drowned | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:egg | perm=- | groupes_despawn=- |  
+minecraft:elder_guardian | perm=- | groupes_despawn=- |  
+minecraft:ender_crystal | perm=- | groupes_despawn=- |  
+minecraft:ender_dragon | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:ender_pearl | perm=- | groupes_despawn=- |  
+minecraft:enderman | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:endermite | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:evocation_illager | perm=- | groupes_despawn=minecraft:raid_despawn | PERSISTENT(perm) groupes_persistent=minecraft:raid_persistence
+minecraft:eye_of_ender_signal | perm=- | groupes_despawn=- |  
+minecraft:fireball | perm=- | groupes_despawn=- |  
+minecraft:fireworks_rocket | perm=- | groupes_despawn=- |  
+minecraft:cod | perm={"despawn_from_distance":{"max_distance":40,"min_distance":32}} | groupes_despawn=- |  
+minecraft:fishing_hook | perm=- | groupes_despawn=- |  
+minecraft:fox | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:frog | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:frostbite | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:ghast | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:glow_squid | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:goat | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:guardian | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:happy_ghast | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:hoglin | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:hopper_minecart | perm=- | groupes_despawn=- |  
+minecraft:horse | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:husk | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:ice_ball | perm=- | groupes_despawn=- |  
+minecraft:iron_golem | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:lightning_bolt | perm=- | groupes_despawn=- |  
+minecraft:lingering_potion | perm=- | groupes_despawn=- |  
+minecraft:llama | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:llama_spit | perm=- | groupes_despawn=- |  
+minecraft:magma_cube | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:minecart | perm=- | groupes_despawn=- |  
+minecraft:mooshroom | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:mule | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:nautilus | perm={"despawn_from_distance":{"min_distance":32,"max_distance":40}} | groupes_despawn=- |  
+minecraft:npc | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:ocelot | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:ominous_item_spawner | perm=- | groupes_despawn=- |  
+minecraft:panda | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:parched | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:parrot | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:phantom | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:pig | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:piglin | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:piglin_brute | perm={"filters":{"any_of":[{"all_of":[{"test":"is_persistent","value":false},{"operator":">","test":"distance_to_nearest_play | groupes_despawn=- |  
+minecraft:pillager | perm={"despawn_from_distance":{}} | groupes_despawn=- |  groupes_persistent=minecraft:raid_persistence
+minecraft:player | perm=- | groupes_despawn=- |  
+minecraft:polar_bear | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:pufferfish | perm={"despawn_from_distance":{"max_distance":40,"min_distance":32}} | groupes_despawn=- |  
+minecraft:rabbit | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:ravager | perm={"despawn_from_distance":{}} | groupes_despawn=- |  groupes_persistent=minecraft:raid_persistence
+minecraft:salmon | perm={"despawn_from_distance":{"max_distance":40,"min_distance":32}} | groupes_despawn=- |  
+minecraft:sheep | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:shulker | perm=- | groupes_despawn=- |  
+minecraft:shulker_bullet | perm=- | groupes_despawn=- |  
+minecraft:silverfish | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:skeleton | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:skeleton_horse | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:slime | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:small_fireball | perm=- | groupes_despawn=- |  
+minecraft:sniffer | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:snow_golem | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:snowball | perm=- | groupes_despawn=- |  
+minecraft:spider | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:splash_potion | perm=- | groupes_despawn=- |  
+minecraft:squid | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:stray | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:strider | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:sulfur_cube | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:tadpole | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:thrown_trident | perm=- | groupes_despawn=- |  
+minecraft:tnt | perm=- | groupes_despawn=- |  
+minecraft:tnt_minecart | perm=- | groupes_despawn=- |  
+minecraft:trader_llama | perm={"despawn_from_distance":{}} | groupes_despawn=- |  groupes_persistent=minecraft:llama_persistence
+minecraft:tripod_camera | perm=- | groupes_despawn=- |  
+minecraft:tropicalfish | perm={"despawn_from_distance":{"max_distance":40,"min_distance":32}} | groupes_despawn=- |  
+minecraft:turtle | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:vex | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:villager | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:villager_v2 | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:vindicator | perm=- | groupes_despawn=minecraft:raid_despawn |  groupes_persistent=minecraft:raid_persistence
+minecraft:wandering_trader | perm={"filters":{"all_of":[{"any_of":[{"subject":"self","test":"is_family","value":"wandering_trader_despawning"},{"subject": | groupes_despawn=- |  
+minecraft:warden | perm=- | groupes_despawn=- |  
+minecraft:wind_charge_projectile | perm=- | groupes_despawn=- |  
+minecraft:witch | perm={"despawn_from_distance":{}} | groupes_despawn=- |  groupes_persistent=minecraft:raid_persistence
+minecraft:wither | perm=- | groupes_despawn=- | PERSISTENT(perm) 
+minecraft:wither_skeleton | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:wither_skull | perm=- | groupes_despawn=- |  
+minecraft:wither_skull_dangerous | perm=- | groupes_despawn=- |  
+minecraft:wolf | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:xp_bottle | perm=- | groupes_despawn=- |  
+minecraft:xp_orb | perm=- | groupes_despawn=- |  
+minecraft:zoglin | perm={"filters":{"any_of":[{"all_of":[{"test":"is_persistent","value":false},{"operator":">","test":"distance_to_nearest_play | groupes_despawn=- |  
+minecraft:zombie | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:zombie_horse | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:zombie_nautilus | perm={"despawn_from_distance":{"max_distance":40,"min_distance":32}} | groupes_despawn=- |  
+minecraft:zombie_pigman | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:zombie_villager | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+minecraft:zombie_villager_v2 | perm={"despawn_from_distance":{}} | groupes_despawn=- |  
+
+# --- source de l'outil (argument : bds-r124) ---
+// Pour chaque entité vanilla (dernière définition) : despawn dans components (permanent) et/ou dans quels component_groups ; groupes minecraft:persistent.
+import fs from 'fs';
+const W='<bench>/_work-banc-mutations';
+const {lireBrarchive}=await import('file:///'+W+'/brarchive.mjs');
+const packs=fs.readdirSync(W+'/'+(process.argv[2]||'bds')+'/behavior_packs').filter(p=>/^vanilla/.test(p)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+const defs={}; for(const p of packs){ const f=W+'/'+(process.argv[2]||'bds')+'/behavior_packs/'+p+'/__brarchive/entities.brarchive'; if(!fs.existsSync(f))continue; const a=lireBrarchive(f); for (const [k,v] of Object.entries(a)) defs[k.replace(/^.*\//,'').replace('.json','')]=[p,v]; }
+const strip=(s)=>s.replace(/\/\/.*$/mg,'');
+for (const [n,[p,txt]] of Object.entries(defs).sort()) { let j; try { j=JSON.parse(strip(txt)); } catch { console.log(n,'ILLISIBLE'); continue; }
+  const e=j['minecraft:entity']; if(!e) continue; const id=e.description?.identifier; const comp=e.components||{}, g=e.component_groups||{};
+  const perm = comp['minecraft:despawn'] ? JSON.stringify(comp['minecraft:despawn']).slice(0,120) : '-';
+  const grp = Object.entries(g).filter(([,c])=>c['minecraft:despawn']).map(([k])=>k);
+  const pers = comp['minecraft:persistent']?'PERSISTENT(perm)':''; const gp=Object.entries(g).filter(([,c])=>c['minecraft:persistent']).map(([k])=>k);
+  console.log(`${id} | perm=${perm} | groupes_despawn=${grp.join(',')||'-'} | ${pers} ${gp.length?'groupes_persistent='+gp.join(','):''}`); }

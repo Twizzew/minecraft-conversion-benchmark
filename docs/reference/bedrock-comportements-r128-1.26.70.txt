@@ -1,0 +1,23 @@
+Comportements des créatures Bedrock (R128-82), serveur officiel 1.26.70.3, 24/12/2026.
+
+1. Le jeu ne repose pas les groupes absents. Monde J02 converti par UMT, entités relues avant puis après environ 413 ticks de jeu : mêmes composants manquants
+   (tatou, axolotl, happy ghast, pillard, arpenteur, creaking, villageois, nautile zombie, wagonnet à commandes…). Deux exceptions, non comptées :
+   cheval-zombie (`rideable` repris par son capteur `upgrade_to_1_21_130`) et nautile adulte écrit avec le groupe bébé (remis adulte).
+
+2. Effet, mesuré par script pendant 60 s : distance parcourue (blocs) par la créature convertie et par un témoin né à côté d'elle.
+   tatou 0,2 / 26,0      happy ghast 0,0 / 171,4      arpenteur 0,7 / 32,1      creaking 2,2 / 14,6
+   pillard 65,3 / 69,2 (il marche ; ce sont `behavior.ranged_attack` et `shooter` qui manquent)
+   villageois : ils marchent ; il manque `scheduler` (horaire : travail, réunion, sommeil) et le partage d'objets
+   slime 39,5 : `health`, `movement`, `attack` sont repris des attributs sauvegardés → ces composants ne sont pas exigés.
+
+3. Contrôle sur des créatures écrites par le jeu : B01, B02, B03 (139 entités) et un monde de survie natif (111 087 entités de tous types) : 0 écart. Les
+   manques propres à des créatures nées dans une version plus ancienne sont tolérés (liste `tolere` de bedrock-comportements-bds.v1.json).
+
+4. Golem de cuivre : l'événement `wax_on` pose `is_waxed` ET retire `copper_oxidizing` et `becoming_statue` ; ni le minuteur ni la pose de la statue ne
+   lisent `is_waxed`. Sortie UMT de J02 : deux golems cirés devenus des statues après le passage dans le serveur.
+
+5. Naissances tirées au sort (règle 468) : tout noyé naît avec `melee_mode` OU `ranged_mode`, tout piglin adulte avec `melee_unit` OU `ranged_unit`. Noyé UMT de J02
+   passé dans le serveur : `wander_mode` est revenu, pas `melee_mode` (le capteur d'arme est dans `mode_switcher`, absent aussi).
+
+6. Coffre d'un animal (règle 469). Bedrock : `inventory_size` 16, place 0 = selle (âne, mule) ou tapis (lama), places 1 à 15 = coffre ; âne natif de B02 : 0 selle,
+   objets en 3 4 6 7 8 9 13. Java 26.3 : AbstractChestedHorse.addAdditionalSaveData écrit les 15 places du coffre de 0 à 14, la selle est dans `equipment`.

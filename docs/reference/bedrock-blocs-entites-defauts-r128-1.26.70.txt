@@ -1,0 +1,78 @@
+Valeurs par défaut des blocs-entités Bedrock — mesure du 23/12/2026, serveur officiel 1.26.70.3 (mission R128, après l'audit indépendant n° 2).
+Méthode : 23 blocs neufs posés par `setblock`, monde enregistré ; toutes leurs clés simples (nombres, textes) et `LastOutputParams` retirées de la base, sauf id, x, y, z et
+BlockEntityVersion ; monde rechargé, un bloc posé à côté de chacun pour faire réécrire le chunk ; relecture. « mêmes » : la valeur d'origine est revenue, donc la clé absente
+vaut cette valeur. « DIFFÉRENTS » : valeur d'origine → valeur réécrite. Première passe ci-dessous sans les clés déjà différentes à la passe précédente (facing 1 → 0 de la boîte de
+Shulker, ShouldSpawnBees 1 → 0 de la ruche, ExecuteOnFirstTick 1 → 0 du bloc répétitif : l'absence vaut 0).
+Blocs au repos seulement. `auto` n'est pas un défaut unique : absent, le jeu écrit 0 pour un bloc à impulsion ou répétitif, 1 pour un bloc en chaîne ; il reste comparé.
+`Version` absent est réécrit à la version du serveur (57) ; il reste comparé (il décide de la syntaxe lue).
+Programmes : _work-banc-mutations/audit-r128/defauts.mjs, defauts2.mjs, def1.txt, def2.txt, def3.txt.
+
+CommandBlock 196,196
+  mêmes : Command="" CustomName="" ExecuteOnFirstTick=0 LPCommandMode=0 LPCondionalMode=0 LPRedstoneMode=0 LastExecution=[0,0] LastOutput="" LastOutputIsRawMessage=0 LastOutputParams=[] SuccessCount=0 TickDelay=0 TrackOutput=1 Version=57 auto=0 conditionMet=0 powered=0
+  DIFFÉRENTS : aucun
+CommandBlock 202,196
+  mêmes : Command="" CustomName="" ExecuteOnFirstTick=0 LPCommandMode=0 LPCondionalMode=0 LPRedstoneMode=0 LastExecution=[0,0] LastOutput="" LastOutputIsRawMessage=0 LastOutputParams=[] SuccessCount=0 TickDelay=0 TrackOutput=1 Version=57 auto=1 conditionMet=0 powered=0
+  DIFFÉRENTS : aucun
+Smoker 196,202
+  mêmes : BurnDuration=0 BurnTime=0 CookTime=0 Items=[] StoredXPInt=0
+  DIFFÉRENTS : aucun
+MobSpawner 202,202
+  mêmes : Delay=20 DisplayEntityHeight=1.7999999523162842 DisplayEntityScale=1 DisplayEntityWidth=0.800000011920929 EntityIdentifier="" MaxNearbyEntities=6 MaxSpawnDelay=800 MinSpawnDelay=200 RequiredPlayerRange=16 SpawnCount=4 SpawnRange=4
+  DIFFÉRENTS : aucun
+Chest 196,208
+  mêmes : Findable=0 Items=[]
+  DIFFÉRENTS : aucun
+EnderChest 202,208
+  mêmes : Findable=0 Items=[]
+  DIFFÉRENTS : aucun
+ShulkerBox 202,214
+  mêmes : Findable=0 Items=[] facing=0
+  DIFFÉRENTS : aucun
+CommandBlock 208,196
+  mêmes : Command="" CustomName="" ExecuteOnFirstTick=0 LPCommandMode=0 LPCondionalMode=0 LPRedstoneMode=0 LastExecution=[0,0] LastOutput="" LastOutputIsRawMessage=0 LastOutputParams=[] SuccessCount=0 TickDelay=0 TrackOutput=1 Version=57 auto=0 conditionMet=0 powered=0
+  DIFFÉRENTS : aucun
+Hopper 214,196
+  mêmes : Items=[] TransferCooldown=0
+  DIFFÉRENTS : aucun
+Chest 220,202
+  mêmes : Findable=0 Items=[]
+  DIFFÉRENTS : aucun
+Furnace 220,196
+  mêmes : BurnDuration=0 BurnTime=0 CookTime=0 Items=[] StoredXPInt=0
+  DIFFÉRENTS : aucun
+Beehive 208,202
+  mêmes : ShouldSpawnBees=0
+  DIFFÉRENTS : aucun
+Beehive 214,202
+  mêmes : ShouldSpawnBees=0
+  DIFFÉRENTS : aucun
+BrewingStand 208,208
+  mêmes : CookTime=0 FuelAmount=0 FuelTotal=0 Items=[]
+  DIFFÉRENTS : aucun
+Dropper 214,208
+  mêmes : Items=[]
+  DIFFÉRENTS : aucun
+Campfire 220,214
+  mêmes : ItemTime1=0 ItemTime2=0 ItemTime3=0 ItemTime4=0
+  DIFFÉRENTS : aucun
+Dispenser 220,208
+  mêmes : Items=[]
+  DIFFÉRENTS : aucun
+DecoratedPot 208,214
+  mêmes : animation=0 item={"Count":0,"Damage":0,"Name":"","WasPickedUp":0}
+  DIFFÉRENTS : aucun
+Lectern 214,214
+  mêmes : 
+  DIFFÉRENTS : aucun
+BlastFurnace 226,196
+  mêmes : BurnDuration=0 BurnTime=0 CookTime=0 Items=[] StoredXPInt=0
+  DIFFÉRENTS : aucun
+Barrel 226,202
+  mêmes : Findable=0 Items=[]
+  DIFFÉRENTS : aucun
+Jukebox 226,208
+  mêmes : FinishedRecording=1
+  DIFFÉRENTS : aucun
+Beacon 226,214
+  mêmes : primary=0 secondary=0
+  DIFFÉRENTS : aucun

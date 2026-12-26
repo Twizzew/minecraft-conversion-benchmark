@@ -4,10 +4,11 @@
  "java_registry": {
   "source": "Mojang data generator reports, Java 26.3",
   "blocks_json_sha256": "7a0de8aaf7b04d00c40b8ffdc4cfe75184cff2e821d336a020573201867105a4",
-  "registries_json_sha256": "51f62d56f8bd0e9134ee88dd9226b64e9e56cf6a32377540d44291bf47ecdac6"
+  "registries_json_sha256": "51f62d56f8bd0e9134ee88dd9226b64e9e56cf6a32377540d44291bf47ecdac6",
+  "commands_json_sha256": "776c67b0209b88fabc20cd609d9e9967e147194f1f6dc165daaf2972fa1eae6e"
  },
  "bedrock_registry": {
-  "source": "@minecraft/vanilla-data 1.26.40 (Mojang, MIT)"
+  "source": "@minecraft/vanilla-data 1.26.70 (Mojang, MIT)"
  },
  "note": "Identity only (same block/item/entity). States, variants and components are not covered. \"unknown\" means no evaluation, never a verdict.",
  "block": {
@@ -648,12 +649,19 @@
     "basis": "same-id"
    },
    "minecraft:black_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_slab",
+     "minecraft:black_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:black_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:black_glazed_terracotta": {
     "status": "equivalent",
@@ -806,12 +814,19 @@
     "basis": "same-id"
    },
    "minecraft:blue_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_slab",
+     "minecraft:blue_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:blue_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:blue_glazed_terracotta": {
     "status": "equivalent",
@@ -1019,12 +1034,19 @@
     "basis": "same-id"
    },
    "minecraft:brown_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_slab",
+     "minecraft:brown_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:brown_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:brown_glazed_terracotta": {
     "status": "equivalent",
@@ -2125,12 +2147,19 @@
     "basis": "same-id"
    },
    "minecraft:cyan_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_slab",
+     "minecraft:cyan_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:cyan_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:cyan_glazed_terracotta": {
     "status": "equivalent",
@@ -3216,12 +3245,19 @@
     "basis": "same-id"
    },
    "minecraft:gray_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_slab",
+     "minecraft:gray_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:gray_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:gray_glazed_terracotta": {
     "status": "equivalent",
@@ -3337,12 +3373,19 @@
     "basis": "same-id"
    },
    "minecraft:green_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_slab",
+     "minecraft:green_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:green_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:green_glazed_terracotta": {
     "status": "equivalent",
@@ -3902,12 +3945,19 @@
     "basis": "same-id"
    },
    "minecraft:light_blue_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_slab",
+     "minecraft:light_blue_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:light_blue_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:light_blue_glazed_terracotta": {
     "status": "equivalent",
@@ -4023,12 +4073,19 @@
     "basis": "same-id"
    },
    "minecraft:light_gray_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_slab",
+     "minecraft:light_gray_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:light_gray_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:light_gray_glazed_terracotta": {
     "status": "equivalent",
@@ -4179,12 +4236,19 @@
     "basis": "same-id"
    },
    "minecraft:lime_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_slab",
+     "minecraft:lime_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:lime_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:lime_glazed_terracotta": {
     "status": "equivalent",
@@ -4314,12 +4378,19 @@
     "basis": "same-id"
    },
    "minecraft:magenta_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_slab",
+     "minecraft:magenta_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:magenta_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:magenta_glazed_terracotta": {
     "status": "equivalent",
@@ -4987,12 +5058,19 @@
     "basis": "same-id"
    },
    "minecraft:orange_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_slab",
+     "minecraft:orange_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:orange_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:orange_glazed_terracotta": {
     "status": "equivalent",
@@ -5433,12 +5511,19 @@
     "basis": "same-id"
    },
    "minecraft:pink_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_slab",
+     "minecraft:pink_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:pink_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:pink_glazed_terracotta": {
     "status": "equivalent",
@@ -6386,12 +6471,19 @@
     "basis": "same-id"
    },
    "minecraft:purple_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_slab",
+     "minecraft:purple_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:purple_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:purple_glazed_terracotta": {
     "status": "equivalent",
@@ -6600,12 +6692,19 @@
     "basis": "same-id"
    },
    "minecraft:red_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_slab",
+     "minecraft:red_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:red_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:red_glazed_terracotta": {
     "status": "equivalent",
@@ -8780,12 +8879,19 @@
     "basis": "same-id"
    },
    "minecraft:white_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_slab",
+     "minecraft:white_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:white_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:white_glazed_terracotta": {
     "status": "equivalent",
@@ -8936,12 +9042,19 @@
     "basis": "same-id"
    },
    "minecraft:yellow_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_slab",
+     "minecraft:yellow_concrete_double_slab"
+    ],
+    "basis": "same-id+augment"
    },
    "minecraft:yellow_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:yellow_glazed_terracotta": {
     "status": "equivalent",
@@ -9671,10 +9784,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:black_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:black_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:black_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:black_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:black_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -9811,10 +9945,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:blue_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:blue_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:blue_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:blue_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:blue_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -9983,6 +10138,9 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:brittle_ice": {
+    "status": "unknown"
+   },
    "minecraft:brown_candle": {
     "status": "equivalent",
     "targets": [
@@ -10011,10 +10169,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:brown_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:brown_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:brown_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:brown_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:brown_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -10171,6 +10350,21 @@
      "minecraft:calcite"
     ],
     "basis": "inverse"
+   },
+   "minecraft:calcite_double_slab": {
+    "status": "unknown"
+   },
+   "minecraft:calcite_pillar": {
+    "status": "unknown"
+   },
+   "minecraft:calcite_slab": {
+    "status": "unknown"
+   },
+   "minecraft:calcite_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:calcite_wall": {
+    "status": "unknown"
    },
    "minecraft:calibrated_sculk_sensor": {
     "status": "equivalent",
@@ -10444,6 +10638,9 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:chiseled_packed_ice": {
+    "status": "unknown"
+   },
    "minecraft:chiseled_polished_blackstone": {
     "status": "equivalent",
     "targets": [
@@ -10478,6 +10675,9 @@
      "minecraft:chiseled_sandstone"
     ],
     "basis": "inverse"
+   },
+   "minecraft:chiseled_soulshale": {
+    "status": "unknown"
    },
    "minecraft:chiseled_stone_bricks": {
     "status": "equivalent",
@@ -11125,10 +11325,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:cyan_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:cyan_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:cyan_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:cyan_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:cyan_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -12805,10 +13026,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:gray_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:gray_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:gray_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:gray_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:gray_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -12903,10 +13145,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:green_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:green_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:green_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:green_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:green_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -13206,6 +13469,12 @@
      "minecraft:ice"
     ],
     "basis": "inverse"
+   },
+   "minecraft:ice_crystal": {
+    "status": "unknown"
+   },
+   "minecraft:icicle": {
+    "status": "unknown"
    },
    "minecraft:infested_chiseled_stone_bricks": {
     "status": "equivalent",
@@ -13661,10 +13930,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:light_blue_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:light_blue_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:light_blue_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:light_blue_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:light_blue_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -13759,10 +14049,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:light_gray_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:light_gray_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:light_gray_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:light_gray_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:light_gray_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -13878,10 +14189,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:lime_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:lime_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:lime_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:lime_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:lime_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -14039,10 +14371,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:magenta_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:magenta_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:magenta_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:magenta_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:magenta_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -14683,10 +15036,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:orange_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:orange_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:orange_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:orange_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:orange_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -14892,6 +15266,21 @@
      "minecraft:packed_ice"
     ],
     "basis": "inverse"
+   },
+   "minecraft:packed_ice_brick_double_slab": {
+    "status": "unknown"
+   },
+   "minecraft:packed_ice_brick_slab": {
+    "status": "unknown"
+   },
+   "minecraft:packed_ice_brick_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:packed_ice_brick_wall": {
+    "status": "unknown"
+   },
+   "minecraft:packed_ice_bricks": {
+    "status": "unknown"
    },
    "minecraft:packed_mud": {
     "status": "equivalent",
@@ -15112,10 +15501,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:pink_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:pink_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:pink_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:pink_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:pink_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -15364,6 +15774,36 @@
      "minecraft:polished_blackstone_wall"
     ],
     "basis": "inverse"
+   },
+   "minecraft:polished_calcite": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_brick_double_slab": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_brick_slab": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_brick_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_brick_wall": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_bricks": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_double_slab": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_slab": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_wall": {
+    "status": "unknown"
    },
    "minecraft:polished_cinnabar": {
     "status": "equivalent",
@@ -15836,10 +16276,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:purple_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:purple_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:purple_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:purple_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:purple_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -16046,10 +16507,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:red_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:red_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:red_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:red_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:red_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -16657,6 +17139,21 @@
      "minecraft:snow_block"
     ],
     "basis": "inverse"
+   },
+   "minecraft:snow_brick_double_slab": {
+    "status": "unknown"
+   },
+   "minecraft:snow_brick_slab": {
+    "status": "unknown"
+   },
+   "minecraft:snow_brick_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:snow_brick_wall": {
+    "status": "unknown"
+   },
+   "minecraft:snow_bricks": {
+    "status": "unknown"
    },
    "minecraft:snow_layer": {
     "status": "equivalent",
@@ -18331,10 +18828,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:white_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:white_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:white_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:white_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:white_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -18479,10 +18997,31 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:yellow_concrete_double_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:yellow_concrete_powder": {
     "status": "equivalent",
     "targets": [
      "minecraft:yellow_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:yellow_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:yellow_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -18567,12 +19106,13 @@
   },
   "counts": {
    "java_to_bedrock": {
-    "equivalent": 1252,
-    "edition_only": 34
+    "equivalent": 1284,
+    "edition_only": 2
    },
    "bedrock_to_java": {
-    "equivalent": 1246,
+    "equivalent": 1294,
     "edition_only": 169,
+    "unknown": 30,
     "cross_family": 2
    }
   }
@@ -20028,6 +20568,9 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:frostbite": {
+    "status": "unknown"
+   },
    "minecraft:ghast": {
     "status": "equivalent",
     "targets": [
@@ -20090,6 +20633,9 @@
      "minecraft:husk"
     ],
     "basis": "inverse"
+   },
+   "minecraft:ice_ball": {
+    "status": "unknown"
    },
    "minecraft:iron_golem": {
     "status": "equivalent",
@@ -20633,7 +21179,8 @@
    },
    "bedrock_to_java": {
     "edition_only": 3,
-    "equivalent": 131
+    "equivalent": 131,
+    "unknown": 2
    }
   }
  },
@@ -21372,12 +21919,18 @@
     "basis": "same-id"
    },
    "minecraft:black_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:black_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:black_cushion": {
     "status": "equivalent",
@@ -21569,12 +22122,18 @@
     "basis": "same-id"
    },
    "minecraft:blue_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:blue_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:blue_cushion": {
     "status": "equivalent",
@@ -21885,12 +22444,18 @@
     "basis": "same-id"
    },
    "minecraft:brown_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:brown_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:brown_cushion": {
     "status": "equivalent",
@@ -23342,12 +23907,18 @@
     "basis": "same-id"
    },
    "minecraft:cyan_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:cyan_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:cyan_cushion": {
     "status": "equivalent",
@@ -24961,12 +25532,18 @@
     "basis": "same-id"
    },
    "minecraft:gray_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:gray_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:gray_cushion": {
     "status": "equivalent",
@@ -25095,12 +25672,18 @@
     "basis": "same-id"
    },
    "minecraft:green_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:green_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:green_cushion": {
     "status": "equivalent",
@@ -25948,12 +26531,18 @@
     "basis": "same-id"
    },
    "minecraft:light_blue_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:light_blue_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:light_blue_cushion": {
     "status": "equivalent",
@@ -26082,12 +26671,18 @@
     "basis": "same-id"
    },
    "minecraft:light_gray_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:light_gray_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:light_gray_cushion": {
     "status": "equivalent",
@@ -26251,12 +26846,18 @@
     "basis": "same-id"
    },
    "minecraft:lime_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:lime_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:lime_cushion": {
     "status": "equivalent",
@@ -26420,12 +27021,18 @@
     "basis": "same-id"
    },
    "minecraft:magenta_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:magenta_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:magenta_cushion": {
     "status": "equivalent",
@@ -27499,12 +28106,18 @@
     "basis": "same-id"
    },
    "minecraft:orange_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:orange_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:orange_cushion": {
     "status": "equivalent",
@@ -28032,12 +28645,18 @@
     "basis": "same-id"
    },
    "minecraft:pink_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:pink_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:pink_cushion": {
     "status": "equivalent",
@@ -28789,12 +29408,18 @@
     "basis": "same-id"
    },
    "minecraft:purple_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:purple_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:purple_cushion": {
     "status": "equivalent",
@@ -29098,12 +29723,18 @@
     "basis": "same-id"
    },
    "minecraft:red_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:red_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:red_cushion": {
     "status": "equivalent",
@@ -31729,12 +32360,18 @@
     "basis": "same-id"
    },
    "minecraft:white_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:white_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:white_cushion": {
     "status": "equivalent",
@@ -32003,12 +32640,18 @@
     "basis": "same-id"
    },
    "minecraft:yellow_concrete_slab": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_slab$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_slab"
+    ],
+    "basis": "same-id"
    },
    "minecraft:yellow_concrete_stairs": {
-    "status": "edition_only",
-    "basis": "java-only:^minecraft:(\\w+)_concrete_stairs$"
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_stairs"
+    ],
+    "basis": "same-id"
    },
    "minecraft:yellow_cushion": {
     "status": "equivalent",
@@ -32908,6 +33551,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:black_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:black_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:black_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:black_cushion": {
     "status": "equivalent",
     "targets": [
@@ -32970,13 +33627,6 @@
      "minecraft:black_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:black_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:black_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:black_wool_slab": {
     "status": "equivalent",
@@ -33090,6 +33740,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:blue_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:blue_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:blue_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:blue_cushion": {
     "status": "equivalent",
     "targets": [
@@ -33173,13 +33837,6 @@
      "minecraft:blue_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:blue_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:blue_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:blue_wool_slab": {
     "status": "equivalent",
@@ -33360,6 +34017,9 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:brittle_ice": {
+    "status": "unknown"
+   },
    "minecraft:brown_bundle": {
     "status": "equivalent",
     "targets": [
@@ -33392,6 +34052,20 @@
     "status": "equivalent",
     "targets": [
      "minecraft:brown_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:brown_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:brown_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:brown_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -33478,13 +34152,6 @@
      "minecraft:brown_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:brown_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:brown_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:brown_wool_slab": {
     "status": "equivalent",
@@ -33590,6 +34257,18 @@
      "minecraft:calcite"
     ],
     "basis": "inverse"
+   },
+   "minecraft:calcite_pillar": {
+    "status": "unknown"
+   },
+   "minecraft:calcite_slab": {
+    "status": "unknown"
+   },
+   "minecraft:calcite_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:calcite_wall": {
+    "status": "unknown"
    },
    "minecraft:calibrated_sculk_sensor": {
     "status": "equivalent",
@@ -33913,6 +34592,9 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:chiseled_packed_ice": {
+    "status": "unknown"
+   },
    "minecraft:chiseled_polished_blackstone": {
     "status": "equivalent",
     "targets": [
@@ -33947,6 +34629,9 @@
      "minecraft:chiseled_sandstone"
     ],
     "basis": "inverse"
+   },
+   "minecraft:chiseled_soulshale": {
+    "status": "unknown"
    },
    "minecraft:chiseled_stone_bricks": {
     "status": "equivalent",
@@ -34795,6 +35480,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:cyan_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:cyan_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:cyan_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:cyan_cushion": {
     "status": "equivalent",
     "targets": [
@@ -34857,13 +35556,6 @@
      "minecraft:cyan_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:cyan_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:cyan_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:cyan_wool_slab": {
     "status": "equivalent",
@@ -36075,6 +36767,9 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:frostbite_spawn_egg": {
+    "status": "unknown"
+   },
    "minecraft:frosted_ice": {
     "status": "edition_only",
     "basis": "bedrock-only:^minecraft:(allow|deny|border_block|frosted_ice)$"
@@ -36429,6 +37124,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:gray_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:gray_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:gray_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:gray_cushion": {
     "status": "equivalent",
     "targets": [
@@ -36492,13 +37201,6 @@
     ],
     "basis": "inverse"
    },
-   "minecraft:gray_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:gray_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
-   },
    "minecraft:gray_wool_slab": {
     "status": "equivalent",
     "targets": [
@@ -36545,6 +37247,20 @@
     "status": "equivalent",
     "targets": [
      "minecraft:green_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:green_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:green_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:green_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -36610,13 +37326,6 @@
      "minecraft:green_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:green_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:green_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:green_wool_slab": {
     "status": "equivalent",
@@ -36834,6 +37543,15 @@
      "minecraft:ice"
     ],
     "basis": "inverse"
+   },
+   "minecraft:ice_ball": {
+    "status": "unknown"
+   },
+   "minecraft:ice_crystal": {
+    "status": "unknown"
+   },
+   "minecraft:icicle": {
+    "status": "unknown"
    },
    "minecraft:infested_chiseled_stone_bricks": {
     "status": "equivalent",
@@ -37458,6 +38176,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:light_blue_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:light_blue_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_blue_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:light_blue_cushion": {
     "status": "equivalent",
     "targets": [
@@ -37521,13 +38253,6 @@
     ],
     "basis": "inverse"
    },
-   "minecraft:light_blue_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:light_blue_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
-   },
    "minecraft:light_blue_wool_slab": {
     "status": "equivalent",
     "targets": [
@@ -37574,6 +38299,20 @@
     "status": "equivalent",
     "targets": [
      "minecraft:light_gray_concrete_powder"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:light_gray_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:light_gray_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:light_gray_concrete_stairs"
     ],
     "basis": "inverse"
    },
@@ -37632,13 +38371,6 @@
      "minecraft:light_gray_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:light_gray_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:light_gray_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:light_gray_wool_slab": {
     "status": "equivalent",
@@ -37717,6 +38449,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:lime_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:lime_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:lime_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:lime_cushion": {
     "status": "equivalent",
     "targets": [
@@ -37779,13 +38525,6 @@
      "minecraft:lime_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:lime_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:lime_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:lime_wool_slab": {
     "status": "equivalent",
@@ -37882,6 +38621,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:magenta_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:magenta_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:magenta_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:magenta_cushion": {
     "status": "equivalent",
     "targets": [
@@ -37944,13 +38697,6 @@
      "minecraft:magenta_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:magenta_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:magenta_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:magenta_wool_slab": {
     "status": "equivalent",
@@ -38399,6 +39145,9 @@
      "minecraft:music_disc_far"
     ],
     "basis": "inverse"
+   },
+   "minecraft:music_disc_flurry": {
+    "status": "unknown"
    },
    "minecraft:music_disc_lava_chicken": {
     "status": "equivalent",
@@ -38911,6 +39660,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:orange_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:orange_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:orange_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:orange_cushion": {
     "status": "equivalent",
     "targets": [
@@ -38987,13 +39750,6 @@
      "minecraft:orange_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:orange_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:orange_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:orange_wool_slab": {
     "status": "equivalent",
@@ -39127,6 +39883,18 @@
      "minecraft:packed_ice"
     ],
     "basis": "inverse"
+   },
+   "minecraft:packed_ice_brick_slab": {
+    "status": "unknown"
+   },
+   "minecraft:packed_ice_brick_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:packed_ice_brick_wall": {
+    "status": "unknown"
+   },
+   "minecraft:packed_ice_bricks": {
+    "status": "unknown"
    },
    "minecraft:packed_mud": {
     "status": "equivalent",
@@ -39429,6 +40197,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:pink_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:pink_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:pink_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:pink_cushion": {
     "status": "equivalent",
     "targets": [
@@ -39505,13 +40287,6 @@
      "minecraft:pink_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:pink_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:pink_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:pink_wool_slab": {
     "status": "equivalent",
@@ -39687,6 +40462,30 @@
      "minecraft:polished_blackstone_wall"
     ],
     "basis": "inverse"
+   },
+   "minecraft:polished_calcite": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_brick_slab": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_brick_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_brick_wall": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_bricks": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_slab": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:polished_calcite_wall": {
+    "status": "unknown"
    },
    "minecraft:polished_cinnabar": {
     "status": "equivalent",
@@ -40157,6 +40956,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:purple_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:purple_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:purple_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:purple_cushion": {
     "status": "equivalent",
     "targets": [
@@ -40219,13 +41032,6 @@
      "minecraft:purple_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:purple_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:purple_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:purple_wool_slab": {
     "status": "equivalent",
@@ -40458,6 +41264,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:red_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:red_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:red_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:red_cushion": {
     "status": "equivalent",
     "targets": [
@@ -40618,13 +41438,6 @@
      "minecraft:red_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:red_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:red_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:red_wool_slab": {
     "status": "equivalent",
@@ -41220,6 +42033,18 @@
      "minecraft:snow_block"
     ],
     "basis": "inverse"
+   },
+   "minecraft:snow_brick_slab": {
+    "status": "unknown"
+   },
+   "minecraft:snow_brick_stairs": {
+    "status": "unknown"
+   },
+   "minecraft:snow_brick_wall": {
+    "status": "unknown"
+   },
+   "minecraft:snow_bricks": {
+    "status": "unknown"
    },
    "minecraft:snow_golem_spawn_egg": {
     "status": "equivalent",
@@ -43020,6 +43845,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:white_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:white_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:white_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:white_cushion": {
     "status": "equivalent",
     "targets": [
@@ -43089,13 +43928,6 @@
      "minecraft:white_wool"
     ],
     "basis": "inverse"
-   },
-   "minecraft:white_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:white_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
    },
    "minecraft:white_wool_slab": {
     "status": "equivalent",
@@ -43293,6 +44125,20 @@
     ],
     "basis": "inverse"
    },
+   "minecraft:yellow_concrete_slab": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_slab"
+    ],
+    "basis": "inverse"
+   },
+   "minecraft:yellow_concrete_stairs": {
+    "status": "equivalent",
+    "targets": [
+     "minecraft:yellow_concrete_stairs"
+    ],
+    "basis": "inverse"
+   },
    "minecraft:yellow_cushion": {
     "status": "equivalent",
     "targets": [
@@ -43363,13 +44209,6 @@
     ],
     "basis": "inverse"
    },
-   "minecraft:yellow_wool_double_slab": {
-    "status": "equivalent",
-    "targets": [
-     "minecraft:yellow_wool_slab"
-    ],
-    "basis": "pattern:^minecraft:(\\w+)_double_slab$"
-   },
    "minecraft:yellow_wool_slab": {
     "status": "equivalent",
     "targets": [
@@ -43436,12 +44275,13 @@
   },
   "counts": {
    "java_to_bedrock": {
-    "equivalent": 1619,
-    "edition_only": 39
+    "equivalent": 1651,
+    "edition_only": 7
    },
    "bedrock_to_java": {
-    "equivalent": 1603,
-    "edition_only": 5
+    "equivalent": 1619,
+    "edition_only": 5,
+    "unknown": 28
    }
   }
  },

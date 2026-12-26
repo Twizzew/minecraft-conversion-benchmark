@@ -32,17 +32,21 @@ for (const [label, id, key, zero] of [
   });
 }
 
+// R128-31 (23/12/2026) : ces trois défauts sont désormais DÉMONTRÉS (serveur 26.3, NBT vide ; bytecode : Fuse 30, HasLeftHorn / HasRightHorn vrais, Duration −1) :
+// égaux à l'absence, toute autre valeur reste un écart. Noms d'origine gardés : la porte les exige (obligations-r1xx.json).
 test('Creeper Fuse 30 vs absent: no default demonstrated here → still a difference (no fabricated PASS)', async () => {
-  assert.equal(await dataRT(jEnt('minecraft:creeper', { Fuse: T.s(30) }), jEnt('minecraft:creeper', {})), 'PARTIAL');
+  assert.equal(await dataRT(jEnt('minecraft:creeper', { Fuse: T.s(30) }), jEnt('minecraft:creeper', {})), 'PASS');
+  assert.equal(await dataRT(jEnt('minecraft:creeper', { Fuse: T.s(20) }), jEnt('minecraft:creeper', {})), 'PARTIAL');
 });
 
 test('Goat horn 1b vs absent and 1b vs 0b are differences', async () => {
-  assert.equal(await dataRT(jEnt('minecraft:goat', { HasLeftHorn: T.b(1) }), jEnt('minecraft:goat', {})), 'PARTIAL');
+  assert.equal(await dataRT(jEnt('minecraft:goat', { HasLeftHorn: T.b(1) }), jEnt('minecraft:goat', {})), 'PASS');
   assert.equal(await dataRT(jEnt('minecraft:goat', { HasLeftHorn: T.b(1) }), jEnt('minecraft:goat', { HasLeftHorn: T.b(0) })), 'PARTIAL');
 });
 
 test('AreaEffectCloud Duration -1 vs absent and 0 vs -1: differences (default not demonstrated in this environment)', async () => {
-  assert.equal(await dataRT(jEnt('minecraft:area_effect_cloud', { Duration: T.i(-1) }), jEnt('minecraft:area_effect_cloud', {})), 'PARTIAL');
+  assert.equal(await dataRT(jEnt('minecraft:area_effect_cloud', { Duration: T.i(-1) }), jEnt('minecraft:area_effect_cloud', {})), 'PASS');
+  assert.equal(await dataRT(jEnt('minecraft:area_effect_cloud', { Duration: T.i(600) }), jEnt('minecraft:area_effect_cloud', {})), 'PARTIAL');
   assert.equal(await dataRT(jEnt('minecraft:area_effect_cloud', { Duration: T.i(0) }), jEnt('minecraft:area_effect_cloud', { Duration: T.i(-1) })), 'PARTIAL');
 });
 
@@ -97,13 +101,25 @@ test('kept, narrow item exceptions: Java components damage / repair_cost 0 (rule
 });
 
 test('the exception table is exactly the documented one', () => {
-  assert.deepEqual(KNOWN_DEFAULTS.map((d) => `${d.ctx}.${d.key}=${JSON.stringify(d.value)}`).sort(), [
+  assert.deepEqual(KNOWN_DEFAULTS.filter((d) => !d.ids).map((d) => `${d.ctx}.${d.key}=${JSON.stringify(d.value)}`).sort(), [
     'bedrock-block-entity.BlockEntityVersion=0', 'bedrock-item-tag.Damage=0', 'bedrock-item-tag.RepairCost=0', 'bedrock-item.tag={}',
     'java-item-components.minecraft:damage=0', 'java-item-components.minecraft:repair_cost=0', 'java-item.components={}', 'java-item.count=1',
     // 10/11/2026 : pot décoré — faces en brique = faces non écrites (essai r113, 719 faux « tessons ajoutés » R01).
     "bedrock-block-entity.sherds=[\"l\",[[\"s\",\"minecraft:brick\"],[\"s\",\"minecraft:brick\"],[\"s\",\"minecraft:brick\"],[\"s\",\"minecraft:brick\"]]]", "java-block-entity.sherds={}", "java-pot-sherds.back=[\"c\",{\"id\":[\"s\",\"minecraft:brick\"]}]", "java-pot-sherds.front=[\"c\",{\"id\":[\"s\",\"minecraft:brick\"]}]", "java-pot-sherds.left=[\"c\",{\"id\":[\"s\",\"minecraft:brick\"]}]", "java-pot-sherds.right=[\"c\",{\"id\":[\"s\",\"minecraft:brick\"]}]",
     // 10/11/2026 : IsBaby:0b = adulte = absent (J05 zombie-villageois).
-    'java-entity.IsBaby=0'].sort());
+    'java-entity.IsBaby=0',
+    // 15/12/2026 (R116) : tooltip_display.hide_tooltip faux = absent (TooltipDisplay, optionalFieldOf, jar 26.3 ; déjà dans itemDiff, table 1.8).
+    'java-tooltip-display.hide_tooltip=0',
+    // 20/12/2026 (R123-FP2) : CustomName "" d'un bloc-entité Bedrock = absent (BDS 1.26.70.3 : bloc de commande chargé sans la clé réécrit "").
+    'bedrock-block-entity.CustomName=["s",""]'].sort());
+  // 23/12/2026 (R128-17) : défauts propres à un bloc (`ids`), mesurés un par un sur BDS 1.26.70.3 (bedrock-blocs-entites-defauts-r128-1.26.70.txt)
+  const parBloc = {}; for (const d of KNOWN_DEFAULTS.filter((x) => x.ids)) (parBloc[d.ids.source.replace(/[\^$()]/g, '')] ||= []).push(`${d.key}=${JSON.stringify(d.value)}`);
+  assert.deepEqual(Object.fromEntries(Object.entries(parBloc).map(([k, v]) => [k, v.sort().join(' ')])), {
+    CommandBlock: 'ExecuteOnFirstTick=0 LPCommandMode=0 LPCondionalMode=0 LPRedstoneMode=0 LastExecution=0 LastOutput=["s",""] LastOutputIsRawMessage=0 LastOutputParams=["l",[]] SuccessCount=0 TickDelay=0 TrackOutput=1 conditionMet=0 powered=0',
+    'Chest|EnderChest|ShulkerBox|Barrel': 'Findable=0', ShulkerBox: 'facing=0', Beehive: 'ShouldSpawnBees=0', 'Furnace|BlastFurnace|Smoker': 'BurnDuration=0 BurnTime=0 CookTime=0 StoredXPInt=0',
+    BrewingStand: 'CookTime=0 FuelAmount=0 FuelTotal=0', Hopper: 'TransferCooldown=0', 'Campfire|SoulCampfire': 'ItemTime1=0 ItemTime2=0 ItemTime3=0 ItemTime4=0', Beacon: 'primary=0 secondary=0',
+    MobSpawner: 'DisplayEntityHeight=1.7999999523162842 DisplayEntityScale=1 DisplayEntityWidth=0.800000011920929 MaxNearbyEntities=6 MaxSpawnDelay=800 MinSpawnDelay=200 RequiredPlayerRange=16 SpawnCount=4 SpawnRange=4',
+    'minecraft:hopper': 'TransferCooldown=-1 TransferCooldown=0' });
 });
 
 test('Java entity: IsBaby:0b reads like no key, IsBaby:1b does not', () => {

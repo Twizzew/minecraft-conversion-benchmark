@@ -153,7 +153,7 @@ function determinism(a, b) {
 function closureTests() {
   const d = path.join(REPO_ROOT, 'tools', 'selftest', 'closure');
   const files = fs.readdirSync(d).filter((f) => f.endsWith('.test.mjs')).map((f) => path.join(d, f));
-  const r = spawnSync(process.execPath, ['--test', ...files], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', ...files], { encoding: 'utf8', maxBuffer: 1 << 26 });
   const n = (k) => Number((r.stdout.match(new RegExp(`^# ${k} (\\d+)`, 'm')) || [])[1] || 0);
   const failures = r.stdout.split('\n').filter((l) => /^not ok /.test(l));
   log({ name: 'U.closure-v1.3', ok: r.status === 0 && n('fail') === 0 && n('tests') > 0, summary: `${n('tests')} tests: ${n('pass')} pass, ${n('fail')} fail, ${n('skipped')} skipped`, failures });

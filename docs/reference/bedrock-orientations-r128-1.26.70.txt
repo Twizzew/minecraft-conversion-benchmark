@@ -1,0 +1,65 @@
+Orientations mesurées — serveur Bedrock officiel 1.26.70.3, 23/12/2026 (mission R128, après l'audit indépendant n° 3).
+Méthode : joueur simulé (@minecraft/server-gametest) qui pose l'objet en regardant chaque direction ; côté Java, règle de pose lue dans le jar 26.3.
+
+Pot décoré   Java : facing = direction du regard (DecoratedPotBlock.getStateForPlacement). Tessons : dos = case du haut, gauche, droite, face = case du bas (DecoratedPotRecipe).
+             Bedrock : fabriqué par un crafter (haut angler, gauche archer, droite prize, bas heart) → sherds [angler, archer, prize, heart] : même ordre dos, gauche, droite, face.
+             nord = 0, est = 1, sud = 2, ouest = 3. Un demi-tour avec la liste retournée donne le même pot.
+Petite feuille   Java : facing = opposé du regard. Bedrock : regard nord → south. nord = north (la table GeyserMC donne west : fausse d'un quart de tour).
+Cloche       nord = 0, est = 1, sud = 2, ouest = 3 ; contre un seul mur, la direction est celle du mur porteur (mur retiré → cloche tombée), comme `facing` en Java (BellBlock).
+
+Relevé brut :
+  decorated_pot regard sud (lacet 0) pose true → decorated_pot{"direction":2}
+  decorated_pot regard ouest (lacet 90) pose true → decorated_pot{"direction":3}
+  decorated_pot regard nord (lacet -180) pose true → decorated_pot{"direction":0}
+  decorated_pot regard est (lacet -90) pose true → decorated_pot{"direction":1}
+  bell regard sud (lacet 0) pose true → bell{"direction":2,"toggle_bit":false,"attachment":"standing"}
+  bell regard ouest (lacet 90) pose true → bell{"direction":3,"toggle_bit":false,"attachment":"standing"}
+  bell regard nord (lacet -180) pose true → bell{"direction":0,"toggle_bit":false,"attachment":"standing"}
+  bell regard est (lacet -90) pose true → bell{"direction":1,"toggle_bit":false,"attachment":"standing"}
+  small_dripleaf_block regard sud (lacet 0) pose true → small_dripleaf_block{"direction":2,"upper_block_bit":false,"minecraft:cardinal_direction":"north"}
+  small_dripleaf_block regard ouest (lacet 90) pose true → small_dripleaf_block{"direction":3,"upper_block_bit":false,"minecraft:cardinal_direction":"east"}
+  small_dripleaf_block regard nord (lacet -180) pose true → small_dripleaf_block{"direction":0,"upper_block_bit":false,"minecraft:cardinal_direction":"south"}
+  small_dripleaf_block regard est (lacet -90) pose true → small_dripleaf_block{"direction":1,"upper_block_bit":false,"minecraft:cardinal_direction":"west"}
+  big_dripleaf regard sud (lacet 0) pose true → big_dripleaf{"direction":2,"big_dripleaf_tilt":"none","minecraft:cardinal_direction":"north","big_dripleaf_head":true}
+  big_dripleaf regard ouest (lacet 90) pose true → big_dripleaf{"direction":3,"big_dripleaf_tilt":"none","minecraft:cardinal_direction":"east","big_dripleaf_head":true}
+  big_dripleaf regard nord (lacet -180) pose true → big_dripleaf{"direction":0,"big_dripleaf_tilt":"none","minecraft:cardinal_direction":"south","big_dripleaf_head":true}
+  big_dripleaf regard est (lacet -90) pose true → big_dripleaf{"direction":1,"big_dripleaf_tilt":"none","minecraft:cardinal_direction":"west","big_dripleaf_head":true}
+  furnace regard sud (lacet 0) pose true → furnace{"facing_direction":2,"minecraft:cardinal_direction":"north"}
+  furnace regard ouest (lacet 90) pose true → furnace{"facing_direction":5,"minecraft:cardinal_direction":"east"}
+  furnace regard nord (lacet -180) pose true → furnace{"facing_direction":3,"minecraft:cardinal_direction":"south"}
+  furnace regard est (lacet -90) pose true → furnace{"facing_direction":4,"minecraft:cardinal_direction":"west"}
+  bed regard sud (lacet 0) pose true → bed{"direction":0,"head_piece_bit":false,"occupied_bit":false}
+  bed regard ouest (lacet 90) pose true → bed{"direction":1,"head_piece_bit":false,"occupied_bit":false}
+  bed regard nord (lacet -180) pose true → bed{"direction":2,"head_piece_bit":false,"occupied_bit":false}
+  bed regard est (lacet -90) pose true → bed{"direction":3,"head_piece_bit":false,"occupied_bit":false}
+  cloche face North un mur false → air{}
+  cloche face North deux murs true → bell{"direction":2,"toggle_bit":false,"attachment":"multiple"}
+  cloche face South un mur false → air{}
+  cloche face South deux murs true → bell{"direction":0,"toggle_bit":false,"attachment":"multiple"}
+  cloche face East un mur false → air{}
+  cloche face East deux murs true → bell{"direction":3,"toggle_bit":false,"attachment":"multiple"}
+  cloche face West un mur false → air{}
+  cloche face West deux murs true → bell{"direction":1,"toggle_bit":false,"attachment":"multiple"}
+  cloche plafond regard sud (lacet 0) false → air{}
+  cloche plafond regard ouest (lacet 90) true → bell{"direction":3,"toggle_bit":false,"attachment":"hanging"}
+  cloche plafond regard nord (lacet -180) false → air{}
+  cloche plafond regard est (lacet -90) true → bell{"direction":1,"toggle_bit":false,"attachment":"hanging"}
+  fabriqué minecraft:decorated_pot
+  pot fabriqué posé true decorated_pot{"direction":0}
+  direction 0 mur retiré nord : bell{"direction":0,"toggle_bit":false,"attachment":"side"} → air{}
+  direction 0 mur retiré est : bell{"direction":0,"toggle_bit":false,"attachment":"side"} → bell{"direction":0,"toggle_bit":false,"attachment":"side"}
+  direction 0 mur retiré sud : bell{"direction":0,"toggle_bit":false,"attachment":"side"} → bell{"direction":0,"toggle_bit":false,"attachment":"side"}
+  direction 0 mur retiré ouest : bell{"direction":0,"toggle_bit":false,"attachment":"side"} → bell{"direction":0,"toggle_bit":false,"attachment":"side"}
+  direction 1 mur retiré nord : bell{"direction":1,"toggle_bit":false,"attachment":"side"} → bell{"direction":1,"toggle_bit":false,"attachment":"side"}
+  direction 1 mur retiré est : bell{"direction":1,"toggle_bit":false,"attachment":"side"} → air{}
+  direction 1 mur retiré sud : bell{"direction":1,"toggle_bit":false,"attachment":"side"} → bell{"direction":1,"toggle_bit":false,"attachment":"side"}
+  direction 1 mur retiré ouest : bell{"direction":1,"toggle_bit":false,"attachment":"side"} → bell{"direction":1,"toggle_bit":false,"attachment":"side"}
+  direction 2 mur retiré nord : bell{"direction":2,"toggle_bit":false,"attachment":"side"} → bell{"direction":2,"toggle_bit":false,"attachment":"side"}
+  direction 2 mur retiré est : bell{"direction":2,"toggle_bit":false,"attachment":"side"} → bell{"direction":2,"toggle_bit":false,"attachment":"side"}
+  direction 2 mur retiré sud : bell{"direction":2,"toggle_bit":false,"attachment":"side"} → air{}
+  direction 2 mur retiré ouest : bell{"direction":2,"toggle_bit":false,"attachment":"side"} → bell{"direction":2,"toggle_bit":false,"attachment":"side"}
+  direction 3 mur retiré nord : bell{"direction":3,"toggle_bit":false,"attachment":"side"} → bell{"direction":3,"toggle_bit":false,"attachment":"side"}
+  direction 3 mur retiré est : bell{"direction":3,"toggle_bit":false,"attachment":"side"} → bell{"direction":3,"toggle_bit":false,"attachment":"side"}
+  direction 3 mur retiré sud : bell{"direction":3,"toggle_bit":false,"attachment":"side"} → bell{"direction":3,"toggle_bit":false,"attachment":"side"}
+  direction 3 mur retiré ouest : bell{"direction":3,"toggle_bit":false,"attachment":"side"} → air{}
+Programmes : _work-banc-mutations/audit-r128/pots/{preparer,lire}.mjs, bds.mjs.

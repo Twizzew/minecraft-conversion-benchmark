@@ -20,7 +20,7 @@
     "check": "node manifests/check-fixtures.mjs && node manifests/build-freeze.mjs --check"
   },
   "dependencies": {
-    "@minecraft/vanilla-data": "1.26.40",
+    "@minecraft/vanilla-data": "1.26.70",
     "adm-zip": "0.6.1",
     "leveldb-zlib": "1.2.0",
     "prismarine-nbt": "2.8.0"

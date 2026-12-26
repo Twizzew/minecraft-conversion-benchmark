@@ -31,6 +31,7 @@ test('squelette : groupe d’attaque réglé par capteur → MINOR ; pillard non
   assert.deepEqual(keyDetails(['definitions'], s('minecraft:pillager', ['+minecraft:pillager', '+minecraft:ranged_attack']), s('minecraft:pillager', ['+minecraft:pillager']), 'bedrock'), {});
 });
 
-test('bateau 1.20.4 (chest_boat + Type) ≡ id par essence', () => {
-  assert.deepEqual(keyDetails(['id', 'Type'], j({ id: 'minecraft:dark_oak_chest_boat' }), j({ id: 'minecraft:chest_boat', Type: 'dark_oak' }), 'java').key_detail, { id: 'TECHNICAL', Type: 'TECHNICAL' });
+// R115-16 (14/12) : attente inversée — après le DataFixer, un `chest_boat` restant est dans un chunk à la version courante : le jeu 26.3 ne connaît pas cet identifiant
+test('bateau 1.20.4 (chest_boat + Type) resté après le DataFixer : identifiant inconnu du jeu, jamais « technique »', () => {
+  assert.equal(keyDetails(['id', 'Type'], j({ id: 'minecraft:dark_oak_chest_boat' }), j({ id: 'minecraft:chest_boat', Type: 'dark_oak' }), 'java').key_detail?.id, undefined);
 });

@@ -1,0 +1,19 @@
+Noms d'objets lus par Bedrock — mesure du 22/12/2026, serveur officiel 1.26.70.3.
+Méthode : modèle de structure (`structuretemplate_…`) portant une entité `minecraft:item` ; seul `Item.Name` change ; `structure load`, puis lecture
+de l'entité par le jeu (API de script). Valeur de données 0.
+
+écrit                               lu
+minecraft:diamond                   diamond            (témoin)
+minecraft:nether_star               nether_star        (témoin)
+minecraft:mossy_cobblestone_slab    mossy_cobblestone_slab (témoin)
+minecraft:horn_coral_fan            horn_coral_fan     (témoin)
+minecraft:zzz_inconnu               (aucun objet)      (témoin : nom inventé)
+minecraft:netherstar                nether_star
+netherstar                          nether_star
+golden_chestplate                   golden_chestplate
+minecraft:skull                     skeleton_skull
+saddle                              saddle
+minecraft:bordured_banner_pattern   (aucun objet)
+minecraft:mossy_cobbletone_slab     (aucun objet)
+minecraft:prize_pottery_shard       (aucun objet)
+minecraft:yellow_coral_fan          (aucun objet)

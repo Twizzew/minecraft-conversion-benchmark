@@ -1,0 +1,21 @@
+Combat du dragon — jeu Java 26.3, javap -c -p et codec EnderDragonFight exécuté sur 26.3.jar, 24/12/2026 (règle 461, R128-76)
+
+1. EnderDragonFight.tick() : n'appelle scanState() que si needsStateScanning ; scanState() cherche le portail (findExitPortal) et, s'il n'existe pas,
+   pose le socle (spawnExitPortal(false)). À 0, aucun socle avant la mort du dragon.
+2. spawnExitPortal(boolean) : prend exitPortalLocation telle quelle si elle existe ; sinon la calcule d'après le relief, en descendant dans la bedrock jusqu'à y = 63.
+3. Codec (parse puis encodeStart, NbtOps) :
+     {}                                        -> needs_state_scanning 1, pas de sortie
+     needs_state_scanning absent               -> 1
+     exit_portal_location [0,65,0], [I;0,65,0], [L;0L,65L,0L], [0.0d,65.0d,0.0d] -> gardée
+     exit_portal_location {X:0,Y:65,Z:0}, [I;0,65]  -> succès, sortie ABANDONNÉE sans message
+4. Migration officielle depuis DataVersion 4556 (je2be, B03) : ExitPortalLocation {X,Y,Z} reste {X,Y,Z}, donc abandonnée.
+
+Valeurs des mondes : sources J01 à J05 : needs_state_scanning 1, pas de sortie. UMT 1.5.10, retour J01 à J05 : 0 et [0,63,0]. WorldSwitch, retour J02 : 0, pas de sortie.
+je2be, aller B03 : 0 et {X:0,Y:65,Z:0} (source [0,65,0]). Effets déduits du code, pas observés en jeu.
+
+5. WorldOptions.CODEC exécuté (règle 462) : {seed, generate_features:1b, bonus_chest:0b} -> generate_structures:1b (ancien nom ignoré, défaut 1) ; {generate_structures:0b} gardé.
+   Valeurs : sources J04 et J05 : 0 ; UMT, tous retours : clé absente (ancien nom `generate_features`) donc 1 ; Chunker J04 et J05 : 1 ; WorldSwitch : 0, gardé.
+6. WanderingTraderData.CODEC exécuté (règle 463) : {} accepté et rendu {} ; valeurs neuves écrites par UMT et WorldSwitch : spawn_delay 24000, spawn_chance 25.
+
+7. Bordure sans fichier (règle 464) : WorldBorder() fixe warningTime = 15 puis garde Settings.DEFAULT ; ServerLevel.getWorldBorder() appelle applyInitialSettings(), qui pose
+   Settings.DEFAULT = (0, 0, 0.2, 5.0, 5, 300, 5.9999968E7, 0, 0). La valeur en jeu est donc 300, comme dans les fichiers natifs J01 à J05. Si lerpTime vaut 0, lerpTarget n'est pas lu.

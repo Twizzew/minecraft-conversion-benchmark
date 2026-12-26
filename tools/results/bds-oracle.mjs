@@ -1,4 +1,4 @@
-// MCCB 2026-11 — lit une entité du serveur Bedrock OFFICIEL (bedrock-server-1.26.36.1.zip, à lancer depuis le dossier qui contient ce zip).
+// MCCB 2026-11 — lit une entité du serveur Bedrock OFFICIEL (bedrock-server-1.26.36.1.zip, à lancer depuis la racine « MC Converter - Copie »).
 //   node <ce fichier> behavior_packs/vanilla_1.26.20/entities/piglin.json --list | --events [n] | --values <regex> | --comp | <groupe>...
 import { execFileSync } from 'node:child_process';
 const [file, ...groups] = process.argv.slice(2);

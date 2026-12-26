@@ -1,0 +1,1272 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "B02_aller",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "bedrock_to_java",
+ "source": {
+  "ref": "source",
+  "file": "MCCB_B02_LIVING_BEDROCK.mcworld",
+  "sha256": "34d9b5dfaff557ef5e3907cae8fba31fc5de8dc03cb49c145ab14b0e6f6ccd10",
+  "bytes": 159654
+ },
+ "options": {
+  "recoverUnlinked": true,
+  "locale": "en",
+  "javaUuid": null,
+  "playerMap": null
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:36:51.588Z",
+ "finished_at": "2026-12-26T17:36:53.094Z",
+ "duration_ms": 1506,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.zip",
+  "sha256": "64f047d67221f7d38e73d1d191a70f7b15bcb50b0b687f4d29f6fe5e0d0ca10b",
+  "bytes": 313152,
+  "engine_filename": "Benchmarck_manuel_v1_java.zip"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 283561984,
+  "worker_memory_bytes": 57290752
+ },
+ "lab": {
+  "job_id": "a0971876-efac-41da-8951-69a401bd263e",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 68820,
+    "types": {
+     "b": {
+      "bell": 1,
+      "dirt": 34368,
+      "anvil": 2,
+      "chest": 2,
+      "glass": 43,
+      "barrel": 1,
+      "beacon": 1,
+      "smoker": 1,
+      "bedrock": 17152,
+      "lectern": 2,
+      "red_bed": 2,
+      "obsidian": 106,
+      "bookshelf": 16,
+      "composter": 36,
+      "oak_fence": 2,
+      "grindstone": 1,
+      "yellow_bed": 40,
+      "ender_chest": 1,
+      "grass_block": 16925,
+      "oak_trapdoor": 7,
+      "emerald_block": 34,
+      "smithing_table": 2,
+      "enchanting_table": 1,
+      "stone_brick_slab": 74
+     },
+     "e": {
+      "cat": 2,
+      "cow": 1,
+      "pig": 2,
+      "item": 5,
+      "wolf": 3,
+      "arrow": 5,
+      "horse": 1,
+      "donkey": 2,
+      "parrot": 1,
+      "trident": 1,
+      "pillager": 4,
+      "villager": 32,
+      "iron_golem": 1,
+      "leash_knot": 2,
+      "happy_ghast": 1,
+      "trader_llama": 1,
+      "experience_orb": 3,
+      "wandering_trader": 1
+     },
+     "o": {
+      "bow": 1,
+      "coal": 1,
+      "bread": 6,
+      "brush": 1,
+      "shield": 1,
+      "diamond": 64,
+      "emerald": 10,
+      "crossbow": 1,
+      "goat_horn": 1,
+      "copper_hoe": 1,
+      "iron_ingot": 65,
+      "slime_ball": 3,
+      "wooden_axe": 1,
+      "dried_ghast": 64,
+      "grass_block": 1,
+      "lime_bundle": 1,
+      "sniffer_egg": 2,
+      "tipped_arrow": 49,
+      "diamond_spear": 1,
+      "golden_shovel": 1,
+      "enchanted_book": 1,
+      "lime_shulker_box": 1,
+      "netherite_helmet": 1,
+      "netherite_pickaxe": 1
+     }
+    },
+    "cadres": 0,
+    "cartes": 80,
+    "objets": 5,
+    "coffres": 3,
+    "machines": 1,
+    "panneaux": 0,
+    "bannieres": 0,
+    "commandes": 0,
+    "creatures": 52,
+    "vehicules": 0,
+    "villageois": 32,
+    "apprivoises": 6,
+    "autresBlocs": 47,
+    "objetsEnder": 197,
+    "objetsEntites": 25,
+    "objetsJoueurs": 1438,
+    "objetsConteneurs": 279
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "bedrock": "written"
+    },
+    "coverage": {
+     "cartes": 80,
+     "profils": 2,
+     "entities": 68,
+     "sections": 67,
+     "conteneurs": 52,
+     "blockEntities": 52,
+     "objetsEntites": 67
+    },
+    "fidelity": {
+     "total": 35,
+     "entries": [
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 29,
+       "detail": "5 echange(s) d'un palier NON ATTEINT (tier > 1) ecarte(s) : Bedrock pre-tire ses cinq paliers et les affiche VERROUILLES, Java ne sait pas verrouiller une offre — les garder les aurait rendus achetables d'emblee, et les marquer « epuises » les affichait barres puis les liberait au premier reapprovi…",
+       "family": "creatures",
+       "subject": "minecraft:villager.lockedTrades",
+       "category": "dropped",
+       "reasonId": "creatures.villager.trades",
+       "variants": [
+        "5 echange(s) d'un palier NON ATTEINT (tier > 0) ecarte(s) : Bedrock pre-tire ses cinq paliers et les affiche VERROUILLES, Java ne sait pas verrouiller une offre — les garder les aurait rendus achetables d'emblee, et les marquer « epuises » les affichait barres puis les liberait au premier reapprovi…",
+        "7 echange(s) d'un palier NON ATTEINT (tier > 0) ecarte(s) : Bedrock pre-tire ses cinq paliers et les affiche VERROUILLES, Java ne sait pas verrouiller une offre — les garder les aurait rendus achetables d'emblee, et les marquer « epuises » les affichait barres puis les liberait au premier reapprovi…"
+       ],
+       "consequence": "functional"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 4,
+       "detail": "remise « villageois soigné » intégrée au prix : le villageois vend au prix réduit, mais sans prix barré — Java n'affiche une remise que depuis des ragots, qui visent un UUID de joueur, et aucun compte Java n'a été fourni (Java 26.3 efface tout `specialPrice` à l'ouverture de l'échange). Indiquer so…",
+       "family": "creatures",
+       "subject": "minecraft:villager.curedDiscount",
+       "category": "approximated",
+       "reasonId": "creatures.villager.trades",
+       "consequence": "functional"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Le marchand ambulant Bedrock est ancre a un point (composant `minecraft:home`, rayon 16). Java 1.20.4 n'a aucun champ equivalent : sa destination `WanderTarget` est un but de deplacement, pas un ancrage. L'ancrage est donc perdu ; le marchand se deplacera librement cote Java.",
+       "family": "creatures",
+       "subject": "minecraft:wandering_trader.HomePos",
+       "category": "dropped",
+       "reasonId": "dropped.entity",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 1,
+       "detail": "`serverChunkTickRange` = 4 (défaut 6) : rayon de chunks simulés (fermes, pousses, mobs) — côté Java c'est la distance de simulation, un réglage du client/serveur et non du monde. Le réglage ne peut pas être posé dans un monde Java ; il est conservé hors-jeu et revient à l'aller-retour.",
+       "family": "world",
+       "subject": "réglage Bedrock serverChunkTickRange",
+       "category": "archived",
+       "reasonId": "world.setting:BEDROCK_SETTING",
+       "consequence": "minor",
+       "subjectCode": "BEDROCK_SETTING",
+       "subjectParams": {
+        "n": "serverChunkTickRange"
+       }
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 4,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "dropped": 30,
+      "archived": 1,
+      "approximated": 4
+     },
+     "byConsequence": {
+      "minor": 1,
+      "unknown": 1,
+      "functional": 33
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 68820,
+      "etats": 0,
+      "subst": 0,
+      "retires": 0,
+      "sections": 67
+     },
+     "ent": {
+      "d": 68,
+      "s": 68,
+      "aD": 6,
+      "aS": 7,
+      "cD": 52,
+      "cS": 52,
+      "mD": 6,
+      "mS": 6,
+      "mX": 0,
+      "nD": 1,
+      "nS": 1,
+      "tX": 0,
+      "mOk": 6,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 17,
+      "iP": 0,
+      "iR": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 2,
+      "pD": 2,
+      "pS": 2,
+      "uA": 0,
+      "uD": 17,
+      "uP": 0,
+      "uS": 17,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 2,
+      "eC": 34,
+      "eD": 34,
+      "eP": 0,
+      "eS": 34,
+      "iA": 0,
+      "iC": 1501,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 3,
+      "nP": 0,
+      "nS": 3,
+      "nv": 0,
+      "pD": 85,
+      "pS": 85,
+      "uA": 0,
+      "uD": 1635,
+      "uP": 0,
+      "uS": 1635,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 197,
+      "enP": 0,
+      "enS": 197,
+      "iNC": 134,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 2
+    },
+    "commandObservations": 0
+   },
+   "players": {
+    "total": 2,
+    "linked": 0,
+    "entries": [
+     {
+      "label": "Joueur principal",
+      "isHost": true,
+      "linked": false,
+      "recovery": null,
+      "sourceId": "~local_player",
+      "targetId": "f5a1c0de-0000-4000-8000-000000000001",
+      "itemsCopied": null,
+      "profilePath": "playerdata/f5a1c0de-0000-4000-8000-000000000001.dat",
+      "linkRequested": false,
+      "recoveryError": null,
+      "previousRecovery": null,
+      "profilePreserved": true,
+      "uiItemsRecovered": 0,
+      "divergentHostCopy": false,
+      "preservationError": null,
+      "preservationState": "current",
+      "staleFallbackPath": null,
+      "directlyAccessible": true,
+      "uiOverflowLocation": null,
+      "previousRecoveryCopy": false,
+      "recoverySkippedReason": null,
+      "staleFallbackRestored": false,
+      "inventoryRecoveryRequested": false
+     },
+     {
+      "label": "Joueur 2",
+      "isHost": false,
+      "linked": false,
+      "recovery": {
+       "x": -2,
+       "y": -60,
+       "z": -2,
+       "dimension": "overworld"
+      },
+      "sourceId": "3209b036-5efa-4fe0-b7d9-72d4ddf2f00a",
+      "targetId": "3209b036-5efa-4fe0-b7d9-72d4ddf2f00a",
+      "itemsCopied": 35,
+      "profilePath": "playerdata/3209b036-5efa-4fe0-b7d9-72d4ddf2f00a.dat",
+      "linkRequested": false,
+      "recoveryError": null,
+      "previousRecovery": null,
+      "profilePreserved": true,
+      "uiItemsRecovered": 0,
+      "divergentHostCopy": false,
+      "preservationError": null,
+      "preservationState": "current",
+      "staleFallbackPath": null,
+      "directlyAccessible": false,
+      "uiOverflowLocation": null,
+      "previousRecoveryCopy": false,
+      "recoverySkippedReason": null,
+      "staleFallbackRestored": false,
+      "inventoryRecoveryRequested": true
+     }
+    ],
+    "unlinked": 2,
+    "direction": "bedrock_to_java",
+    "registryFile": "worldswitch_player_recovery.json",
+    "accountLinking": null
+   },
+   "fidelity": {
+    "total": 35,
+    "impacts": [
+     {
+      "en": "Dropped — entity `minecraft:villager.lockedTrades` (×29)",
+      "fr": "Supprimé — entité `minecraft:villager.lockedTrades` (×29)",
+      "category": "dropped"
+     },
+     {
+      "en": "Approximated — entity `minecraft:villager.curedDiscount` (×4)",
+      "fr": "Approximé — entité `minecraft:villager.curedDiscount` (×4)",
+      "category": "approximated"
+     },
+     {
+      "en": "Dropped — entity `minecraft:wandering_trader.HomePos`",
+      "fr": "Supprimé — entité `minecraft:wandering_trader.HomePos`",
+      "category": "dropped"
+     },
+     {
+      "en": "Archived — world data `Bedrock setting serverChunkTickRange`",
+      "fr": "Archivé — donnée de monde `réglage Bedrock serverChunkTickRange`",
+      "category": "archived"
+     }
+    ],
+    "detailed": 4,
+    "families": 4,
+    "truncated": 0,
+    "byCategory": {
+     "dropped": 30,
+     "archived": 1,
+     "approximated": 4
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:36:35.618Z",
+    "bytes": 307353,
+    "engine": "2.8.0",
+    "sha256": "5a684484fc5d4a5d50b8d8ad142c254774f7f280fd07b23b5ca4606769b8fcf0",
+    "attempt": "1-w-98fec0d11566-1-80a8c2bd-806e-4ba1-93fa-88842980829e",
+    "reportSha256": "8b644085e1989304d3dc33dff9dd8d3242776a2a9555a8173b0691ffbcf6de12",
+    "structuresSha256": "e9298b0efed6d40808d4856d931eaf776e47385997127416d43540a340c7954a",
+    "constituantsSha256": "3266305140e7c5b71b80968676ef6d2510447ec829ddbc422ff20f06a441369d"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "btj",
+    "état": "complet",
+    "terrain": "cible",
+    "familles": [],
+    "villages": {
+     "registres": 1
+    }
+   },
+   "sortiePubliee": {
+    "etag": "\"1c8690f0a3b827557ee101c02e379f72\"",
+    "bytes": 307353,
+    "lastModified": "2026-12-21T15:36:35.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 51,
+  "analysis_ms": 546,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "bedrock",
+    "seed": "-8917924297474483880",
+    "lastPlayed": "1789058324",
+    "time": "194575",
+    "dataVersion": 10,
+    "chunks": 67,
+    "regions": {
+     "overworld": {
+      "0,0": "LwAAAA8AAAAPAAAAEwAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAADAAAADwAAAAcAAAA/AAAADwAAAB8AAAA=",
+      "-1,0": "AAAA8AAAAOAAAADgAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAMAAAADgAAAA4AAAAPA="
+     }
+    },
+    "secondes": []
+   },
+   "detectedType": "Bedrock",
+   "version": "Bedrock 1.26.45",
+   "sizeBytes": 159654,
+   "sizeFormatted": "156 Ko",
+   "uncompressedBytes": 170501,
+   "chunkCount": 3,
+   "levelName": "Benchmarck manuel v1",
+   "valid": true,
+   "gameMode": "survival",
+   "difficulty": "easy",
+   "spawn": "0, auto, 0",
+   "worldAgeTicks": 132332,
+   "worldRootPrefix": "",
+   "worldCount": 1,
+   "extractBytes": 170501,
+   "players": [
+    {
+     "sourceId": "~local_player",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "xuid": null,
+     "msaId": null,
+     "identifiers": [],
+     "profile": {
+      "items": 34,
+      "armor": 4,
+      "ender": 9,
+      "xpLevel": 18,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 14.2,
+       "hpMax": 20,
+       "food": 14,
+       "sat": 0,
+       "mode": "survival"
+      },
+      "xpProgress": 0.135,
+      "slots": {
+       "inventory": [
+        {
+         "s": 0,
+         "id": "netherite_sword",
+         "n": 1,
+         "c": "Épée en Netherite renommée",
+         "e": [
+          [
+           14,
+           2
+          ],
+          [
+           17,
+           1
+          ],
+          [
+           10,
+           5
+          ],
+          [
+           13,
+           2
+          ],
+          [
+           12,
+           2
+          ],
+          [
+           26,
+           1
+          ]
+         ],
+         "k": 1
+        },
+        {
+         "s": 2,
+         "id": "bed",
+         "n": 1,
+         "d": 4
+        },
+        {
+         "s": 3,
+         "id": "splash_potion",
+         "n": 1,
+         "d": 6
+        },
+        {
+         "s": 5,
+         "id": "splash_potion",
+         "n": 1,
+         "d": 37
+        },
+        {
+         "s": 6,
+         "id": "light_blue_dye",
+         "n": 1
+        },
+        {
+         "s": 8,
+         "id": "glass",
+         "n": 64
+        },
+        {
+         "s": 9,
+         "id": "netherite_sword",
+         "n": 1
+        },
+        {
+         "s": 10,
+         "id": "villager_spawn_egg",
+         "n": 1
+        },
+        {
+         "s": 11,
+         "id": "stone_brick_slab",
+         "n": 1
+        },
+        {
+         "s": 12,
+         "id": "coal",
+         "n": 21
+        },
+        {
+         "s": 13,
+         "id": "smoker",
+         "n": 1
+        },
+        {
+         "s": 14,
+         "id": "lead",
+         "n": 3
+        },
+        {
+         "s": 15,
+         "id": "totem_of_undying",
+         "n": 1
+        },
+        {
+         "s": 16,
+         "id": "web",
+         "n": 64
+        },
+        {
+         "s": 17,
+         "id": "sugar",
+         "n": 64
+        },
+        {
+         "s": 18,
+         "id": "arrow",
+         "n": 64,
+         "d": 7
+        },
+        {
+         "s": 19,
+         "id": "oak_log",
+         "n": 64
+        },
+        {
+         "s": 20,
+         "id": "frog_spawn",
+         "n": 4
+        },
+        {
+         "s": 21,
+         "id": "wheat_seeds",
+         "n": 1
+        },
+        {
+         "s": 22,
+         "id": "bookshelf",
+         "n": 1
+        },
+        {
+         "s": 23,
+         "id": "oak_fence",
+         "n": 1
+        },
+        {
+         "s": 24,
+         "id": "composter",
+         "n": 1
+        },
+        {
+         "s": 25,
+         "id": "splash_potion",
+         "n": 1,
+         "d": 35
+        },
+        {
+         "s": 26,
+         "id": "bed",
+         "n": 1,
+         "d": 4
+        },
+        {
+         "s": 27,
+         "id": "iron_ingot",
+         "n": 64
+        },
+        {
+         "s": 28,
+         "id": "villager_spawn_egg",
+         "n": 1
+        },
+        {
+         "s": 29,
+         "id": "iron_ingot",
+         "n": 15
+        },
+        {
+         "s": 30,
+         "id": "enchanting_table",
+         "n": 1
+        },
+        {
+         "s": 31,
+         "id": "elytra",
+         "n": 1
+        },
+        {
+         "s": 32,
+         "id": "slime_ball",
+         "n": 1
+        },
+        {
+         "s": 33,
+         "id": "zombie_spawn_egg",
+         "n": 1
+        },
+        {
+         "s": 34,
+         "id": "grindstone",
+         "n": 1
+        },
+        {
+         "s": 35,
+         "id": "happy_ghast_spawn_egg",
+         "n": 1
+        }
+       ],
+       "armor": [
+        {
+         "s": 0,
+         "id": "diamond_helmet",
+         "n": 1,
+         "e": [
+          [
+           0,
+           1
+          ],
+          [
+           6,
+           2
+          ],
+          [
+           5,
+           3
+          ],
+          [
+           8,
+           1
+          ]
+         ],
+         "t": [
+          "wayfinder",
+          "gold"
+         ],
+         "k": 20
+        },
+        {
+         "s": 1,
+         "id": "iron_chestplate",
+         "n": 1,
+         "e": [
+          [
+           3,
+           2
+          ],
+          [
+           27,
+           1
+          ]
+         ],
+         "t": [
+          "rib",
+          "redstone"
+         ],
+         "k": 7
+        },
+        {
+         "s": 2,
+         "id": "copper_leggings",
+         "n": 1,
+         "e": [
+          [
+           1,
+           2
+          ],
+          [
+           17,
+           3
+          ]
+         ],
+         "t": [
+          "silence",
+          "diamond"
+         ],
+         "k": 5
+        },
+        {
+         "s": 3,
+         "id": "leather_boots",
+         "n": 1,
+         "e": [
+          [
+           2,
+           4
+          ],
+          [
+           36,
+           3
+          ],
+          [
+           25,
+           2
+          ],
+          [
+           17,
+           2
+          ],
+          [
+           26,
+           1
+          ]
+         ],
+         "t": [
+          "vex",
+          "quartz"
+         ],
+         "k": 5
+        }
+       ],
+       "offhand": [
+        {
+         "s": 0,
+         "id": "filled_map",
+         "n": 1
+        }
+       ],
+       "ender": [
+        {
+         "s": 0,
+         "id": "bamboo_hanging_sign",
+         "n": 16
+        },
+        {
+         "s": 1,
+         "id": "jukebox",
+         "n": 5
+        },
+        {
+         "s": 2,
+         "id": "ender_eye",
+         "n": 1
+        },
+        {
+         "s": 3,
+         "id": "amethyst_shard",
+         "n": 9
+        },
+        {
+         "s": 4,
+         "id": "oak_hanging_sign",
+         "n": 5
+        },
+        {
+         "s": 5,
+         "id": "end_rod",
+         "n": 32
+        },
+        {
+         "s": 6,
+         "id": "end_bricks",
+         "n": 64
+        },
+        {
+         "s": 7,
+         "id": "dispenser",
+         "n": 64
+        },
+        {
+         "s": 24,
+         "id": "oak_hanging_sign",
+         "n": 1
+        }
+       ]
+      },
+      "pos": [
+       0,
+       -58,
+       -6
+      ],
+      "nameHints": [],
+      "empty": false
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    },
+    {
+     "sourceId": "3209b036-5efa-4fe0-b7d9-72d4ddf2f00a",
+     "isHost": false,
+     "sourceLabel": "Joueur 2",
+     "labelSource": "index",
+     "displayIndex": 2,
+     "xuid": null,
+     "msaId": "5c4d40ee-3fe9-3a4c-9572-0c18ee8b6445",
+     "identifiers": [
+      {
+       "kind": "msa",
+       "value": "5c4d40ee-3fe9-3a4c-9572-0c18ee8b6445"
+      }
+     ],
+     "profile": {
+      "items": 31,
+      "armor": 4,
+      "ender": 0,
+      "xpLevel": 0,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 0,
+       "mode": "survival"
+      },
+      "slots": {
+       "inventory": [
+        {
+         "s": 0,
+         "id": "netherite_sword",
+         "n": 1,
+         "c": "The Destroyer",
+         "e": [
+          [
+           17,
+           3
+          ],
+          [
+           9,
+           4
+          ],
+          [
+           13,
+           2
+          ],
+          [
+           26,
+           1
+          ]
+         ]
+        },
+        {
+         "s": 1,
+         "id": "totem_of_undying",
+         "n": 1
+        },
+        {
+         "s": 2,
+         "id": "splash_potion",
+         "n": 1,
+         "d": 13
+        },
+        {
+         "s": 3,
+         "id": "splash_potion",
+         "n": 1,
+         "d": 16
+        },
+        {
+         "s": 4,
+         "id": "splash_potion",
+         "n": 1,
+         "d": 33
+        },
+        {
+         "s": 5,
+         "id": "crossbow",
+         "n": 1,
+         "e": [
+          [
+           35,
+           3
+          ],
+          [
+           33,
+           1
+          ]
+         ],
+         "k": 3
+        },
+        {
+         "s": 6,
+         "id": "filled_map",
+         "n": 1
+        },
+        {
+         "s": 7,
+         "id": "purple_bundle",
+         "n": 1
+        },
+        {
+         "s": 8,
+         "id": "elytra",
+         "n": 1,
+         "e": [
+          [
+           17,
+           3
+          ]
+         ]
+        },
+        {
+         "s": 10,
+         "id": "leather",
+         "n": 2
+        },
+        {
+         "s": 11,
+         "id": "obsidian",
+         "n": 64
+        },
+        {
+         "s": 12,
+         "id": "birch_door",
+         "n": 32
+        },
+        {
+         "s": 13,
+         "id": "crafter",
+         "n": 64
+        },
+        {
+         "s": 14,
+         "id": "splash_potion",
+         "n": 1,
+         "d": 16
+        },
+        {
+         "s": 15,
+         "id": "enchanted_book",
+         "n": 1,
+         "e": [
+          [
+           17,
+           3
+          ]
+         ]
+        },
+        {
+         "s": 16,
+         "id": "enchanted_book",
+         "n": 1,
+         "e": [
+          [
+           17,
+           3
+          ]
+         ]
+        },
+        {
+         "s": 18,
+         "id": "lapis_lazuli",
+         "n": 62
+        },
+        {
+         "s": 19,
+         "id": "silence_armor_trim_smithing_template",
+         "n": 60
+        },
+        {
+         "s": 20,
+         "id": "arrow",
+         "n": 64,
+         "d": 42
+        },
+        {
+         "s": 21,
+         "id": "redstone",
+         "n": 62
+        },
+        {
+         "s": 22,
+         "id": "birch_door",
+         "n": 8
+        },
+        {
+         "s": 23,
+         "id": "fishing_rod",
+         "n": 1
+        },
+        {
+         "s": 24,
+         "id": "smithing_table",
+         "n": 64
+        },
+        {
+         "s": 26,
+         "id": "diamond",
+         "n": 63
+        },
+        {
+         "s": 27,
+         "id": "grass_block",
+         "n": 64
+        },
+        {
+         "s": 28,
+         "id": "beacon",
+         "n": 64
+        },
+        {
+         "s": 32,
+         "id": "emerald_block",
+         "n": 64
+        },
+        {
+         "s": 33,
+         "id": "anvil",
+         "n": 64
+        },
+        {
+         "s": 34,
+         "id": "red_dye",
+         "n": 64
+        },
+        {
+         "s": 35,
+         "id": "blue_dye",
+         "n": 64
+        }
+       ],
+       "armor": [
+        {
+         "s": 0,
+         "id": "golden_helmet",
+         "n": 1,
+         "e": [
+          [
+           17,
+           3
+          ]
+         ],
+         "t": [
+          "silence",
+          "lapis"
+         ]
+        },
+        {
+         "s": 1,
+         "id": "netherite_chestplate",
+         "n": 1,
+         "e": [
+          [
+           17,
+           3
+          ]
+         ],
+         "t": [
+          "silence",
+          "redstone"
+         ]
+        },
+        {
+         "s": 2,
+         "id": "copper_leggings",
+         "n": 1,
+         "e": [
+          [
+           17,
+           3
+          ]
+         ],
+         "t": [
+          "silence",
+          "lapis"
+         ]
+        },
+        {
+         "s": 3,
+         "id": "chainmail_boots",
+         "n": 1,
+         "e": [
+          [
+           17,
+           3
+          ]
+         ],
+         "t": [
+          "silence",
+          "redstone"
+         ]
+        }
+       ],
+       "offhand": [
+        {
+         "s": 0,
+         "id": "shield",
+         "n": 1,
+         "c": "The Protector",
+         "e": [
+          [
+           17,
+           3
+          ],
+          [
+           26,
+           1
+          ]
+         ]
+        }
+       ],
+       "ender": []
+      },
+      "pos": [
+       8,
+       -58,
+       -6
+      ],
+      "nameHints": [],
+      "empty": false
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "curedVillagers": 4
+  },
+  "queue_to_done_ms": 3342,
+  "wall_s_worker_start_to_terminal": 3.096,
+  "converter": {
+   "memory_peak_bytes": 283561984,
+   "cpu_usec": 3097562,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 0
+  },
+  "worker": {
+   "memory_peak_bytes": 57290752,
+   "cpu_usec": 824508,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

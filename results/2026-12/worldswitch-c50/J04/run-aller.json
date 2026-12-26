@@ -1,0 +1,1507 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "J04_aller",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "java_to_bedrock",
+ "source": {
+  "ref": "source",
+  "file": "MCCB_J04_JAVA_26.3.zip",
+  "sha256": "f54747ba3cc679e0f142d74a286e226e9d80932f15d8b3ee3df3a468ec90ba22",
+  "bytes": 11467325
+ },
+ "options": {
+  "targetVersion": "1.26.70",
+  "recoverUnlinked": true,
+  "locale": "en"
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:38:47.409Z",
+ "finished_at": "2026-12-26T17:39:10.941Z",
+ "duration_ms": 23532,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.mcworld",
+  "sha256": "6c0508223541e2decce1f5d56d328f56333860cda1b9d27c5a68e096d2acffeb",
+  "bytes": 18635784,
+  "engine_filename": "J04_bedrock.mcworld"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 1889148928,
+  "worker_memory_bytes": 69992448
+ },
+ "lab": {
+  "job_id": "70906598-512c-484f-842c-75b94372ff5a",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 1471626,
+    "types": {
+     "b": {
+      "dirt": 4,
+      "fire": 15,
+      "lava": 154258,
+      "chest": 1,
+      "magma": 875,
+      "stone": 459,
+      "barrel": 564,
+      "basalt": 780,
+      "gravel": 3885,
+      "bedrock": 75749,
+      "obsidian": 40501,
+      "red_wool": 4,
+      "end_stone": 359795,
+      "glowstone": 68,
+      "iron_bars": 146,
+      "soul_fire": 34,
+      "soul_sand": 68436,
+      "soul_soil": 70906,
+      "blackstone": 4597,
+      "gold_block": 91,
+      "netherrack": 595900,
+      "quartz_ore": 4028,
+      "lapis_block": 1,
+      "shroomlight": 12,
+      "copper_block": 2,
+      "crimson_stem": 162,
+      "red_concrete": 470,
+      "smooth_stone": 80874,
+      "stone_button": 986,
+      "command_block": 978,
+      "crimson_roots": 148,
+      "diamond_block": 4,
+      "emerald_block": 4,
+      "standing_sign": 472,
+      "weeping_vines": 188,
+      "ancient_debris": 41,
+      "crimson_fungus": 24,
+      "crimson_nylium": 940,
+      "exposed_copper": 2,
+      "nether_gold_ore": 1273,
+      "nether_wart_block": 558,
+      "chain_command_block": 3382,
+      "repeating_command_block": 9
+     },
+     "e": {
+      "pig": 7,
+      "piglin": 1,
+      "chicken": 2,
+      "oak_boat": 1,
+      "armor_stand": 302,
+      "end_crystal": 10
+     },
+     "o": {
+      "paper": 1,
+      "stone": 312,
+      "diamond": 6,
+      "emerald": 11,
+      "gold_ingot": 4,
+      "iron_ingot": 2,
+      "written_book": 470
+     }
+    },
+    "cadres": 302,
+    "cartes": 0,
+    "objets": 0,
+    "coffres": 565,
+    "machines": 0,
+    "panneaux": 472,
+    "bannieres": 0,
+    "commandes": 4369,
+    "creatures": 10,
+    "vehicules": 1,
+    "villageois": 0,
+    "apprivoises": 0,
+    "autresBlocs": 0,
+    "objetsEnder": 0,
+    "objetsEntites": 0,
+    "objetsJoueurs": 0,
+    "objetsConteneurs": 806
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "java": "written"
+    },
+    "coverage": {
+     "cartes": 0,
+     "profils": 1,
+     "entities": 323,
+     "sections": 2372,
+     "conteneurs": 5406,
+     "blockEntities": 5406,
+     "objetsEntites": 323
+    },
+    "fidelity": {
+     "total": 7711,
+     "entries": [
+      {
+       "kind": "item_component",
+       "unit": "item_property",
+       "count": 2,
+       "detail": "J→B : aucun identifiant connu dans la cible (minecraft:armor_stand active_effects)",
+       "family": "items",
+       "subject": "effet minecraft:glowing",
+       "category": "dropped",
+       "reasonId": "items.effect:EFFECT_UNKNOWN",
+       "consequence": "functional",
+       "subjectCode": "EFFECT_UNKNOWN",
+       "subjectParams": {
+        "n": "minecraft:glowing"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "1 pending /schedule event(s) will not run in Bedrock (scheduled datapack functions are not converted; kept for a return to Java)",
+       "family": "commands",
+       "subject": "/schedule en attente",
+       "category": "dropped",
+       "reasonId": "commands.pack.functions:PACK_FUNCTIONS_NOT_CONVERTED",
+       "consequence": "functional",
+       "subjectCode": "PACK_FUNCTIONS_NOT_CONVERTED",
+       "subjectParams": {
+        "n": 1
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "6670 datapack function file(s) (MCCB_J04_R41.zip) will not run in Bedrock: datapacks are not converted (they are kept for a return to Java). Tick/load functions and every command they ran stop working; command blocks calling them are reported one by one",
+       "family": "commands",
+       "subject": "fonctions de datapack",
+       "category": "dropped",
+       "reasonId": "commands.pack.functions:PACK_FUNCTIONS_NOT_CONVERTED",
+       "consequence": "functional",
+       "subjectCode": "PACK_FUNCTIONS_NOT_CONVERTED",
+       "subjectParams": {
+        "n": 6670
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 3,
+       "detail": "Le monde Java désactive la génération des structures (`generate_structures`). Bedrock n'a pas ce réglage : les chunks générés APRÈS la conversion pourront contenir villages, temples et autres structures. Les chunks déjà convertis, eux, ne changent pas.",
+       "family": "structures",
+       "subject": "génération des structures désactivée",
+       "category": "dropped",
+       "reasonId": "structures.generic:STRUCTURE_GEN_DISABLED",
+       "consequence": "unknown",
+       "subjectCode": "STRUCTURE_GEN_DISABLED"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "custom boss bars (/bossbar) have no Bedrock equivalent and are not shown in the converted world (kept for a return to Java)",
+       "family": "world",
+       "subject": "barres de boss",
+       "category": "dropped",
+       "reasonId": "dropped.world_data:BOSS_BARS_NOT_CONVERTED",
+       "consequence": "unknown",
+       "subjectCode": "BOSS_BARS_NOT_CONVERTED"
+      },
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 1,
+       "detail": "type connu, mais champ source jamais lu par la traduction",
+       "family": "report",
+       "subject": "minecraft:command_block.LastExecution",
+       "category": "dropped",
+       "reasonId": "probe.field_unread",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "item_component",
+       "unit": "item_property",
+       "count": 1,
+       "detail": "commande ou changement de page au clic : les livres Bedrock n’ont aucune action de clic",
+       "family": "items",
+       "subject": "minecraft:written_book (actions de clic)",
+       "category": "dropped",
+       "reasonId": "dropped.item_component",
+       "consequence": "unknown"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "2 objective(s) used a Java criterion other than \"dummy\"; Bedrock only supports \"dummy\", so the scores are kept but stop updating by themselves",
+       "family": "world",
+       "subject": "scoreboard : critère non « dummy »",
+       "category": "approximated",
+       "reasonId": "approximated.world_data:SCOREBOARD_NON_DUMMY",
+       "consequence": "unknown",
+       "subjectCode": "SCOREBOARD_NON_DUMMY"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "13 Java scoreboard team(s): Bedrock has no team concept. Membership is carried by the ws_team score (team selectors and team join/leave keep working); colors, prefixes/suffixes, friendly fire, collision and nametag rules are lost",
+       "family": "world",
+       "subject": "scoreboard : équipes",
+       "category": "dropped",
+       "reasonId": "dropped.world_data:SCOREBOARD_TEAMS",
+       "consequence": "unknown",
+       "subjectCode": "SCOREBOARD_TEAMS"
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "1 command storage file(s) (/data … storage) have no Bedrock equivalent: commands reading them were already reported (kept for a return to Java)",
+       "family": "world",
+       "subject": "stockage /data",
+       "category": "dropped",
+       "reasonId": "dropped.world_data:COMMAND_STORAGE_NOT_CONVERTED",
+       "consequence": "unknown",
+       "subjectCode": "COMMAND_STORAGE_NOT_CONVERTED",
+       "subjectParams": {
+        "n": 1
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "chunk",
+       "count": 7378,
+       "detail": "chunk en cours de génération côté Java (`minecraft:structure_starts`) : laissé à la génération de Bedrock",
+       "family": "terrain",
+       "subject": "chunks Java non terminés",
+       "category": "normalized",
+       "reasonId": "terrain.unfinished_chunks:CHUNK_UNDECORATED",
+       "variants": [
+        "chunk en cours de génération côté Java (`minecraft:biomes`) : laissé à la génération de Bedrock",
+        "chunk en cours de génération côté Java (`minecraft:terrain`) : laissé à la génération de Bedrock"
+       ],
+       "consequence": "minor",
+       "subjectCode": "CHUNK_UNDECORATED",
+       "subjectParams": {}
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 290,
+       "detail": "Champs Java sans equivalent Bedrock (NoGravity) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:armor_stand : NoGravity",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:armor_stand : NoGravity"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "chunk",
+       "count": 5,
+       "detail": "1 entité(s) attendaient la fin de la génération du chunk (-1,-3, `minecraft:initialize_light`) : Java ne les fait naître qu'au passage en `minecraft:full`. Bedrock n'a pas cet état d'attente — elles sont créées tout de suite, donc présentes plus tôt que dans le monde d'origine.",
+       "family": "terrain",
+       "subject": "entités d’un chunk non terminé",
+       "category": "approximated",
+       "reasonId": "terrain.unfinished_chunks:PROTOCHUNK_ENTITIES",
+       "variants": [
+        "1 entité(s) attendaient la fin de la génération du chunk (-3,-2, `minecraft:initialize_light`) : Java ne les fait naître qu'au passage en `minecraft:full`. Bedrock n'a pas cet état d'attente — elles sont créées tout de suite, donc présentes plus tôt que dans le monde d'origine.",
+        "1 entité(s) attendaient la fin de la génération du chunk (-3,-1, `minecraft:initialize_light`) : Java ne les fait naître qu'au passage en `minecraft:full`. Bedrock n'a pas cet état d'attente — elles sont créées tout de suite, donc présentes plus tôt que dans le monde d'origine.",
+        "1 entité(s) attendaient la fin de la génération du chunk (-3,1, `minecraft:initialize_light`) : Java ne les fait naître qu'au passage en `minecraft:full`. Bedrock n'a pas cet état d'attente — elles sont créées tout de suite, donc présentes plus tôt que dans le monde d'origine."
+       ],
+       "consequence": "minor",
+       "subjectCode": "PROTOCHUNK_ENTITIES",
+       "subjectParams": {}
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 5,
+       "detail": "Champs Java sans equivalent Bedrock (NoAI) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:pig : NoAI",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:pig : NoAI"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Java 26.x tient une horloge PAR DIMENSION et celle de minecraft:the_end diffère de l'Overworld. Bedrock 26.x a aussi des horloges nommées (`WorldClocks`), que WorldSwitch ne reprend pas encore : c'est l'heure de l'Overworld qui est reprise.",
+       "family": "world",
+       "subject": "horloge propre à une dimension",
+       "category": "dropped",
+       "reasonId": "world.setting:DIMENSION_CLOCK_OWN",
+       "consequence": "minor",
+       "subjectCode": "DIMENSION_CLOCK_OWN"
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Le monde Java force le beau temps encore 42490 tick(s) (`clearWeatherTime`). Bedrock n'a pas ce minuteur : la période est reportée sur ses minuteurs de pluie et d'orage, le temps reste clair aussi longtemps.",
+       "family": "world",
+       "subject": "minuteur de beau temps",
+       "category": "normalized",
+       "reasonId": "world.setting:CLEAR_WEATHER_TIMER",
+       "consequence": "minor",
+       "subjectCode": "CLEAR_WEATHER_TIMER"
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Java flat world generation options with no place in Bedrock's flat world settings: decorations. Chunks generated after the conversion follow Bedrock's flat generation instead; existing terrain and structures are unchanged.",
+       "family": "world",
+       "subject": "monde plat : options de génération",
+       "category": "dropped",
+       "reasonId": "world.setting:FLAT_GEN_OPTIONS",
+       "consequence": "minor",
+       "subjectCode": "FLAT_GEN_OPTIONS",
+       "subjectParams": {
+        "n": "decorations"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "setting",
+       "count": 3,
+       "detail": "Java garde l'état du PROCHAIN marchand ambulant (prochain passage dans 7200 tick(s)). Bedrock a sa propre planification (clé `schedulerWT`), que WorldSwitch ne reprend pas encore : le compteur repart de zéro. Un marchand DÉJÀ dans le monde, lui, est bien converti.",
+       "family": "world",
+       "subject": "planification du marchand ambulant",
+       "category": "dropped",
+       "reasonId": "world.setting:WANDERING_TRADER_SCHEDULE",
+       "consequence": "minor",
+       "subjectCode": "WANDERING_TRADER_SCHEDULE"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 2,
+       "detail": "Champs Java sans equivalent Bedrock (EggLayTime) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:chicken : EggLayTime",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:chicken : EggLayTime"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 2,
+       "detail": "Champs Java sans equivalent Bedrock (NoAI) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:chicken : NoAI",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:chicken : NoAI"
+       }
+      },
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "minecraft:the_void → deep_dark (387791 fois, vide : biome sans apparition naturelle de Bedrock (choix qualifié du 06/12)). Le plus proche parent est posé plutôt qu'un identifiant que Bedrock refuserait de charger. Le terrain et les constructions sont intacts ; la couleur de l'herbe et de l'eau, la …",
+       "family": "terrain",
+       "subject": "biomes Java remplacés",
+       "category": "approximated",
+       "reasonId": "terrain.biome:BIOMES_JAVA_REPLACED",
+       "consequence": "minor",
+       "subjectCode": "BIOMES_JAVA_REPLACED"
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Champs Java sans equivalent Bedrock (NoAI, Silent) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:pig : NoAI, Silent",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:pig : NoAI, Silent"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "Champs Java sans equivalent Bedrock (CanPickUpLoot) : conserves pour un retour IMMEDIAT vers Java seulement. Le moteur Bedrock les SUPPRIME des qu'il recharge l'entite, et le comportement correspondant n'existe pas sous Bedrock.",
+       "family": "creatures",
+       "subject": "minecraft:piglin : CanPickUpLoot",
+       "category": "archived",
+       "reasonId": "archived.entity:ENTITY_FIELDS_ARCHIVED",
+       "consequence": "minor",
+       "subjectCode": "ENTITY_FIELDS_ARCHIVED",
+       "subjectParams": {
+        "n": "minecraft:piglin : CanPickUpLoot"
+       }
+      },
+      {
+       "kind": "entity",
+       "unit": "entity",
+       "count": 1,
+       "detail": "groupes de composants reposés dans l’état natif par défaut : l’état exact de ce mob n’a pas été relevé",
+       "family": "creatures",
+       "subject": "minecraft:piglin.definitions",
+       "category": "normalized",
+       "reasonId": "technical.entity_definitions:ENTITY_DEFINITIONS_DEFAULT",
+       "consequence": "none_known",
+       "subjectCode": "ENTITY_DEFINITIONS_DEFAULT",
+       "subjectParams": {
+        "n": "minecraft:piglin"
+       }
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 24,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "dropped": 21,
+      "archived": 301,
+      "normalized": 7382,
+      "approximated": 7
+     },
+     "byConsequence": {
+      "minor": 7697,
+      "unknown": 9,
+      "functional": 4,
+      "none_known": 1
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 1471626,
+      "etats": 0,
+      "subst": 139,
+      "retires": 0,
+      "sections": 388728
+     },
+     "ent": {
+      "d": 323,
+      "s": 323,
+      "aD": 0,
+      "aS": 0,
+      "cD": 10,
+      "cS": 10,
+      "mD": 0,
+      "mS": 0,
+      "mX": 0,
+      "nD": 272,
+      "nS": 272,
+      "tX": 0,
+      "mOk": 0,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 495,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 336,
+      "iP": 0,
+      "iR": 0,
+      "nD": 1,
+      "nP": 0,
+      "nS": 1,
+      "nv": 0,
+      "pD": 526,
+      "pS": 526,
+      "uA": 0,
+      "uD": 806,
+      "uP": 0,
+      "uS": 806,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 470,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 0,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 0,
+      "pS": 0,
+      "uA": 0,
+      "uD": 0,
+      "uP": 0,
+      "uS": 0,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 0,
+      "enP": 0,
+      "enS": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [
+       [
+        "weeping_vines_plant>weeping_vines",
+        139
+       ]
+      ],
+      "omis": 0,
+      "types": 1
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 1
+    },
+    "commandObservations": 1578
+   },
+   "commands": {
+    "total": 1576,
+    "byKind": {
+     "semantic_loss": 147,
+     "unsupported_command": 606,
+     "approximate_translation": 823
+    },
+    "samples": [
+     {
+      "a": "experience set @p 7 levels",
+      "n": 2,
+      "p": "",
+      "s": "off"
+     },
+     {
+      "a": "effect give @e[tag=mccb_j04_290_target_pig,limit=1] minecraft:glowing 5 0 true",
+      "n": 1,
+      "p": "",
+      "s": "off"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_070_target,limit=1] j04070 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_070_target,c=1] j04070 7",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 519 64 53 {Tags:[\"mccb_j04_070_target\"],CustomName:{text:\"CMD-J-070\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 519 64 53 90 0 minecraft:entity_spawned \"CMD-J-070\"",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_071_target,limit=1] j04071 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_071_target,c=1] j04071 7",
+      "s": "approx"
+     },
+     {
+      "a": "execute if entity @e[type=!minecraft:pig,tag=mccb_j04_071_target,tag=!mccb_j04_absent,distance=1..10,limit=1] run setblock 542 64 54 minecraft:lime_wool",
+      "n": 1,
+      "p": "execute if entity @e[type=!minecraft:pig,tag=mccb_j04_071_target,tag=!mccb_j04_absent,rm=1,r=10,c=1] run setblock 542 64 54 minecraft:lime_wool",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 541 64 53 {Tags:[\"mccb_j04_071_target\"],CustomName:{text:\"CMD-J-071\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 541 64 53 90 0 minecraft:entity_spawned \"CMD-J-071\"",
+      "s": "approx"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_060_target,scores={j04060=5..9},limit=1] run setblock 564 64 34 minecraft:lime_wool",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_060_target,scores={j04060=5..9},c=1] run setblock 564 64 34 minecraft:lime_wool",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_072_target,limit=1] j04072 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_072_target,c=1] j04072 7",
+      "s": "approx"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_061_target,team=j04061,limit=1] run setblock 586 64 34 minecraft:lime_wool",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_061_target,scores={ws_team=1465223587},c=1] run setblock 586 64 34 minecraft:lime_wool",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 563 64 53 {Tags:[\"mccb_j04_072_target\"],CustomName:{text:\"CMD-J-072\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 563 64 53 90 0 minecraft:entity_spawned \"CMD-J-072\"",
+      "s": "approx"
+     },
+     {
+      "a": "execute as @a[distance=1..16] at @s run particle minecraft:happy_villager ~ ~2 ~ 0 0 0 0 2 force",
+      "n": 1,
+      "p": "execute as @a[rm=1,r=16] at @s run particle minecraft:villager_happy ~ ~2 ~",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_073_target,limit=1] j04073 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_073_target,c=1] j04073 7",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 585 64 53 {Tags:[\"mccb_j04_073_target\"],CustomName:{text:\"CMD-J-073\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 585 64 53 90 0 minecraft:entity_spawned \"CMD-J-073\"",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04105 /= #b j04105",
+      "n": 1,
+      "p": "scoreboard players operation #a j04105 /= #b j04105",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard objectives add xj04095 trigger",
+      "n": 1,
+      "p": "scoreboard objectives add xj04095 dummy",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04106 %= #b j04106",
+      "n": 1,
+      "p": "scoreboard players operation #a j04106 %= #b j04106",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard objectives add xj04096 minecraft.custom:minecraft.jump",
+      "n": 1,
+      "p": "scoreboard objectives add xj04096 dummy",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04107 = #b j04107",
+      "n": 1,
+      "p": "scoreboard players operation #a j04107 = #b j04107",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04108 < #b j04108",
+      "n": 1,
+      "p": "scoreboard players operation #a j04108 < #b j04108",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04109 > #b j04109",
+      "n": 1,
+      "p": "scoreboard players operation #a j04109 > #b j04109",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04110 >< #b j04110",
+      "n": 1,
+      "p": "scoreboard players operation #a j04110 >< #b j04110",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_081_target,limit=1] j04081 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_081_target,c=1] j04081 7",
+      "s": "approx"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_081_target,scores={j04081=5..9},limit=1] run setblock 520 64 74 minecraft:emerald_block",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_081_target,scores={j04081=5..9},c=1] run setblock 520 64 74 minecraft:emerald_block",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 519 64 73 {Tags:[\"mccb_j04_081_target\"],CustomName:{text:\"CMD-J-081\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 519 64 73 90 0 minecraft:entity_spawned \"CMD-J-081\"",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 541 64 73 {Tags:[\"mccb_j04_082_target\"],CustomName:{text:\"CMD-J-082\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 541 64 73 90 0 minecraft:entity_spawned \"CMD-J-082\"",
+      "s": "approx"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_082_target,team=j04082,limit=1] run setblock 542 64 74 minecraft:emerald_block",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_082_target,scores={ws_team=1581041220},c=1] run setblock 542 64 74 minecraft:emerald_block",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players get #a j04101",
+      "n": 1,
+      "p": "scoreboard players test #a j04101 * *",
+      "s": "approx"
+     },
+     {
+      "a": "team remove j04082",
+      "n": 1,
+      "p": "scoreboard players reset @e[scores={ws_team=1581041220}] ws_team",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04102 += #b j04102",
+      "n": 1,
+      "p": "scoreboard players operation #a j04102 += #b j04102",
+      "s": "approx"
+     },
+     {
+      "a": "team add j04082",
+      "n": 1,
+      "p": "scoreboard objectives add ws_team dummy",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04103 -= #b j04103",
+      "n": 1,
+      "p": "scoreboard players operation #a j04103 -= #b j04103",
+      "s": "approx"
+     },
+     {
+      "a": "team join j04082 @e[tag=mccb_j04_082_target,limit=1]",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_082_target,c=1] ws_team 1581041220",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players operation #a j04104 *= #b j04104",
+      "n": 1,
+      "p": "scoreboard players operation #a j04104 *= #b j04104",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 563 64 73 {Tags:[\"mccb_j04_083_target\"],CustomName:{text:\"CMD-J-083\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 563 64 73 90 0 minecraft:entity_spawned \"CMD-J-083\"",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_083_target,limit=1] j04083 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_083_target,c=1] j04083 7",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 585 64 73 {Tags:[\"mccb_j04_084_target\"],CustomName:{text:\"CMD-J-084\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 585 64 73 90 0 minecraft:entity_spawned \"CMD-J-084\"",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 519 64 393 {Tags:[\"mccb_j04_203_target\"],CustomName:{text:\"CMD-J-203\"},CustomNameVisible:1b}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand \"CMD-J-203\" 519 64 393",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_058_target,limit=1] j04058 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_058_target,c=1] j04058 7",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 519 64 33 {Tags:[\"mccb_j04_058_target\"],CustomName:{text:\"CMD-J-058\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 519 64 33 90 0 minecraft:entity_spawned \"CMD-J-058\"",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 541 64 393 {Tags:[\"mccb_j04_204_target\"],CustomName:{text:\"CMD-J-204\"},CustomNameVisible:1b}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand \"CMD-J-204\" 541 64 393",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 563 64 393 {Tags:[\"mccb_j04_205_target\"],CustomName:{text:\"CMD-J-205\"},CustomNameVisible:1b}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand \"CMD-J-205\" 563 64 393",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_285_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_285_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_285_target,limit=1] remove mccb_j04_285_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_285_target,c=1] remove mccb_j04_285_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 663 64 393 {Tags:[\"mccb_j04_285_target\"],CustomName:{text:\"CMD-J-285\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 663 64 393 90 0 minecraft:entity_spawned \"CMD-J-285\"",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_059_target,limit=1] j04059 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_059_target,c=1] j04059 7",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 541 64 33 {Tags:[\"mccb_j04_059_target\"],CustomName:{text:\"CMD-J-059\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 541 64 33 90 0 minecraft:entity_spawned \"CMD-J-059\"",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 685 64 393 {Tags:[\"mccb_j04_286_target\"],CustomName:{text:\"CMD-J-286\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 685 64 393 90 0 minecraft:entity_spawned \"CMD-J-286\"",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_286_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_286_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_286_target,limit=1] remove mccb_j04_286_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_286_target,c=1] remove mccb_j04_286_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 707 64 393 {Tags:[\"mccb_j04_287_target\"],CustomName:{text:\"CMD-J-287\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 707 64 393 90 0 minecraft:entity_spawned \"CMD-J-287\"",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_287_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_287_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_287_target,limit=1] remove mccb_j04_287_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_287_target,c=1] remove mccb_j04_287_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_288_target,limit=1] remove mccb_j04_288_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_288_target,c=1] remove mccb_j04_288_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 729 64 393 {Tags:[\"mccb_j04_288_target\"],CustomName:{text:\"CMD-J-288\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 729 64 393 90 0 minecraft:entity_spawned \"CMD-J-288\"",
+      "s": "approx"
+     },
+     {
+      "a": "scoreboard players set @e[tag=mccb_j04_060_target,limit=1] j04060 7",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_060_target,c=1] j04060 7",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 563 64 33 {Tags:[\"mccb_j04_060_target\"],CustomName:{text:\"CMD-J-060\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 563 64 33 90 0 minecraft:entity_spawned \"CMD-J-060\"",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_288_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_288_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 773 64 393 {Tags:[\"mccb_j04_289_target\"],CustomName:{text:\"CMD-J-289\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 773 64 393 90 0 minecraft:entity_spawned \"CMD-J-289\"",
+      "s": "approx"
+     },
+     {
+      "a": "team join j04061 @e[tag=mccb_j04_061_target,limit=1]",
+      "n": 1,
+      "p": "scoreboard players set @e[tag=mccb_j04_061_target,c=1] ws_team 1465223587",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 585 64 33 {Tags:[\"mccb_j04_061_target\"],CustomName:{text:\"CMD-J-061\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 585 64 33 90 0 minecraft:entity_spawned \"CMD-J-061\"",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_289_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_289_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "team add j04061",
+      "n": 1,
+      "p": "scoreboard objectives add ws_team dummy",
+      "s": "approx"
+     },
+     {
+      "a": "team remove j04061",
+      "n": 1,
+      "p": "scoreboard players reset @e[scores={ws_team=1465223587}] ws_team",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_289_target,limit=1] remove mccb_j04_289_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_289_target,c=1] remove mccb_j04_289_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "tp @e[tag=mccb_j04_290_target_pig,limit=1] 798 65 395",
+      "n": 1,
+      "p": "tp @e[tag=mccb_j04_290_target_pig,c=1] 798 65 395",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:pig 796 65 395 {Tags:[\"mccb_j04_290_target_pig\"]}",
+      "n": 1,
+      "p": "summon minecraft:pig 796 65 395",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_290_target,limit=1] remove mccb_j04_290_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_290_target,c=1] remove mccb_j04_290_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 795 64 393 {Tags:[\"mccb_j04_290_target\"],CustomName:{text:\"CMD-J-290\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 795 64 393 90 0 minecraft:entity_spawned \"CMD-J-290\"",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_290_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_290_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_291_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_291_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_291_target,limit=1] remove mccb_j04_291_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_291_target,c=1] remove mccb_j04_291_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 817 64 393 {Tags:[\"mccb_j04_291_target\"],CustomName:{text:\"CMD-J-291\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 817 64 393 90 0 minecraft:entity_spawned \"CMD-J-291\"",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_292_target,limit=1] remove mccb_j04_292_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_292_target,c=1] remove mccb_j04_292_target_chain",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 839 64 393 {Tags:[\"mccb_j04_292_target\"],CustomName:{text:\"CMD-J-292\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 839 64 393 90 0 minecraft:entity_spawned \"CMD-J-292\"",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_292_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_292_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "playsound minecraft:block.note_block.pling master @p ~ ~ ~ 1 1",
+      "n": 1,
+      "p": "playsound note.pling @p ~ ~ ~ 1 1",
+      "s": "approx"
+     },
+     {
+      "a": "summon minecraft:armor_stand 861 64 393 {Tags:[\"mccb_j04_293_target\"],CustomName:{text:\"CMD-J-293\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 861 64 393 90 0 minecraft:entity_spawned \"CMD-J-293\"",
+      "s": "approx"
+     },
+     {
+      "a": "effect clear @e[tag=mccb_j04_293_target,limit=1]",
+      "n": 1,
+      "p": "effect @e[tag=mccb_j04_293_target,c=1] clear",
+      "s": "approx"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_293_target,limit=1] remove mccb_j04_293_target_chain",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_293_target,c=1] remove mccb_j04_293_target_chain",
+      "s": "approx"
+     }
+    ],
+    "disabled": 753,
+    "instances": {
+     "total": 1529,
+     "inexact": 0,
+     "disabled": 753,
+     "approximated": 776
+    },
+    "reportFile": "worldswitch_command_report.json",
+    "samplesMore": 4288,
+    "approximated": 823
+   },
+   "fidelity": {
+    "total": 7711,
+    "impacts": [
+     {
+      "en": "Dropped — item property `effect minecraft:glowing` (×2)",
+      "fr": "Supprimé — propriété d’objet `effet minecraft:glowing` (×2)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `pack functions not converted (1)`",
+      "fr": "Supprimé — donnée de monde `fonctions de pack non converties (1)`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `pack functions not converted (6670)`",
+      "fr": "Supprimé — donnée de monde `fonctions de pack non converties (6670)`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `structure generation disabled` (×3)",
+      "fr": "Supprimé — donnée de monde `génération des structures désactivée` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `/bossbar boss bars with no Bedrock equivalent`",
+      "fr": "Supprimé — donnée de monde `barres de boss /bossbar sans équivalent Bedrock`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — item property `minecraft:written_book (actions de clic)`",
+      "fr": "Supprimé — propriété d’objet `minecraft:written_book (actions de clic)`",
+      "category": "dropped"
+     },
+     {
+      "en": "Approximated — world data `scoreboard: non-“dummy” criterion`",
+      "fr": "Approximé — donnée de monde `scoreboard : critère non « dummy »`",
+      "category": "approximated"
+     },
+     {
+      "en": "Dropped — world data `scoreboard: teams`",
+      "fr": "Supprimé — donnée de monde `scoreboard : équipes`",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `/data storage with no Bedrock equivalent (1 file(s))`",
+      "fr": "Supprimé — donnée de monde `stockage /data sans équivalent Bedrock (1 fichier(s))`",
+      "category": "dropped"
+     },
+     {
+      "en": "Approximated — entity `entities of an unfinished chunk` (×5)",
+      "fr": "Approximé — entité `entités d’un chunk non terminé` (×5)",
+      "category": "approximated"
+     },
+     {
+      "en": "Dropped — world data `per-dimension clock` (×3)",
+      "fr": "Supprimé — donnée de monde `horloge propre à une dimension` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `flat world: generation options with no equivalent (decorations)` (×3)",
+      "fr": "Supprimé — donnée de monde `monde plat : options de génération sans équivalent (decorations)` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Dropped — world data `wandering trader schedule` (×3)",
+      "fr": "Supprimé — donnée de monde `planification du marchand ambulant` (×3)",
+      "category": "dropped"
+     },
+     {
+      "en": "Approximated — world data `Java biomes replaced`",
+      "fr": "Approximé — donnée de monde `biomes Java remplacés`",
+      "category": "approximated"
+     },
+     {
+      "en": "Normalized — world data `unfinished Java chunks` (×7378)",
+      "fr": "Normalisé — donnée de monde `chunks Java non terminés` (×7378)",
+      "category": "normalized"
+     },
+     {
+      "en": "Normalized — world data `clear-weather timer` (×3)",
+      "fr": "Normalisé — donnée de monde `minuteur de beau temps` (×3)",
+      "category": "normalized"
+     },
+     {
+      "en": "Archived — entity `minecraft:armor_stand : NoGravity: fields with no equivalent` (×290)",
+      "fr": "Archivé — entité `minecraft:armor_stand : NoGravity : champs sans équivalent` (×290)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:pig : NoAI: fields with no equivalent` (×5)",
+      "fr": "Archivé — entité `minecraft:pig : NoAI : champs sans équivalent` (×5)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:chicken : EggLayTime: fields with no equivalent` (×2)",
+      "fr": "Archivé — entité `minecraft:chicken : EggLayTime : champs sans équivalent` (×2)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:chicken : NoAI: fields with no equivalent` (×2)",
+      "fr": "Archivé — entité `minecraft:chicken : NoAI : champs sans équivalent` (×2)",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:pig : NoAI, Silent: fields with no equivalent`",
+      "fr": "Archivé — entité `minecraft:pig : NoAI, Silent : champs sans équivalent`",
+      "category": "archived"
+     },
+     {
+      "en": "Archived — entity `minecraft:piglin : CanPickUpLoot: fields with no equivalent`",
+      "fr": "Archivé — entité `minecraft:piglin : CanPickUpLoot : champs sans équivalent`",
+      "category": "archived"
+     }
+    ],
+    "detailed": 24,
+    "families": 24,
+    "truncated": 0,
+    "byCategory": {
+     "dropped": 21,
+     "archived": 301,
+     "normalized": 7382,
+     "approximated": 7
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:37:55.248Z",
+    "bytes": 13638572,
+    "engine": "2.8.0",
+    "sha256": "ea22720ead767f5cfd7d069923d1a351dcafbf45b9af8c9ec8c1440cce1f86d8",
+    "attempt": "1-w-96b95431035e-1-f02d662a-1f4b-42da-af4a-7125a26204db",
+    "reportSha256": "a479fdbb2d8e34c54db6e7f164bf58c84ae5f90d19c8b8d90a9fc5269bbb6fe4",
+    "structuresSha256": "e2b3d419ee4c3d85ea7715c1b06a96b0a60b0ff05302d51ef59f5eae0dbbfc76",
+    "constituantsSha256": "ba93d859cb718d99d8fb545ef241128cb11f9365d6795e8421dfd9421b68374a"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "jtb",
+    "vide": true,
+    "état": "complet",
+    "familles": []
+   },
+   "sortiePubliee": {
+    "etag": "\"d919026fb2ad3d73e2564c8cd182b2b3-mpu\"",
+    "bytes": 13638572,
+    "lastModified": "2026-12-21T15:37:55.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 150,
+  "analysis_ms": 234,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "java",
+    "seed": "8840385028973226004",
+    "lastPlayed": "1793147927070",
+    "time": "17390",
+    "dataVersion": 5023,
+    "chunks": 23624,
+    "regions": {
+     "overworld": {
+      "-1,-1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////////////////////////////////////////////////////////////8=",
+      "-1,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,2": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,3": "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-2,-1": "AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8=",
+      "-2,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8=",
+      "-2,0": "AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8=",
+      "-2,1": "AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8=",
+      "-2,2": "AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA8P8AAPD/AADw/wAA4P8AAOD/AADg/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8=",
+      "-2,3": "AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAMD/AADA/wAAwP8AAID/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////////////////////////////////////////////////////////////////////8=",
+      "0,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,2": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,3": "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "1,-1": "////D////w////8P////D////w////8P////D////w////8P////D////w////8P////D////w////8f////P////z////8/////P////z////////////////////////////////////////////////////////////////8=",
+      "1,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8/AAD//wcA//8PAP//PwD///8P////D////w////8P////D////w////8P////D////w8=",
+      "1,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "1,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "1,2": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "1,3": "////////////////////////////////////////////////////////////////////f////w////8P////D////wP///8D////AP//fwD//z8A//8fAP//DwD//wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "2,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8D////A////wP///8D////A////wP///8D////A////wP///8D////A////wM=",
+      "2,0": "////A////wP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "2,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "2,2": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "2,3": "////////////////////f////wf///8A//8PAP//AQD/AQAAAwAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "3,0": "AAAAAAAAAAD/AQAA/wEAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAA=",
+      "3,1": "/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAA=",
+      "3,2": "/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAD/AwAA/wMAAP8DAAA=",
+      "3,3": "HwAAAA8AAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+     },
+     "nether": {
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8=",
+      "-1,0": "AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAA=",
+      "0,0": "/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+     },
+     "end": {
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8=",
+      "-1,0": "AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAPj/AAD4/wAA+P8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAA=",
+      "0,0": "/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAD/PwAA/z8AAP8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+     }
+    },
+    "secondes": [
+     1793146945,
+     1793147926,
+     1793146965,
+     1793146406,
+     1793147027,
+     1793146964,
+     1793147028,
+     1793146405,
+     1793147029,
+     1793147839,
+     1793146958,
+     1793147026,
+     1793147834,
+     1793147840,
+     1793147590,
+     1793147846,
+     1793147018,
+     1793147842,
+     1793147845,
+     1793147844,
+     1793147848,
+     1793147843,
+     1793147847,
+     1793147835,
+     1793146959,
+     1793147841,
+     1793147568,
+     1793147833,
+     1793147567,
+     1793147017,
+     1793147019,
+     1793147569,
+     1793146404,
+     1793147566,
+     1793147565,
+     1793147025,
+     1793147851,
+     1793147024,
+     1793147594,
+     1793146452,
+     1793146960,
+     1793147015,
+     1793147009,
+     1793147589,
+     1793146410,
+     1793147039,
+     1793147838,
+     1793147008,
+     1793147010,
+     1793147849,
+     1793146961,
+     1793147030,
+     1793147581,
+     1793146963,
+     1793147035,
+     1793146962,
+     1793146453,
+     1793147586,
+     1793147040,
+     1793147023,
+     1793147837,
+     1793147564,
+     1793147012,
+     1793147836
+    ]
+   },
+   "detectedType": "Java",
+   "version": "Java 26.3",
+   "sizeBytes": 11467325,
+   "sizeFormatted": "10.9 Mo",
+   "uncompressedBytes": 104469529,
+   "chunkCount": 23749,
+   "levelName": "J04",
+   "valid": true,
+   "gameMode": "creative",
+   "difficulty": "normal",
+   "spawn": "0, -60, 0",
+   "worldAgeTicks": 17390,
+   "worldRootPrefix": "J04",
+   "worldCount": 1,
+   "extractBytes": 104469529,
+   "players": [
+    {
+     "sourceId": "5bcbe855-323c-4f1e-a587-5f348834b848",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "identifiers": [],
+     "profile": {
+      "items": 0,
+      "armor": 0,
+      "ender": 0,
+      "xpLevel": 0,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 5,
+       "mode": "creative"
+      },
+      "slots": {
+       "inventory": [],
+       "armor": [],
+       "offhand": [],
+       "ender": []
+      },
+      "pos": [
+       955,
+       109,
+       771
+      ],
+      "nameHints": [],
+      "empty": true
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "playerLinkingSupported": true,
+   "terrainScan": {
+    "total": 23624,
+    "unreadable": 0,
+    "truncatedRegions": 0,
+    "complete": true
+   },
+   "terrainDimensions": {
+    "overworld": 22166,
+    "nether": 729,
+    "end": 729
+   }
+  },
+  "queue_to_done_ms": 13123,
+  "wall_s_worker_start_to_terminal": 14.41,
+  "converter": {
+   "memory_peak_bytes": 1889148928,
+   "cpu_usec": 34266303,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 159539927
+  },
+  "worker": {
+   "memory_peak_bytes": 69992448,
+   "cpu_usec": 1190569,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

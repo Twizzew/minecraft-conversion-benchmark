@@ -1,0 +1,26 @@
+# R124-FP12 à FP20 — preuves (jar 26.3 : java.lang.classfile, tools/reference/LireBytecode.java, JDK 25.0.5.1 du lanceur Minecraft), 20/12/2026.
+# Cas relevés par le réaudit de la notation R123 (05-rapports/REAUDIT-NOTATION-R123-2026-12-20.md, agent indépendant en lecture seule).
+# Sorties complètes : _work-banc-mutations/audit-r124/ (bytecode-*.txt extraits à nouveau pour cette preuve ; bc-*.txt, Cherche*.java : relevés du réaudit).
+#
+# FP-12 BaseSpawner (bc-basespawner.txt) : load lit `SpawnPotentials` ; liste ABSENTE → lambda$load$1 = WeightedList.of(nextSpawnData).
+#   delay : spawnPotentials.getRandom(random).ifPresent(setNextSpawnData) — liste vide : SpawnData inchangé ; entrée unique : le même SpawnData
+#   remis à chaque cycle. Vide, absente et [{data: SpawnData}] font le même générateur quand SpawnData est le même.
+# FP-13 `Dimension` : la constante n'apparaît (hors net/minecraft/util/datafix) que dans MinecraftServer, ServerPlayer et ServerPlayer$SavedPosition
+#   (Cherche2.java, parcours du pool de constantes de toutes les classes du jar) : aucune entité non joueur ne la lit.
+# FP-14 BlockAttachedEntity (bytecode-blockattached.txt, bc-BlockAttachedEntity.txt, bc-ItemFrame.txt) : readAdditionalSaveData ne lit que `block_pos` ;
+#   `TileX` n'existe que dans les correctifs de données (EntityPaintingItemFrameDirectionFix, InlineBlockPosFormatFix). tick et move n'appellent ni
+#   applyGravity ni isNoGravity : cadre, cadre lumineux, tableau et nœud de laisse ne tombent jamais, `NoGravity` est sans effet.
+# FP-15 TheEndBiomeSource (bytecode-theendbiomesource.txt) : CODEC = lambda$static$0 → 5 RegistryOps.retrieveElement (biomes du registre), AUCUN
+#   champ lu dans les données — une `seed` à côté de `type: minecraft:the_end` est ignorée.
+# FP-16 MapItem.scaleMap (bc-mapitem.txt) : ServerLevel.getFreeMapId puis MapItemSavedData.scaled → createFresh (bc-map-scaled.txt) : une carte
+#   agrandie est TOUJOURS une carte neuve ; aucun mécanisme Java n'atteint une carte « parente » Bedrock (`parentMapId`, échelles 1 à 4 que le jeu
+#   Bedrock crée avec chaque carte ; B02 : 16 chaînes de 5, seules 2 cartes d'échelle 0 tenues par un objet).
+# FP-17 Bedrock `tag.ench` : liste de paires {id, lvl} ; l'ordre ne change ni l'objet ni ses effets (épée B02 : source [14,17,10,13,12,26],
+#   Chunker [10,12,13,14,17,26], je2be [13,12,14,26,10,17], mêmes paires). L'`id` d'un enchantement n'est pas l'identifiant d'un objet.
+#   Effet de l'ordre sur l'affichage Bedrock : NON mesuré (au pire un écart d'affichage, jamais un contenu de pile).
+# FP-18 AdventureModePredicate.<clinit> (bytecode-adventuremodepredicate.txt) : ExtraCodecs.compactListCodec(BlockPredicate.CODEC,
+#   ExtraCodecs.nonEmptyList(listOf)) — `{blocks:…}` et `[{blocks:…}]` donnent la même List d'un prédicat (le jeu réécrit la forme compacte).
+# FP-19 MobEffectInstance$Details (bytecode-mobeffect-details.txt) : amplifier optionalFieldOf(…, 0) ; duration optionalFieldOf(…, 0) ;
+#   ambient optionalFieldOf(…, false) ; show_particles optionalFieldOf(…, true) ; show_icon optionalFieldOf sans défaut (= show_particles).
+# FP-20 CommandBlock (bc-cb.txt) : tick lit wasConditionMet puis markConditionMet le recalcule (mode AUTO) ; setPoweredAndUpdate le recalcule
+#   aussi avant de planifier le tick — la valeur chargée ne décide que du premier tick : état transitoire.

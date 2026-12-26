@@ -1,0 +1,491 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "J05_retour",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "bedrock_to_java",
+ "source": {
+  "ref": "J05_aller",
+  "file": "output.mcworld",
+  "sha256": "b31764ecbd90305fc1eb0d649ec41eaff67ba452730d4c02de84ef7e96665bd5",
+  "bytes": 1610641
+ },
+ "options": {
+  "recoverUnlinked": true,
+  "locale": "en",
+  "javaUuid": null,
+  "playerMap": null
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:37:07.693Z",
+ "finished_at": "2026-12-26T17:37:10.669Z",
+ "duration_ms": 2976,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.zip",
+  "sha256": "e5f70c06d1c6bc76dbf9c476cc220b60f9066193e010850dbeb80dbb3fe3bc88",
+  "bytes": 1065619,
+  "engine_filename": "MCCB_J05_java.zip"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 302256128,
+  "worker_memory_bytes": 72433664
+ },
+ "lab": {
+  "job_id": "34fb023b-5cf2-4fcb-9699-77ae6af6abdd",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 1451854,
+    "types": {
+     "b": {
+      "bell": 1,
+      "dirt": 725504,
+      "lava": 1,
+      "loom": 1,
+      "rail": 9,
+      "chest": 3,
+      "glass": 726,
+      "water": 1,
+      "barrel": 1,
+      "hopper": 4,
+      "piston": 1,
+      "smoker": 2,
+      "bedrock": 362752,
+      "beehive": 1,
+      "furnace": 3,
+      "lectern": 2,
+      "red_bed": 2,
+      "blue_bed": 2,
+      "campfire": 3,
+      "oak_sign": 31,
+      "repeater": 1,
+      "composter": 1,
+      "green_bed": 2,
+      "white_bed": 2,
+      "gold_block": 2,
+      "purple_bed": 2,
+      "yellow_bed": 2,
+      "grass_block": 358110,
+      "powered_rail": 3,
+      "sculk_sensor": 1,
+      "stone_bricks": 368,
+      "blast_furnace": 2,
+      "brewing_stand": 2,
+      "cyan_concrete": 371,
+      "lime_concrete": 368,
+      "redstone_lamp": 1,
+      "soul_campfire": 2,
+      "redstone_block": 6,
+      "smithing_table": 1,
+      "orange_concrete": 371,
+      "purple_concrete": 371,
+      "yellow_concrete": 204,
+      "magenta_concrete": 477,
+      "polished_andesite": 1042,
+      "polished_deepslate": 26,
+      "light_blue_concrete": 583,
+      "polished_blackstone": 483
+     },
+     "e": {
+      "cow": 6,
+      "tnt": 2,
+      "item": 4,
+      "arrow": 1,
+      "horse": 3,
+      "slime": 70,
+      "chicken": 3,
+      "minecart": 1,
+      "pillager": 3,
+      "villager": 6,
+      "vindicator": 2,
+      "falling_block": 2,
+      "experience_orb": 5,
+      "zombie_villager": 1
+     },
+     "o": {
+      "cod": 2,
+      "beef": 4,
+      "coal": 5,
+      "kelp": 1,
+      "sugar": 1,
+      "mutton": 1,
+      "potato": 3,
+      "potion": 6,
+      "rabbit": 2,
+      "salmon": 4,
+      "chicken": 3,
+      "diamond": 1,
+      "emerald": 1,
+      "porkchop": 2,
+      "raw_gold": 1,
+      "raw_iron": 4,
+      "nether_wart": 1,
+      "blaze_powder": 2,
+      "written_book": 1
+     }
+    },
+    "cadres": 0,
+    "cartes": 0,
+    "objets": 4,
+    "coffres": 4,
+    "machines": 13,
+    "panneaux": 31,
+    "bannieres": 0,
+    "commandes": 0,
+    "creatures": 94,
+    "vehicules": 1,
+    "villageois": 6,
+    "apprivoises": 0,
+    "autresBlocs": 22,
+    "objetsEnder": 0,
+    "objetsEntites": 13,
+    "objetsJoueurs": 2,
+    "objetsConteneurs": 45
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "bedrock": "written"
+    },
+    "coverage": {
+     "cartes": 0,
+     "profils": 1,
+     "entities": 109,
+     "sections": 1421,
+     "conteneurs": 70,
+     "blockEntities": 70,
+     "objetsEntites": 110
+    },
+    "fidelity": {
+     "total": 1,
+     "entries": [
+      {
+       "kind": "block_entity",
+       "unit": "block_entity",
+       "count": 1,
+       "detail": "block-entity Bedrock sans équivalent Java connu (id CamelCase = Bedrock-only)",
+       "family": "containers",
+       "subject": "PistonArm",
+       "category": "dropped",
+       "reasonId": "dropped.block_entity",
+       "consequence": "unknown"
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 1,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "dropped": 1
+     },
+     "byConsequence": {
+      "unknown": 1
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 1451854,
+      "etats": 0,
+      "subst": 0,
+      "retires": 0,
+      "sections": 1421
+     },
+     "ent": {
+      "d": 109,
+      "s": 109,
+      "aD": 0,
+      "aS": 0,
+      "cD": 94,
+      "cS": 94,
+      "mD": 0,
+      "mS": 0,
+      "mX": 0,
+      "nD": 0,
+      "nS": 0,
+      "tX": 0,
+      "mOk": 0,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 17,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 45,
+      "iP": 0,
+      "iR": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 45,
+      "pS": 45,
+      "uA": 0,
+      "uD": 45,
+      "uP": 0,
+      "uS": 45,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 2,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 2,
+      "pS": 2,
+      "uA": 0,
+      "uD": 2,
+      "uP": 0,
+      "uS": 2,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 0,
+      "enP": 0,
+      "enS": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 1
+    },
+    "commandObservations": 0
+   },
+   "fidelity": {
+    "total": 1,
+    "impacts": [
+     {
+      "en": "Dropped — block entity `PistonArm`",
+      "fr": "Supprimé — block entity `PistonArm`",
+      "category": "dropped"
+     }
+    ],
+    "detailed": 1,
+    "families": 1,
+    "truncated": 0,
+    "byCategory": {
+     "dropped": 1
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:36:10.575Z",
+    "bytes": 1041607,
+    "engine": "2.8.0",
+    "sha256": "faad89d84d60341e78a746a9fa6275616f6a305e28616e35e7434f556965e2ab",
+    "attempt": "1-w-07adfe735152-1-de31c569-e9ad-463d-a422-a390ea85ddee",
+    "reportSha256": "05f663126c9efc6488ac4da68f5a4bd9a76d79046e2af24d0df36ac053f25991",
+    "structuresSha256": "e9298b0efed6d40808d4856d931eaf776e47385997127416d43540a340c7954a",
+    "constituantsSha256": "7d0e958b3598918da377d0ca84e27653b3b535bc0a6433f4b2648b52eb45e8b6"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "btj",
+    "état": "complet",
+    "terrain": "cible",
+    "familles": [],
+    "villages": {
+     "registres": 1
+    }
+   },
+   "sortiePubliee": {
+    "etag": "\"cdb5f2a5035692eec90d4cf0e92b4a75\"",
+    "bytes": 1041607,
+    "lastModified": "2026-12-21T15:36:10.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 67,
+  "analysis_ms": 708,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "bedrock",
+    "seed": "-6596066033873790854",
+    "lastPlayed": "1793473674",
+    "time": "1000",
+    "dataVersion": 10,
+    "chunks": 1417,
+    "regions": {
+     "overworld": {
+      "0,0": "//9/AP//fwD//38A//9/AP//fwD//38A//9/AP//fwD//38A//9/AP//fwD//38A//9/AP//fwD//38A//9/AP//fwD//38A//9/AP//HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//BwD//w8A//8fAP//fwD//38A//9/AP//fwD//38A//9/AP//fwD//38A//9/AP//fwD//38A//9/AP//fwA=",
+      "-1,0": "AID//wCA//8AgP//AID//wCA//8AgP//AID//wCA//8AgP//AID//wCA//8AgP//AID//wCA//8AgP//AID//wCA//8AgP//AAD//wAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v8AAP7/AID//wCA//8AgP//AID//wCA//8AgP//AID//wCA//8AgP//AID//wCA//8AgP//AID//wCA//8="
+     }
+    },
+    "secondes": []
+   },
+   "detectedType": "Bedrock",
+   "version": "Bedrock 1.26.50",
+   "sizeBytes": 1601255,
+   "sizeFormatted": "1.5 Mo",
+   "uncompressedBytes": 15219676,
+   "chunkCount": 3,
+   "levelName": "MCCB_J05",
+   "valid": true,
+   "gameMode": "creative",
+   "difficulty": "normal",
+   "spawn": "0, -60, 0",
+   "worldAgeTicks": 3083,
+   "worldRootPrefix": "",
+   "worldCount": 1,
+   "extractBytes": 15219676,
+   "players": [
+    {
+     "sourceId": "~local_player",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "xuid": null,
+     "msaId": null,
+     "identifiers": [],
+     "profile": {
+      "items": 2,
+      "armor": 0,
+      "ender": 0,
+      "xpLevel": 2,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 5,
+       "mode": "creative"
+      },
+      "xpProgress": 0.636,
+      "slots": {
+       "inventory": [
+        {
+         "s": 0,
+         "id": "ominous_bottle",
+         "n": 1
+        },
+        {
+         "s": 1,
+         "id": "netherite_sword",
+         "n": 1
+        }
+       ],
+       "armor": [],
+       "offhand": [],
+       "ender": []
+      },
+      "pos": [
+       5,
+       -39,
+       1
+      ],
+      "nameHints": [],
+      "empty": false
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "curedVillagers": 0
+  },
+  "queue_to_done_ms": 3349,
+  "wall_s_worker_start_to_terminal": 3.093,
+  "converter": {
+   "memory_peak_bytes": 302256128,
+   "cpu_usec": 3690087,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 0
+  },
+  "worker": {
+   "memory_peak_bytes": 72433664,
+   "cpu_usec": 805646,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

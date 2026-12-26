@@ -4,7 +4,8 @@
 //   - worlds built by a generator: every absolute-coordinate `setblock` target of the
 //     generator functions shipped INSIDE the world (datapack / behaviour pack).
 //     `fill` targets are support geometry (floors, cages, clearing) and are excluded.
-//   - flat hand-built worlds: every non-air block above the superflat terrain.
+//   - flat hand-built worlds: every non-air block above the superflat terrain, and (MCCB 2026-12, constat A-2) every
+//     position of the superflat layers that differs from its layer (floor built into the grass, hole dug).
 //   - J01: the boxes declared by its own specification (specification/LAYOUT.json).
 // A position becomes a fixture only if the SOURCE world holds a non-air block there:
 // the source world is the truth, a declaration is not.
@@ -23,8 +24,8 @@ export const ZONE_RULES = {
   'J02@1.0': { kind: 'generator-setblock', pack: 'datapack' },
   'J03@1.0': { kind: 'generator-setblock', pack: 'datapack' },
   'J04@1.0': { kind: 'generator-setblock', pack: 'datapack' },
-  'B01@1.0': { kind: 'above-flat-terrain', flatTop: -61 },
-  'B02@1.0': { kind: 'above-flat-terrain', flatTop: -61 },
+  'B01@1.0': { kind: 'above-flat-terrain', flatTop: -61, flatLayers: { '-64': 'minecraft:bedrock', '-63': 'minecraft:dirt', '-62': 'minecraft:dirt', '-61': 'minecraft:grass_block' } },
+  'B02@1.0': { kind: 'above-flat-terrain', flatTop: -61, flatLayers: { '-64': 'minecraft:bedrock', '-63': 'minecraft:dirt', '-62': 'minecraft:dirt', '-61': 'minecraft:grass_block' } },
   'B03@1.0': { kind: 'generator-setblock', pack: 'behavior_pack' },
   // Real survival world, too large to take every block (1 068 978 sub-chunks). Two strata
   // of whole sub-chunks, chosen by SHA-256 of their coordinates (salted per stratum) —
@@ -49,7 +50,7 @@ export const ZONE_RULES = {
   'J04@2.0': { kind: 'generator-setblock', pack: 'datapack', buildDirs: 'any' },
   // J05 : construit à la main sur un monde plat (bedrock, dirt ×2, grass → sommet y = −61),
   // sans datapack : tout bloc au-dessus du terrain plat, comme B01/B02 (Java : overworld).
-  'J05@1.0': { kind: 'above-flat-terrain', flatTop: -61, dims: ['minecraft:overworld'] },
+  'J05@1.0': { kind: 'above-flat-terrain', flatTop: -61, dims: ['minecraft:overworld'], flatLayers: { '-64': 'minecraft:bedrock', '-63': 'minecraft:dirt', '-62': 'minecraft:dirt', '-61': 'minecraft:grass_block' } },
 };
 
 /** Deterministic stratum draw: first 4 bytes of SHA-256(salt|dim|cx|sy|cz), as uint32, mod oneIn == 0. */

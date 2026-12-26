@@ -12,7 +12,7 @@ const sha256Buf = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const require = createRequire(import.meta.url);
 
 export const JAVA_REFERENCE_VERSION = '26.3';
-export const BEDROCK_REFERENCE_VERSION = '1.26.40';
+export const BEDROCK_REFERENCE_VERSION = '1.26.70';
 
 export function javaReportsDir(version = JAVA_REFERENCE_VERSION) {
   return process.env.MCCB_JAVA_REPORTS || path.join(REPO_ROOT, '_staging', 'java-reports', version, 'reports');
@@ -26,6 +26,9 @@ export function javaRegistry(version = JAVA_REFERENCE_VERSION) {
   const regFile = path.join(dir, 'registries.json');
   // read once: the bytes that are hashed are the bytes that are parsed (closure, rule 60)
   const blocksBuf = fs.readFileSync(blocksFile), regBuf = fs.readFileSync(regFile);
+  // Audit O12 (06/12/2026) : commands.json (règle 68) lu et haché comme les deux autres rapports ; son absence est refusée
+  // à la notation (checkJavaOracle), plus jamais « aucune commande Java connue » en silence.
+  const cmdFile = path.join(dir, 'commands.json'); const cmdBuf = fs.existsSync(cmdFile) ? fs.readFileSync(cmdFile) : null;
   const blocksJson = JSON.parse(blocksBuf.toString('utf8'));
   const reg = JSON.parse(regBuf.toString('utf8'));
   const blocks = new Map();
@@ -39,7 +42,9 @@ export function javaRegistry(version = JAVA_REFERENCE_VERSION) {
     items: new Set(Object.keys(reg['minecraft:item'].entries)),
     entities: new Set(Object.keys(reg['minecraft:entity_type'].entries)),
     blockEntityTypes: new Set(Object.keys(reg['minecraft:block_entity_type']?.entries || {})),
-    provenance: { source: `Mojang data generator reports, Java ${version}`, blocks_json_sha256: sha256Buf(blocksBuf), registries_json_sha256: sha256Buf(regBuf) },
+    commandsTree: cmdBuf ? JSON.parse(cmdBuf.toString('utf8')) : null,
+    commands: cmdBuf ? new Set(Object.keys(JSON.parse(cmdBuf.toString('utf8')).children || {})) : null,
+    provenance: { source: `Mojang data generator reports, Java ${version}`, blocks_json_sha256: sha256Buf(blocksBuf), registries_json_sha256: sha256Buf(regBuf), ...(cmdBuf ? { commands_json_sha256: sha256Buf(cmdBuf) } : {}) },
   };
   return _java;
 }
@@ -48,7 +53,10 @@ export function javaRegistry(version = JAVA_REFERENCE_VERSION) {
 export function fullJavaState(name, props = {}) {
   const b = javaRegistry().blocks.get(name);
   if (!b) return { name, props: { ...props }, known: false };
-  return { name, props: { ...b.defaultProps, ...props }, known: true };
+  // Règle 102 (07/12/2026) : comme le jeu 26.3 lit une palette (BlockState.CODEC, tools/reference/EtatJava.java) — propriété
+  // INCONNUE ignorée, valeur HORS DOMAINE remplacée par la valeur par défaut (docs/reference/java-unknown-property-26.3.txt).
+  const lu = {}; for (const [k, v] of Object.entries(props)) if (b.properties[k]?.includes(String(v))) lu[k] = String(v);
+  return { name, props: { ...b.defaultProps, ...lu }, known: true };
 }
 export function javaStateKey(name, props = {}) {
   const s = fullJavaState(name, props);

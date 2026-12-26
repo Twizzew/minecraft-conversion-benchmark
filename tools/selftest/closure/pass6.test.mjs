@@ -9,31 +9,33 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { SORTIE_JAVA, registresDuBac, effacerALaFin } from './bac-officiel.mjs';
 import crypto from 'node:crypto';
 
 const TOOLS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REPO = path.resolve(TOOLS, '..');
 const SRCDIR = process.env.MCCB_SOURCES_DIR || path.join(REPO, '_staging', 'v1.1-source-worlds');
 const SOURCES = { 'B01@1.0': ['MCCB_B01_STATIC_BEDROCK.mcworld', '83e8e9909a3d8915980df317073b80c11421152d8f7ed88714fd196e45c0a667'], 'B02@1.0': ['MCCB_B02_LIVING_BEDROCK.mcworld', '34d9b5dfaff557ef5e3907cae8fba31fc5de8dc03cb49c145ab14b0e6f6ccd10'] };
-const haveB = Object.values(SOURCES).every(([f]) => fs.existsSync(path.join(SRCDIR, f)));
+const haveB = [...Object.values(SOURCES), SORTIE_JAVA].every(([f]) => fs.existsSync(path.join(SRCDIR, f)));
 const skipB = haveB ? false : `public Bedrock sources not found in ${SRCDIR}`;
 
 // a disposable copy of the repository: the official checkout is never touched
 function sandbox() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-p6-'));
+  const root = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-p6-')), '02-mccb'); fs.mkdirSync(root);
   fs.cpSync(TOOLS, path.join(root, 'tools'), { recursive: true, filter: (s) => !s.includes(`${path.sep}node_modules`) });
   fs.symlinkSync(path.join(TOOLS, 'node_modules'), path.join(root, 'tools', 'node_modules'));
   for (const d of ['manifests', 'docs', path.join('reports', 'freeze')]) fs.cpSync(path.join(REPO, d), path.join(root, d), { recursive: true });
   for (const f of ['results/v1.3/OUTPUTS.sha256', 'results/v1.3-r01/OUTPUTS.sha256']) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.copyFileSync(path.join(REPO, f), path.join(root, f)); }
   fs.mkdirSync(path.join(root, 'fixtures'));
   for (const w of Object.keys(SOURCES)) fs.copyFileSync(path.join(REPO, 'fixtures', `${w.replace('@', '_')}.jsonl.gz`), path.join(root, 'fixtures', `${w.replace('@', '_')}.jsonl.gz`));
+  registresDuBac(REPO, root, SOURCES, SRCDIR); effacerALaFin(root);
   const runs = path.join(root, 'runs');
   const env = { ...process.env, MCCB_RUNS_DIR: runs, MCCB_WORK_DIR: path.join(root, 'work') };
   const node = (script, args) => spawnSync(process.execPath, [path.join(root, 'tools', script), ...args], { env, encoding: 'utf8', cwd: root });
   const mkRun = (id, srcSha, file, outSha) => {
     fs.mkdirSync(path.join(runs, id), { recursive: true });
     if (file) fs.copyFileSync(file, path.join(runs, id, 'output.mcworld'));
-    fs.writeFileSync(path.join(runs, id, 'run.json'), JSON.stringify({ run_id: id, source: { sha256: srcSha }, output: { file: 'output.mcworld', sha256: outSha }, converter: { name: 'T' }, direction: 'bedrock_to_java', options: {} }));
+    fs.writeFileSync(path.join(runs, id, 'run.json'), JSON.stringify({ run_id: id, source: { sha256: srcSha }, output: { file: 'output.mcworld', sha256: outSha }, converter: { name: 'T' }, direction: id.endsWith('_b2j2b') ? 'java_to_bedrock' : 'bedrock_to_java', options: {} }));
   };
   const suiteFile = path.join(root, 'suite.json');
   fs.writeFileSync(suiteFile, JSON.stringify({ worlds: Object.keys(SOURCES).map((id) => ({ id, direction: 'bedrock_to_java' })) }));
@@ -62,9 +64,11 @@ test('scorer fingerprint changes with every executive input, not with documentat
 });
 
 // ── 2. table invariants are fatal ──────────────────────────────────────────
+let notes = null; // (R127) notation témoin faite UNE fois : mêmes entrées et même code dans chaque bac
 function twoConverters(s) {
-  for (const [w, [f, sha]] of Object.entries(SOURCES)) for (const id of [`t-1_${w}_b2j`, `t-1_${w}_b2j2b`]) s.mkRun(id, sha, path.join(SRCDIR, f), sha);
-  assert.equal(s.suite('t', 't-1', '--dev').status, 0);
+  for (const [w, [f, sha]] of Object.entries(SOURCES)) { s.mkRun(`t-1_${w}_b2j`, sha, path.join(SRCDIR, SORTIE_JAVA[0]), SORTIE_JAVA[1]); s.mkRun(`t-1_${w}_b2j2b`, SORTIE_JAVA[1], path.join(SRCDIR, f), sha); }
+  if (notes) fs.cpSync(notes, s.res, { recursive: true });
+  else { const q = s.suite('t', 't-1', '--dev'); assert.equal(q.status, 0, q.stdout + q.stderr); notes = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-p6-notes-')), 'res'); fs.cpSync(s.res, notes, { recursive: true }); }
   // converter "u": the same rows, under its own identity (hashes unchanged)
   for (const w of Object.keys(SOURCES)) {
     const from = path.join(s.res, 't', `t-1_${w}_b2j`), to = path.join(s.res, 'u', `u-1_${w}_b2j`);
@@ -112,14 +116,14 @@ test('table: an assertion id that differs between converters (hashes recomputed)
   rewriteRows(s, (rows) => { const r = JSON.parse(rows[0]); r.id = `${r.id}-other`; rows[0] = JSON.stringify(r); return rows; });
   const t = s.table(BUILDS, '--dev');
   assert.notEqual(t.status, 0);
-  assert.match(t.stderr, /same assertions|same_assertions/i);
+  assert.match(t.stderr, /same assertions|same_assertions|hors du registre/i);
 });
 test('table: a duplicated assertion (hashes and row count recomputed) is FATAL', { skip: skipB }, () => {
   const s = sandbox(); twoConverters(s);
   rewriteRows(s, (rows) => [...rows, rows[0]]);
   const t = s.table(BUILDS, '--dev');
   assert.notEqual(t.status, 0);
-  assert.match(t.stderr, /counted once|duplicate/i);
+  assert.match(t.stderr, /counted once|duplicate|sujets en double/i);
 });
 test('table: counts that disagree with the summary, and NOT_EVALUATED carrying a status, are FATAL', { skip: skipB }, () => {
   const s = sandbox(); twoConverters(s);

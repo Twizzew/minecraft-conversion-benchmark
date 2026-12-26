@@ -1,0 +1,531 @@
+Mission R122e (19/12/2026) — valeur que le jeu Java 26.3 lit quand une clé d'entité MANQUE, PAR TYPE, établie DEUX fois :
+  (1) bytecode du jar 26.3 (java.lang.classfile, aucun javap sur ce poste) : _work-banc-mutations/audit-bench-corr/DefautsEntites.java — type → classe
+      par le champ EntityTypes.<TYPE> (type générique), chaîne d'héritage lue classe par classe, chaque « ldc "Clé" … invoke getXOr(clé, défaut) » relevé
+      dans readAdditionalSaveData / load (la lecture la plus dérivée l'emporte : super() est appelé en premier, ex. AbstractHorse, AbstractPiglin) ;
+  (2) serveur Java 26.3 JETABLE (127.0.0.1:25591, -Xmx2G, monde plat) : chaque type invoqué SANS la clé (`summon <type> … {NoAI:1b,Silent:1b,Tags:[…]}`,
+      sans finalizeSpawn), puis `data get entity … <clé>` dans le même tick — valeur tenue par le jeu après lecture de l'absence
+      (_work-banc-mutations/audit-bench-corr/serveur-java/cmds-1.txt, journal-1.txt, resultats-1.tsv).
+Une clé n'entre dans zero_lost_proven.java que pour les types où (1) ET (2) donnent une valeur nulle (0, 0b, 0s, 0L, 0.0d, liste vide ou clé non
+écrite). Exclus parce que relus NON NULS au serveur malgré la lecture de Mob : CanPickUpLoot de piglin (AbstractPiglin, défaut vrai), pillard et cube
+de soufre (posé vrai hors lecture de clé). Forme : clé, puis « type · valeur relue au serveur · lecture(s) au bytecode ».
+
+Age
+  armadillo · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  axolotl · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  bee · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  camel · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  cat · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  chicken · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  cow · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  dolphin · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  donkey · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  fox · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  glow_squid · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  goat · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  happy_ghast · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  hoglin · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  horse · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  llama · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  mooshroom · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  mule · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  nautilus · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  ocelot · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  panda · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  pig · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  polar_bear · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  rabbit · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sheep · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  skeleton_horse · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sniffer · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  squid · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  strider · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sulfur_cube · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  trader_llama · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  turtle · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  wandering_trader · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  wolf · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  zombie_horse · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+AgeLocked
+  armadillo · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  axolotl · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  bee · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  camel · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cat · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  chicken · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cow · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  dolphin · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  donkey · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  fox · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  glow_squid · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  goat · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  happy_ghast · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  hoglin · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  horse · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  llama · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mooshroom · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mule · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  nautilus · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ocelot · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  panda · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pig · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  polar_bear · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  rabbit · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sheep · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  skeleton_horse · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sniffer · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  squid · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  strider · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sulfur_cube · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  tadpole · serveur : 0b · bytecode : Tadpole.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  trader_llama · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  turtle · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wandering_trader · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wolf · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_horse · serveur : 0b · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+AttachFace
+  shulker · serveur : 0b · bytecode : Shulker.readAdditionalSaveData défaut Direction.LEGACY_ID_CODEC ValueInput.read ; Shulker.readAdditionalSaveData read(AttachFace, Direction.LEGACY_ID_CODEC)
+AttackTick
+  ravager · serveur : 0 · bytecode : Ravager.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Bred
+  camel · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  camel_husk · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  donkey · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  horse · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  llama · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mule · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  skeleton_horse · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  trader_llama · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_horse · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+CanBreakDoors
+  drowned · serveur : 0b · bytecode : Zombie.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  husk · serveur : 0b · bytecode : Zombie.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie · serveur : 0b · bytecode : Zombie.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_villager · serveur : 0b · bytecode : Zombie.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombified_piglin · serveur : 0b · bytecode : Zombie.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+CanJoinRaid
+  evoker · serveur : 0b · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pillager · serveur : 0b · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ravager · serveur : 0b · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  vindicator · serveur : 0b · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  witch · serveur : 0b · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+CanPickUpLoot
+  allay · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  armadillo · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  axolotl · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  bat · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  bee · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  blaze · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  bogged · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  breeze · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  camel · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  camel_husk · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cat · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cave_spider · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  chicken · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cod · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  copper_golem · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cow · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  creaking · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  creeper · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  dolphin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  donkey · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  drowned · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  elder_guardian · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  enderman · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  endermite · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  evoker · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  fox · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  frog · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ghast · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  glow_squid · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  goat · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  guardian · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  happy_ghast · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  hoglin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  horse · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  husk · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  iron_golem · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  llama · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  magma_cube · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mooshroom · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mule · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  nautilus · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ocelot · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  panda · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  parched · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  parrot · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  phantom · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pig · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  polar_bear · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pufferfish · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  rabbit · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ravager · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  salmon · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sheep · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  shulker · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  silverfish · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  skeleton · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  skeleton_horse · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  slime · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sniffer · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  snow_golem · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  spider · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  squid · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  stray · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  strider · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  tadpole · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  trader_llama · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  tropical_fish · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  turtle · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  vex · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  vindicator · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wandering_trader · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  warden · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  witch · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wither · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wither_skeleton · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wolf · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zoglin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_horse · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_nautilus · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_villager · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombified_piglin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  EXCLUS (relu non nul au serveur) : piglin=1b, pillager=1b, sulfur_cube=1b
+CannotBeHunted
+  hoglin · serveur : 0b · bytecode : Hoglin.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+CannotHunt
+  piglin · serveur : 0b · bytecode : Piglin.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+ChestedHorse
+  donkey · serveur : 0b · bytecode : AbstractChestedHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  llama · serveur : 0b · bytecode : AbstractChestedHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mule · serveur : 0b · bytecode : AbstractChestedHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  trader_llama · serveur : 0b · bytecode : AbstractChestedHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+Crouching
+  fox · serveur : 0b · bytecode : Fox.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+DarkTicksRemaining
+  glow_squid · serveur : 0 · bytecode : GlowSquid.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+DuplicationCooldown
+  allay · serveur : 0L · bytecode : Allay.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+EatingHaystack
+  camel · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  camel_husk · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  donkey · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  horse · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  llama · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mule · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  skeleton_horse · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  trader_llama · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_horse · serveur : 0b · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+FlippedRotation
+  chest_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  command_block_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  furnace_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  hopper_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  tnt_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+FoodLevel
+  villager · serveur : 0b · bytecode : Villager.readAdditionalSaveData défaut 0 ValueInput.getByteOr
+ForcedAge
+  armadillo · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  axolotl · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  bee · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  camel · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  cat · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  chicken · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  cow · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  dolphin · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  donkey · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  fox · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  glow_squid · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  goat · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  happy_ghast · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  hoglin · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  horse · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  llama · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  mooshroom · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  mule · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  nautilus · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  ocelot · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  panda · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  pig · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  polar_bear · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  rabbit · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sheep · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  skeleton_horse · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sniffer · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  squid · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  strider · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sulfur_cube · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  trader_llama · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  turtle · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  wandering_trader · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  wolf · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  zombie_horse · serveur : 0 · bytecode : AgeableMob.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Fuel
+  furnace_minecart · serveur : 0s · bytecode : MinecartFurnace.readAdditionalSaveData défaut 0 ValueInput.getShortOr
+Gossips
+  villager · serveur : [] · bytecode : Villager.readAdditionalSaveData défaut GossipContainer.CODEC ValueInput.read ; Villager/ZombieVillager.readAdditionalSaveData read(Gossips, GossipContainer.CODEC) facultatif
+  zombie_villager · serveur : Found no elements matching Gossips · bytecode : Villager/ZombieVillager.readAdditionalSaveData read(Gossips, GossipContainer.CODEC) facultatif ; ZombieVillager.readAdditionalSaveData défaut GossipContainer.CODEC ValueInput.read
+GotFish
+  dolphin · serveur : 0b · bytecode : Dolphin.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+HasTicked
+  chest_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  command_block_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  furnace_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  hopper_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  tnt_minecart · serveur : 0b · bytecode : AbstractMinecart.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+InLove
+  armadillo · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  axolotl · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  bee · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  camel · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  camel_husk · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  cat · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  chicken · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  cow · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  donkey · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  fox · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  frog · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  goat · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  happy_ghast · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  hoglin · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  horse · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  llama · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  mooshroom · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  mule · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  nautilus · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  ocelot · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  panda · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  parrot · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  pig · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  polar_bear · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  rabbit · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sheep · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  skeleton_horse · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  sniffer · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  strider · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  trader_llama · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  turtle · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  wolf · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  zombie_horse · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  zombie_nautilus · serveur : 0 · bytecode : Animal.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Inventory
+  allay · serveur : [] · bytecode : InventoryCarrier.readInventoryFromTag list("Inventory").ifPresent (inventaire vide à la construction)
+  piglin · serveur : [] · bytecode : InventoryCarrier.readInventoryFromTag list("Inventory").ifPresent (inventaire vide à la construction)
+  pillager · serveur : [] · bytecode : InventoryCarrier.readInventoryFromTag list("Inventory").ifPresent (inventaire vide à la construction)
+  villager · serveur : [] · bytecode : InventoryCarrier.readInventoryFromTag list("Inventory").ifPresent (inventaire vide à la construction)
+  wandering_trader · serveur : [] · bytecode : InventoryCarrier.readInventoryFromTag list("Inventory").ifPresent (inventaire vide à la construction)
+Invisible
+  glow_item_frame · serveur : 0b · bytecode : ItemFrame.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  item_frame · serveur : 0b · bytecode : ItemFrame.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+Invul
+  wither · serveur : 0 · bytecode : WitherBoss.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Invulnerable
+  cow · serveur : 0b · bytecode : Entity.load défaut 0 ValueInput.getBooleanOr
+  cushion · serveur : 0b · bytecode : Entity.load défaut 0 ValueInput.getBooleanOr
+IsChickenJockey
+  chicken · serveur : 0b · bytecode : Chicken.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+IsImmuneToZombification
+  hoglin · serveur : 0b · bytecode : Hoglin.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  piglin · serveur : 0b · bytecode : AbstractPiglin.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  piglin_brute · serveur : 0b · bytecode : AbstractPiglin.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+Items
+  bamboo_chest_raft · serveur : [] · bytecode : ContainerEntity.readChestVehicleSaveData clearItemStacks + ContainerHelper.loadAllItems
+  birch_chest_boat · serveur : [] · bytecode : ContainerEntity.readChestVehicleSaveData clearItemStacks + ContainerHelper.loadAllItems
+  jungle_chest_boat · serveur : [] · bytecode : ContainerEntity.readChestVehicleSaveData clearItemStacks + ContainerHelper.loadAllItems
+  mangrove_chest_boat · serveur : [] · bytecode : ContainerEntity.readChestVehicleSaveData clearItemStacks + ContainerHelper.loadAllItems
+  pale_oak_chest_boat · serveur : [] · bytecode : ContainerEntity.readChestVehicleSaveData clearItemStacks + ContainerHelper.loadAllItems
+LastGossipDecay
+  villager · serveur : 0L · bytecode : Villager.readAdditionalSaveData défaut 0 ValueInput.getLongOr
+LastPoseTick
+  camel_husk · serveur : 0L · bytecode : Camel.readAdditionalSaveData défaut 0 ValueInput.getLongOr
+LastRestock
+  villager · serveur : 0L · bytecode : Villager.readAdditionalSaveData défaut 0 ValueInput.getLongOr
+LeftHanded
+  allay · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  armadillo · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  axolotl · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  bat · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  bee · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  blaze · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  bogged · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  breeze · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  camel · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  camel_husk · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cat · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cave_spider · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  chicken · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cod · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  copper_golem · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  cow · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  creaking · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  creeper · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  dolphin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  donkey · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  drowned · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  elder_guardian · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  enderman · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  endermite · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  evoker · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  fox · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  frog · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ghast · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  glow_squid · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  goat · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  guardian · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  happy_ghast · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  hoglin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  horse · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  husk · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  iron_golem · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  llama · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  magma_cube · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mooshroom · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  mule · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  nautilus · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ocelot · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  panda · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  parched · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  parrot · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  phantom · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pig · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  piglin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  piglin_brute · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pillager · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  polar_bear · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pufferfish · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  rabbit · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ravager · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  salmon · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sheep · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  shulker · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  silverfish · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  skeleton · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  skeleton_horse · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  slime · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sniffer · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  snow_golem · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  spider · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  squid · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  stray · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  strider · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sulfur_cube · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  tadpole · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  trader_llama · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  tropical_fish · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  turtle · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  vex · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  vindicator · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wandering_trader · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  warden · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  witch · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wither · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wither_skeleton · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wolf · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zoglin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_horse · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_nautilus · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_villager · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombified_piglin · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+Lifetime
+  endermite · serveur : 0 · bytecode : Endermite.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+MoreCarrotTicks
+  rabbit · serveur : 0 · bytecode : Rabbit.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+PatrolLeader
+  evoker · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pillager · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ravager · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  vindicator · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  witch · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+Patrolling
+  evoker · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  pillager · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  ravager · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  vindicator · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  witch · serveur : 0b · bytecode : PatrollingMonster.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+Peek
+  shulker · serveur : 0b · bytecode : Shulker.readAdditionalSaveData défaut 0 ValueInput.getByteOr
+PushX
+  furnace_minecart · serveur : 0.0d · bytecode : MinecartFurnace.readAdditionalSaveData défaut MinecartFurnace.DEFAULT_PUSH ValueInput.getDoubleOr ; MinecartFurnace.readAdditionalSaveData getDoubleOr(PushX, DEFAULT_PUSH.x)
+PushZ
+  furnace_minecart · serveur : 0.0d · bytecode : MinecartFurnace.readAdditionalSaveData défaut MinecartFurnace.DEFAULT_PUSH ValueInput.getDoubleOr ; MinecartFurnace.readAdditionalSaveData getDoubleOr(PushZ, DEFAULT_PUSH.z)
+RestocksToday
+  villager · serveur : 0 · bytecode : Villager.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+RoarTick
+  ravager · serveur : 0 · bytecode : Ravager.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Sitting
+  cat · serveur : 0b · bytecode : TamableAnimal.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  fox · serveur : 0b · bytecode : Fox.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  nautilus · serveur : 0b · bytecode : TamableAnimal.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  parrot · serveur : 0b · bytecode : TamableAnimal.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  wolf · serveur : 0b · bytecode : TamableAnimal.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  zombie_nautilus · serveur : 0b · bytecode : TamableAnimal.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+SkeletonTrap
+  skeleton_horse · serveur : 0b · bytecode : SkeletonHorse.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+SkeletonTrapTime
+  skeleton_horse · serveur : 0 · bytecode : SkeletonHorse.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Sleeping
+  fox · serveur : 0b · bytecode : Fox.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+SpellTicks
+  evoker · serveur : 0 · bytecode : SpellcasterIllager.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+StunTick
+  ravager · serveur : 0 · bytecode : Ravager.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Temper
+  llama · serveur : 0 · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  trader_llama · serveur : 0 · bytecode : AbstractHorse.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+TimeInOverworld
+  hoglin · serveur : 0 · bytecode : Hoglin.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  piglin · serveur : 0 · bytecode : AbstractPiglin.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  piglin_brute · serveur : 0 · bytecode : AbstractPiglin.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+Trusted
+  fox · serveur : [] · bytecode : Fox.readAdditionalSaveData défaut Fox.TRUSTED_LIST_CODEC ValueInput.read ; Fox.readAdditionalSaveData read(Trusted, TRUSTED_LIST_CODEC) facultatif
+Trusting
+  ocelot · serveur : 0b · bytecode : Ocelot.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+Wave
+  evoker · serveur : 0 · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  pillager · serveur : 0 · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  ravager · serveur : 0 · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  vindicator · serveur : 0 · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+  witch · serveur : 0 · bytecode : Raider.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+from_bucket
+  sulfur_cube · serveur : 0b · bytecode : SulfurCube.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+has_egg
+  turtle · serveur : 0b · bytecode : Turtle.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+pickup_timer
+  sulfur_cube · serveur : 0 · bytecode : SulfurCube.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+sheared
+  bogged · serveur : 0b · bytecode : Bogged.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+size
+  phantom · serveur : 0 · bytecode : Phantom.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+still_timeout
+  happy_ghast · serveur : 0 · bytecode : HappyGhast.readAdditionalSaveData défaut 0 ValueInput.getIntOr
+wasOnGround
+  magma_cube · serveur : 0b · bytecode : AbstractCubeMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  slime · serveur : 0b · bytecode : AbstractCubeMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  sulfur_cube · serveur : 0b · bytecode : AbstractCubeMob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+PersistenceRequired
+  cow · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+  villager · serveur : 0b · bytecode : Mob.readAdditionalSaveData défaut 0 ValueInput.getBooleanOr
+
+Autres preuves de la mission (même outillage) :
+- Cushion, ArmorStand : `PersistenceRequired` lue seulement par Mob.readAdditionalSaveData ; serveur : invoqués AVEC PersistenceRequired:1b → clé non
+  gardée (« Found no elements matching PersistenceRequired » ; coussin : données complètes sans la clé) — R122e-B3.
+- ConversionTracker (InWaterTime, FreezingTime) : readAdditionalSaveData getIntOr(affliction, 0) ; tick() remet afflictionTime à −1 hors affliction ;
+  addAdditionalSaveData écrit −1 hors affliction ; StrayConversionTime / DrownedConversionTime : getIntOr(…, −1). Serveur : noyé, zombie,
+  zombie-villageois, squelette invoqués sans ces clés → −1 — R122e-B7.
+- AbstractMinecart : HasTicked → champ firstTick (getBooleanOr faux), remis à faux à la fin de tick() ; AbstractCubeMob : wasOnGround réécrit à chaque
+  tick() ; AbstractHorse : EatingHaystack → setEating, arrêt quand eatingCounter > 50 ; AbstractFurnaceBlockEntity : speed_multiplier (getFloatOr 1)
+  reposé avec litTimeRemaining à chaque combustible ; BaseCommandBlock : LastExecution (getLongOr −1) lu seulement par performCommand (refus si
+  gameTime == lastExecution) ; BrewingStandBlockEntity : total_brew_time / total_fuel lus seulement par ContainerData.get (menu) — R122e-B10.
+- PrimedTnt : block_state `"minecraft:tnt"` (chaîne) et `{Name:"minecraft:tnt"}` relus tous deux `"minecraft:tnt"` au serveur — R122e-B10.
+- Cube de magma : Size 2 sans attributs → armure 9, santé 9, attaque 3, vitesse 0,5 ; armure ÉCRITE gardée (Size 0 + armure 999 → 999) : seule
+  l'armure ABSENTE est reposée (3 × (Size + 1)). Lapin RabbitType 99 : armure 8 avec ou sans armure écrite (armure 0 écrite → 8) — R122e-B12.
+- Lama et lama de marchand : 6 invocations (apparition comprise), movement_speed 0.17499999701976776 chaque fois — R122e-B8.
+- Villager.removeWhenFarAway : iconst_0 ; ireturn (jamais de disparition) — R122e-B4.
+- DyeColor (<clinit>) : couleur diffuse / couleur de texte — rouge B02E26 / FF0000, citron vert 80C71F / BFFF00, brun 835432 / 8B4513, jaune
+  FED83D / FFFF00 ; panneaux natifs Bedrock R01 : 1 002 × FF000000, 4 × FFB02E26, 1 × FF80C71F, 3 × FF835432, 2 × FFFED83D (diffuses exactes) — R122e-B5.
+- Coraux, éventails, cornichon de mer, conduit : rapport blocks.json 26.3, état par défaut waterlogged=true ; serveur : `setblock … tube_coral` puis
+  `execute if block … tube_coral[waterlogged=true]` → « Test passed » (idem sea_pickle, conduit) — R122e-B1.

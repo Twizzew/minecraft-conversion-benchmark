@@ -1,0 +1,39 @@
+Porteurs Bedrock de propriétés d'entités et de blocs-entités comparées depuis R128 (23/12/2026).
+Établi par : (N) enregistrements écrits par le jeu (mondes B01, B02, B03 ou serveur officiel 1.26.70.3) ; (C) même codage chez deux convertisseurs indépendants.
+Une valeur Bedrock absente dont le défaut n'est pas établi n'est jamais un écart : elle est comptée « non jugée ».
+
+Java                                              Bedrock                                                      preuve
+LootTable (wagonnet, bateau à coffre / entonnoir) LootTable                                                     N
+falling_block BlockState                          FallingBlock {name, states}                                   N
+command_block_minecart Command                    Command                                                       N C
+end_crystal ShowBottom                            ShowBottom                                                    N C
+horse, donkey, mule Temper (non apprivoisé)       Temper                                                        N C
+goat IsScreamingGoat                              groupe goat_screamer / goat_default, Variant 1 / 0            N
+goat HasLeftHorn + HasRightHorn (adulte)          GoatHornCount (nombre ; le côté n'existe pas en Bedrock)      N
+snow_golem Pumpkin                                Sheared inversé, groupe snowman_sheared                       N C
+bee HasNectar / HasStung                          minecraft:has_nectar ou groupe has_nectar / countdown_to_perish, MarkVariant 1   N
+copper_golem weather_state, next_weather_age −2   minecraft:oxidation_level, minecraft:is_waxed                 N C
+cushion color                                     Variant (majuscule) = 15 − teinte, 15 = blanc ; `variant` n'est pas lu   N
+turtle home_pos, has_egg                          HomePos (±1 bloc), groupe pregnant / IsPregnant               N C
+hoglin CannotBeHunted, piglin CannotHunt          groupes unhuntable_adult / huntable_adult, not_hunter / hunter   N
+area_effect_cloud Radius, Duration                Radius, Duration                                              N C
+arrow, trident pickup                             player (0/1), isCreative                                      N
+arrow item potion_contents.potion                 auxValue = numéro de potion + 1 (0 = aucune)                  N
+trident item                                      Trident                                                       N C
+structure_block rotation, mirror, integrity       rotation 0..3, mirror (présence seule ; axe non établi), integrity 0..100   N C
+  l'intégrité est bornée à [0, 1] par Java et à [0, 100] ici : 10000 et 100 donnent la même pose
+crafter disabled_slots (liste)                    disabled_slots (masque de bits)                               N C
+comparator OutputSignal                           OutputSignal                                                  N C
+chiseled_bookshelf last_interacted_slot           LastInteractedSlot — même nombre (J03 : 2 et 5) ; décalage natif non exclu : jamais un écart   C
+chicken EggLayTime, armadillo scute_time (adulte)  entries[0].SpawnTimer, en ticks ; absent, le jeu en tire un au hasard                     N C
+end_crystal beam_target                           BlockTargetX, BlockTargetY, BlockTargetZ (écrits à la main, gardés au réenregistrement)              N
+hopper TransferCooldown                           TransferCooldown ; absent = 0 (réécrit 0 par le jeu)          N
+end_gateway exit_portal                           ExitPortal ; [0, 0, 0] = aucune sortie (écrit par le jeu pour une passerelle sans sortie)   N
+cow, pig, chicken variant                         minecraft:climate_variant                                     N C
+
+Sans porteur Bedrock (aucune clé équivalente dans les mondes écrits par le jeu ; `NoAI`, `NoGravity` mesurés ignorés : bedrock-modeles-commande-1.26.70-r127.txt) :
+  entité : NoAI, Silent, Glowing, HasVisualFire, NoGravity (sauf espèces qui ne tombent pas), LeftHanded (avec un objet en main),
+           lapin tueur (RabbitType 99 : aucune créature équivalente), porte-armure Small, NoBasePlate, Marker, DisabledSlots
+  bloc-entité : lock, profile d'une tête
+Sans porteur Java : SkinID d'un villageois (visage).
+Non classés faute de mesure (donc non jugés) : Invisible (porteur : effet d'invisibilité), AbsorptionAmount, CanPickUpLoot, drop_chances, ShowArms (toujours visibles en Bedrock).

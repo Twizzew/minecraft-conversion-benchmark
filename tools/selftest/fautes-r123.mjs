@@ -1,0 +1,38 @@
+// Mission R123 — une réintroduction de faute par invariant des corrections des FAUX POSITIFS du banc relevés par l'audit de la notation (20/12/2026),
+// jouée par fautes-r115.mjs dans une copie jetable. Même format : [cause, ce qui est réintroduit, fichier (sous tools/), code actuel, code fautif, contrats].
+// Chaque faute est une SUBSTITUTION UNIQUE et doit faire échouer PAR ASSERTION un contrat de SA cause (r123-contrats.test.mjs).
+const L = 'r123-contrats.test.mjs';
+const TABLE = '../docs/reference/impact-classes.v1.json';
+export const FAUTES_R123 = [
+  ['R123-FP1', 'bannière sinistre Bedrock non jugée (variante)', 'families/block.mjs', "if (Number(b.Type ?? 0) === 1) return 'banniere:white';", 'if (Number(b.Type ?? 0) === 1) return undefined;', L],
+  ['R123-FP1', 'bannière sinistre Bedrock lue sans motif', 'lib/cross-data.mjs', 'b: (d) => num(d.Type) === 1 ? [...MOTIFS_SINISTRES] :', 'b: (d) => num(d.Type) === 1 ? undefined :', L],
+  ['R123-FP1', 'motifs sinistres faux (couleur du losange)', 'lib/cross-data.mjs', "['rhombus:cyan',", "['rhombus:blue',", L],
+  ['R123-FP2', 'CustomName "" d’un bloc-entité Bedrock non reconnu comme défaut', 'lib/nbt.mjs', "{ ctx: 'bedrock-block-entity', key: 'CustomName', value: ['s', ''],", "{ ctx: 'bedrock-block-entity', key: 'CustomName_', value: ['s', ''],", L],
+  ['R123-FP2', 'conditionalMode ajouté compté', TABLE, '  "item",\n  "conditionalMode"\n ],', '  "item"\n ],', L],
+  ['R123-FP3', 'persistants du joueur comparés bruts', 'families/player.mjs', 'const a = persistantsLus(ctx.sourceEdition, e.persistant), b = persistantsLus(ctx.sourceEdition, t.persistant);', 'const a = e.persistant || {}, b = t.persistant || {};', L],
+  ['R123-FP3', 'capacités : mayBuild faux par défaut', 'families/player.mjs', 'mayBuild: 1, flySpeed: 0.05', 'mayBuild: 0, flySpeed: 0.05', L],
+  ['R123-FP3', 'foodTickTimer 0 non reconnu', 'families/player.mjs', "if (k === 'foodTickTimer' && Number(x) === 0) continue;", "if (k === 'foodTickTimer' && Number(x) === -1) continue;", L],
+  ['R123-FP3', 'traqueur du gardien effacé quel que soit son niveau', 'families/player.mjs', "if (k === 'warden_spawn_tracker' && x && typeof x === 'object' && !Number(x.warning_level ?? 0) && !Number(x.cooldown_ticks ?? 0)) continue;", "if (k === 'warden_spawn_tracker') continue;", L],
+  ['R123-FP3', 'attribut avec modificateur effacé', 'families/player.mjs', "return !((!Array.isArray(a?.modifiers) || !a.modifiers.length) && id in ATTR_JOUEUR", "return !(id in ATTR_JOUEUR", L],
+  ['R123-FP3', 'Fire positif (en feu) confondu avec non enflammé', 'families/player.mjs', "if (k === 'Fire' && Number(x) <= 0)", "if (k === 'Fire')", L],
+  ['R123-FP11', 'PlayerUIItems vide compté', 'families/player.mjs', "if (k === 'PlayerUIItems' && Array.isArray(x) && !x.length) continue;", '', L],
+  ['R123-FP11', 'SelectedContainerId effacé quelle que soit sa valeur', 'families/player.mjs', "if (k === 'SelectedContainerId' && Number(x) === 0) continue;", "if (k === 'SelectedContainerId') continue;", L],
+  ['R123-FP4', 'queue d’un enregistrement à une structure ignorée', 'lib/structures.mjs', 'if (ok && entries.every((e) => e.boxes.every((b) => queue.has(b.key)))) for (const [k, v] of queue) reg.set(k, v);', '', L],
+  ['R123-FP4', 'drapeau d’englobante ignoré (géométrie seule)', 'lib/structures.mjs', "if (d === true || (d !== false && bb.join(',') === enclosing)) return;", "if (bb.join(',') === enclosing) return;", L],
+  ['R123-FP4', 'repli géométrique sur une boîte seule', 'lib/structures.mjs', 'const enclosing = U && nb > 1 &&', 'const enclosing = U &&', L],
+  ['R123-FP5', 'item_name transposé compté comme nom ajouté', 'lib/details-objet.mjs', "&& !(k === 'minecraft:custom_name' && nomJava !== undefined && b[k] === nomJava)).sort();", ').sort();', L],
+  ['R123-FP5', 'tout nom accepté quand la source a un item_name', 'lib/details-objet.mjs', "&& !(k === 'minecraft:custom_name' && nomJava !== undefined && b[k] === nomJava)).sort();", "&& !(k === 'minecraft:custom_name' && nomJava !== undefined)).sort();", L],
+  ['R123-FP6', 'main de l’enderman comptée comme équipement ajouté', 'families/entity.mjs', "const blocPorte = (x) => porte !== null && x.slot === 'mainhand' && (x.item || x).id === porte;", 'const blocPorte = () => false;', L],
+  ['R123-FP6', 'toute main de l’enderman acceptée', 'families/entity.mjs', "const blocPorte = (x) => porte !== null && x.slot === 'mainhand' && (x.item || x).id === porte;", "const blocPorte = (x) => porte !== null && x.slot === 'mainhand';", L],
+  ['R123-FP7', 'âge du têtard comparé brut', 'lib/cross-data.mjs', "j: (d) => (d.id === 'minecraft:tadpole' ? num(d.Age ?? 0) - 24000 : num(d.Age ?? 0)),", 'j: (d) => num(d.Age ?? 0),', L],
+  ['R123-FP7', 'têtard Java lu adulte', 'lib/cross-data.mjs', "d.id === 'minecraft:tadpole' ? 1 /* (R123-FP7)", "d.id === 'minecraft:tadpole' ? 0 /* (R123-FP7)", L],
+  ['R123-FP8', 'orbe : Count ignoré', 'lib/cross-data.mjs', 'num(d.Value) * (num(d.Count) ?? 1)), b:', 'num(d.Value)), b:', L],
+  ['R123-FP9', 'RaidId comparé comme une valeur', 'families/entity.mjs', "&& Number.isFinite(x) && ctx._raids?.get(x) === y; };", '&& false; };', L],
+  ['R123-FP9', 'raid apparié même ambigu', 'families/entity.mjs', 'if (c.length !== 1 || pris.has(c[0].id)) continue;', 'if (!c.length || pris.has(c[0].id)) continue;', L],
+  ['R123-FP10', 'minuteurs d’abeilles comparés bruts (composant)', 'families/item_stack.mjs', 'return JSON.stringify(r1) === JSON.stringify(r2) && reste(p[1]) === reste(q[1]); });', 'return JSON.stringify(p[1]) === JSON.stringify(q[1]); });', L],
+  ['R123-FP10', 'minuteurs d’abeilles ignorés (composant)', 'families/item_stack.mjs', 'return JSON.stringify(r1) === JSON.stringify(r2) && reste(p[1]) === reste(q[1]); });', 'return JSON.stringify(r1) === JSON.stringify(r2); });', L],
+  ['R123-FP10', 'minuteurs d’abeilles comparés bruts (inventaire)', 'lib/slots.mjs', 'if (isObj(v) && isObj(w) && reste(v) === reste(w)) {', 'if (false) {', L],
+  ['R123-T1', 'motif de non-jugement d’une structure écrit sous non_juges', 'families/structure.mjs', "{ motif_non_juges: 'structure sans donnée Bedrock native de référence'", "{ non_juges: 'structure sans donnée Bedrock native de référence'", L],
+  ['R123-T2', 'cause lue comme simple préfixe', 'selftest/fautes-r115.mjs', 'const finDeCause = (nom, i) => i >= 0 && !/[A-Za-z0-9]/.test(nom[i] || "");', 'const finDeCause = () => true;', L],
+  ['R123-T2', 'noms R123 non reconnus comme contrats', 'selftest/fautes-r115.mjs', '/^(R11[5-9]-|R12[0-8]-|', '/^(R11[5-9]-|R12[0-2]-|', L],
+];

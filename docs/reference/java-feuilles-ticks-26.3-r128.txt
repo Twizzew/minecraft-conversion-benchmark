@@ -1,0 +1,17 @@
+Feuilles et mises à jour programmées — jeu Java 26.3, javap -c -p sur 26.3.jar, 24/12/2026 (règles 459 et 460, R128-74 et R128-75)
+
+1. LeavesBlock.decaying(BlockState) et isRandomlyTicking(BlockState) : vrai seulement si PERSISTENT = false ET DISTANCE = 7. Aucune autre valeur de `distance`
+   ne change quoi que ce soit. `distance` n'est recalculée que par LeavesBlock.tick, donc par une mise à jour programmée sur la feuille.
+2. ServerLevel.tickBlock(BlockPos, Block) : getBlockState(pos), puis BlockState.is(block) ; sinon rien.
+   ServerLevel.tickFluid(BlockPos, Fluid) : getBlockState(pos).getFluidState(), puis FluidState.is(fluid) ; sinon rien. `water` et `flowing_water` sont deux fluides :
+   `level` 0 = `water`, `level` 1 à 15 = `flowing_water`.
+
+Mesure sur J01, retour (toutes les cellules lues dans les octets, sans le banc : _work-banc-mutations/audit-r128/rt/) — cellules où la distance diffère de la source :
+                                                        UMT 1.5.10   Chunker 1.22.1
+   même devenir, accusées à tort (distance 1-6 -> 1)        180             187
+   feuilles persistantes 7 -> 1 (rien ne change)              0              95
+   orphelines 7 -> 1 sans mise à jour, déjà accusées          0             684
+   orphelines 7 -> 1 sans mise à jour, excusées               0              59
+   orphelines 7 -> 1 sans mise à jour, « non jugées »         0             365
+   dimension personnalisée, accusées à tort                   -             308
+Mises à jour perdues comptées sans effet : Chunker J01/001173, 14 sur 56 (13 sur de l'air, 1 sur du basalte) ; UMT, 8 chunks (`water` en mise à jour de BLOC sur une colonne de bulles).

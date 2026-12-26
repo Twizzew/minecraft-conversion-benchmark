@@ -1,0 +1,8 @@
+Enregistrements nommés que Bedrock recrée quand ils manquent — serveur officiel 1.26.70.3, 23/12/2026
+17 mondes ouverts puis réenregistrés (sources B01-B03 ; retours WorldSwitch, UMT, Chunker, je2be de B01-B03 ; allers J02 WorldSwitch et UMT).
+BiomeData : liste identique dans les 17 mondes (15 biomes, snowAccumulation constant par biome), que l'enregistrement ait été absent ou présent. Les sources brutes en portent 14 (sans le biome 196), que le serveur réécrit aussi à 15.
+WorldClocks : une horloge minecraft:overworld, IsPaused 0, Time = Time de level.dat (B01 1000, B03 6000 : exactement ; B02 194575 plus les ticks joués, 194987 à 194990, source comprise). Horloge en pause : non mesuré, reste une perte.
+schedulerWT : recréé avec d'autres valeurs (date du prochain marchand ambulant) : perte réelle, MINEURE.
+VILLAGE_*_INFO, _DWELLERS, _PLAYERS : recréés avec d'autres valeurs (compteurs remis à 0, réputation du joueur perdue) : perte réelle.
+Règles de jeu à échelles différentes : 0 = arrêté. Feu Java 26.3, ServerLevel.canSpreadFireAround (bytecode) : rayon -1 = partout, sinon il faut un joueur à moins de ce rayon.
+Voix (sound_variant) Java 26.3 : clé absente ou nom hors du registre du jeu : readVariant rend un Optional vide, l'animal garde `classic`. Le registre des loups n'a pas `mad` (nom Bedrock de `angry`).

@@ -1,7 +1,7 @@
 // Corrections A1-A3 de l'audit du 09/11/2026 (05-rapports/AUDIT-SCRIPTS-VERIFICATION-2026-11-09.md).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { crossData } from '../../lib/cross-data.mjs';
+import { crossData, plainOf, tableEchanges } from '../../lib/cross-data.mjs';
 import { match } from '../../families/entity.mjs';
 
 const facts = (o) => ({ data: Object.fromEntries(Object.keys(o).map((k) => [k, JSON.stringify(o[k])])), sem: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)])) });
@@ -25,12 +25,13 @@ test('A2: Bedrock read as the game reads it — groups, then game default', () =
   assert.equal(st('entity', 'java', facts({ Size: 0 }), facts({ definitions: ['+minecraft:slime_small'] }), ['minecraft:magma_cube']), 'PASS');
   assert.equal(st('entity', 'java', facts({ Size: 3 }), facts({ definitions: ['+minecraft:slime_small'] }), ['minecraft:slime']), 'FAIL');
   // Ni champ ni groupe : valeur que BDS relirait non prouvée → règle non jugée (aucune autre règle → null).
-  assert.equal(crossData('entity', 'java', facts({ Size: 3 }), facts({}), ['minecraft:slime']), null);
+// mission 13/12 (L07) : non évalué AVEC son périmètre (avant : null, comptes perdus) — jamais PASS ni FAIL
+  { const v = crossData('entity', 'java', facts({ Size: 3 }), facts({}), ['minecraft:slime']); assert.ok(v === null || v.evaluated === false); }
   // Le champ écrit l'emporte sur le groupe.
   assert.equal(st('entity', 'java', facts({ Size: 1 }), facts({ Variant: 2, definitions: ['+minecraft:slime_large'] }), ['minecraft:slime']), 'PASS');
-  // Grenouille, loup : groupe.
-  assert.equal(st('entity', 'java', facts({ variant: 'minecraft:warm' }), facts({ definitions: ['+warm_frog'] }), ['minecraft:frog']), 'PASS');
-  assert.equal(st('entity', 'java', facts({ variant: 'minecraft:woods' }), facts({ definitions: ['+minecraft:wolf_woods'] }), ['minecraft:wolf']), 'PASS');
+  // Grenouille, loup : groupe. (R125-FN2 : sortie persistante — un animal Java n'est jamais retiré, la persistance effective est jugée)
+  assert.equal(st('entity', 'java', facts({ variant: 'minecraft:warm' }), facts({ Persistent: 1, definitions: ['+warm_frog'] }), ['minecraft:frog']), 'PASS');
+  assert.equal(st('entity', 'java', facts({ variant: 'minecraft:woods' }), facts({ Persistent: 1, definitions: ['+minecraft:wolf_woods'] }), ['minecraft:wolf']), 'PASS');
   // Villageois : métier et biome lus dans les groupes ; sans champ ni groupe, non jugés (seul le niveau l'est).
   const fermier = facts({ VillagerData: { profession: 'minecraft:farmer', type: 'minecraft:snow', level: 1 } });
   assert.equal(st('entity', 'java', fermier, facts({ TradeTier: 0, definitions: ['+farmer', '+snow_villager'] }), ['minecraft:villager']), 'PASS');
@@ -70,13 +71,12 @@ test('N1: Java player fields absent = what the game reads (jar 26.3: max health,
   assert.equal(modifie.health, undefined);
 });
 
-test('N3: lost zone of a structure without spawn rules is counted, marked secondary', async () => {
-  const { secondaire } = await import('../../families/structure.mjs');
-  const echec = { evaluated: true, status: 'FAIL', rule: 'r', evidence: { observed: 'not-covered' } };
-  assert.equal(secondaire('minecraft:trail_ruins', echec).evidence.minor_only, true);
-  assert.equal(secondaire('minecraft:trail_ruins', echec).status, 'FAIL');
-  assert.equal(secondaire('minecraft:trial_chambers', echec).evidence.minor_only, undefined);
-  assert.equal(secondaire('minecraft:igloo', { evaluated: true, status: 'PASS', rule: 'r' }).evidence, undefined);
+test('N3 retirée (R120-P0-1, décision du 17/12/2026) : une structure perdue n’est plus jamais marquée secondaire', async () => {
+  const m = await import('../../families/structure.mjs');
+  assert.equal(m.secondaire, undefined, 'règle N3 retirée');
+  const echec = { evaluated: true, status: 'FAIL', rule: 'r', evidence: { covered: 0, of: 10, judged: 10 } };
+  const v = m.verdictStructure([echec, echec], { structure: 'minecraft:trail_ruins', start_chunk: [0, 0] });
+  assert.equal(v.status, 'FAIL'); assert.equal(v.evidence.minor_only, undefined); assert.equal(v.evidence.unite_de_compte, 'structure');
 });
 
 test('r112: trade state and details judged on matched offers only, Java defaults from the codec', async () => {
@@ -87,7 +87,8 @@ test('r112: trade state and details judged on matched offers only, Java defaults
   // Aspects ajoutés seulement s'il y a des offres ; le détail seulement si un objet en porte.
   // r113 (09/11/2026) : `trade_terms` découpé en trois conditions jugées chacune pour son compte.
   assert.deepEqual(Object.keys(aspectsEchanges('java', semJ, 'EQUIV_OFFERS')).sort(), ['trade_details', 'trade_max_uses', 'trade_reward_xp', 'trade_uses', 'trade_xp']);
-  assert.deepEqual(aspectsEchanges('java', { Offers: JSON.stringify({ Recipes: [{ buy: { id: 'minecraft:coal', count: 15 }, sell: { id: 'minecraft:emerald', count: 1 } }] }) }, 'EQUIV_OFFERS').trade_details, undefined);
+  // mission 13/12 (K03) : détails jugés aussi sans détail à la source (un ajout doit se voir) — avant : aucun aspect
+  assert.deepEqual(aspectsEchanges('java', { Offers: JSON.stringify({ Recipes: [{ buy: { id: 'minecraft:coal', count: 15 }, sell: { id: 'minecraft:emerald', count: 1 } }] }) }, 'EQUIV_OFFERS').trade_details, { direct: 'OFFER_DETAILS', roundtrip: 'NE:roundtrip-judged-by-data-Offers' });
   assert.deepEqual(aspectsEchanges('java', semJ, 'NE:x').trade_uses.direct, 'NE:x');
   // Appariement par objets, préférence aux mêmes quantités ; une offre absente n'est pas appariée.
   const { pairs } = paireOffres('java', JSON.parse(semJ.Offers).Recipes, [bOffre({ uses: 3 })], undefined);
@@ -115,8 +116,9 @@ test('r112: Bedrock trade table judged by coherence with the output profession (
   const v = ['minecraft:villager'];
   assert.equal(st('entity', 'java', src, lib('trading/economy_trades/librarian_trades.json'), v), 'PASS');
   const faux = crossData('entity', 'java', src, lib('trading/economy_trades/farmer_trades.json'), v);
-  assert.deepEqual(faux.evidence.differing_keys, ['TradeTablePath']);
-  assert.deepEqual(crossData('entity', 'java', src, lib(null), v).evidence.unproven_in_target, ['TradeTablePath']);
+  // R128-46 : la cohérence est jugée par l'aspect `trades` (offres remplacées par le jeu), plus par la clé de données
+  assert.equal(faux.status, 'PASS'); const etatTable = (t) => tableEchanges(plainOf(lib(t)));
+  assert.equal(etatTable('trading/economy_trades/farmer_trades.json'), 'incoherente'); assert.equal(etatTable('trading/economy_trades/librarian_trades.json'), 'coherente'); assert.equal(typeof etatTable(null), 'symbol');
   // Métier faux ET table cohérente avec ce métier faux : une seule perte (VillagerData).
   const autre = crossData('entity', 'java', src, facts({ TradeTier: 0, Variant: 1, MarkVariant: 0, TradeTablePath: 'trading/economy_trades/farmer_trades.json' }), v);
   assert.deepEqual(autre.evidence.differing_keys, ['VillagerData']);

@@ -1,0 +1,16 @@
+Commande Java à données remplacée par `structure load` — mesure du 22/12/2026, serveur officiel 1.26.70.3.
+Méthode : modèles écrits par un convertisseur (J04) placés dans un monde neuf, `structure load`, lecture des entités et du bloc par le jeu.
+
+donnée de la source                          relue dans le jeu
+Tags (cochon, flèche, zombie, wagonnet…)     oui
+CustomName                                   oui
+Item d'une entité objet                      oui (identifiant, nombre)
+minecraft:custom_name, minecraft:enchantments  oui (papier renommé, tranchant 3)
+VillagerData.profession                      oui (métier 1 = fermier)
+Invisible (écrit en effet sans fin)          oui (invisibilité)
+panneau : deux faces, cire                   oui (sur un bloc plein ; sans appui il tombe en objet)
+NoGravity (support d'armure)                 non : tombe de 46 blocs en 2 s
+NoAI (cochon)                                non : tombe de 45 blocs en 2 s
+Passengers (poulet sur cochon)               non : le poulet n'est pas monté, et apparaît 64 blocs plus haut (position absente ou fausse dans le modèle)
+`ride` poulet → cochon                       refusé par le jeu : Bedrock ne connaît pas cette monture
+Non mesuré : prix et stocks des offres d'un villageois, contenu d'un coffre.

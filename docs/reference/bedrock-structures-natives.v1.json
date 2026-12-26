@@ -1,0 +1,11 @@
+{
+ "schema": "mccb.bedrock-structures-natives/1",
+ "methode": "Serveur Bedrock officiel 1.26.66.1, monde neuf : `/locate structure <s>` (et `execute in nether|the_end run …`), puis zone de tick préchargée de rayon 2 autour du point, attente ~90 s, arrêt ; lecture du chunk du point. FinalizedState 2 = chunk entièrement généré. Procédure : _work-banc-mutations (05/12/2026).",
+ "sans_donnee_bedrock": {
+  "note": "Chunk fini, AUCUNE clé 0x77 ni 0x39 : Bedrock ne garde aucune donnée de structure pour ces structures ; leur conversion directe n'a rien à écrire (NOT_APPLICABLE).",
+  "observes": { "minecraft:ancient_city": [952, -584], "minecraft:buried_treasure": [-104, -120], "minecraft:mansion": [840, -5656], "minecraft:shipwreck": [-760, 952], "minecraft:stronghold": [1122, 98], "minecraft:village": [8, 312], "minecraft:bastion_remnant": ["nether", 152, 104], "minecraft:ruined_portal": ["nether", 152, 120], "minecraft:end_city": ["the_end", -296, 1000] },
+  "identifiants_java": ["minecraft:ancient_city", "minecraft:buried_treasure", "minecraft:mansion", "minecraft:shipwreck", "minecraft:shipwreck_beached", "minecraft:stronghold", "minecraft:village_plains", "minecraft:village_desert", "minecraft:village_savanna", "minecraft:village_snowy", "minecraft:village_taiga", "minecraft:bastion_remnant", "minecraft:end_city", "minecraft:ruined_portal", "minecraft:ruined_portal_desert", "minecraft:ruined_portal_jungle", "minecraft:ruined_portal_mountain", "minecraft:ruined_portal_nether", "minecraft:ruined_portal_ocean", "minecraft:ruined_portal_swamp"]
+ },
+ "avec_donnee_0x77_observee": ["minecraft:trial_chambers", "minecraft:igloo", "minecraft:abandoned_camp_taiga", "minecraft:abandoned_camp_savanna"],
+ "non_observes": ["minecraft:mineshaft", "minecraft:mineshaft_mesa", "minecraft:desert_pyramid", "minecraft:jungle_pyramid", "minecraft:ocean_ruin_cold", "minecraft:ocean_ruin_warm", "minecraft:nether_fossil"]
+}

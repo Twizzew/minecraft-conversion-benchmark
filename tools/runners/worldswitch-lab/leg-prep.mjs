@@ -2,7 +2,7 @@
 // Exécuté DANS l'image WorldSwitch (cwd /app), sur le réseau du banc, avec la socket du
 // convertisseur : envoi de l'entrée dans le seau (émulateur S3), analyse par le VRAI service
 // (comme l'ingestion du site, taille décompressée comprise), job gratuit `queued`.
-// Options = défauts du service public : J→B targetVersion 'latest' ; B→J sans UUID Java ni
+// Options = défauts du service public : J→B targetVersion '1.26.70' (depuis le 10/12/2026) ; B→J sans UUID Java ni
 // correspondance de joueurs ; recoverUnlinked true ; locale LEG_LOCALE (défaut 'en').
 // usage : LEG_INPUT=/bench/in/x LEG_DIR=jtb|btj LEG_OUT=/bench/rec/prep.json node /labo/leg-prep.mjs
 import fs from 'node:fs';
@@ -39,7 +39,7 @@ await prisma.job.create({ data: {
   id, direction: sens, inputKey: key, locale,
   sizeMb: (taille / 2 ** 20).toFixed(3),
   uncompressedMb: (Number(meta.uncompressedBytes || taille) / 2 ** 20).toFixed(3),
-  tierId: 'free', price: 0, status: 'queued', targetVersion: sens === 'jtb' ? 'latest' : null,
+  tierId: 'free', price: 0, status: 'queued', targetVersion: sens === 'jtb' ? '1.26.70' : null,
   recoverUnlinked: true,
 } });
 const rec = { job_id: id, input_key: key, input_bytes: taille, upload_ms: uploadMs, analysis_ms: analysisMs,

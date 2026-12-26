@@ -1,3 +1,18 @@
+# Reproducing MCCB 2026-12
+
+Same steps as MCCB 2026-11 below, with these differences:
+
+- Converted worlds: `v2026.12-results` (WorldSwitch c50, Chunker 1.22.1) and `v2026.11-results` (UMT, je2be, WorldSwitch 5e2e2d5). Add
+  `--edition 2026-12` to `tools/runners/runs-from-release.mjs`.
+- First rebuild the two name lists that are not redistributed (`docs/reference/NOT-REDISTRIBUTED.md`).
+- Leave `--fixtures` out: the current registries (`-r126`, `-r128` for B02) are taken by default.
+- `node tools/results/impact-report.mjs <folder> --json <folder>/losses.json` sorts the losses by severity.
+- The result must match `results/2026-12/<converter>/<WORLD>/` verdict for verdict; the scorer fingerprint differs (see that folder's README).
+
+To check **MCCB 2026-11**, use the tools of its own commit (tag `v2026.11-results`): the current rules give other counts.
+
+---
+
 # Reproducing MCCB 2026-11
 
 Tested on Windows 11 with Node.js 24 and the Java runtime installed by the Minecraft launcher (Java 25). Nothing here

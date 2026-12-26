@@ -9,7 +9,12 @@ export const UNSUPPORTED = 'UNSUPPORTED';
 export const NOT_APPLICABLE = 'NOT_APPLICABLE';
 export const STATUSES = [PASS, ADAPTED, PARTIAL, FAIL, UNSUPPORTED, NOT_APPLICABLE];
 
-export const r = (status, rule, evidence = {}) => ({ evaluated: true, status, rule, ...(Object.keys(evidence).length ? { evidence } : {}) });
+import { modeExhaustif, manquesExhaustivite } from './preuve.mjs';
+// R117 (contrat A) : en mode banc (preuves exhaustives, lib/preuve.mjs), un verdict de perte ATTESTE que ses listes et valeurs sont entières.
+// R118 (R115-17) : seulement si chaque compteur de différences est accompagné de leur énumération (lib/preuve.mjs) — sinon `exhaustive: false` et les
+// compteurs en cause (avant : attestation d'office, un compteur seul valait preuve exhaustive).
+const attester = (e, regle) => { const m = manquesExhaustivite(e, regle); return m.length ? { ...e, exhaustive: false, exhaustive_manque: m } : { ...e, exhaustive: true }; };
+export const r = (status, rule, evidence = {}) => { const e = (status === FAIL || status === PARTIAL) && modeExhaustif() ? attester(evidence, rule) : evidence; return { evaluated: true, status, rule, ...(Object.keys(e).length ? { evidence: e } : {}) }; };
 export const notEvaluated = (reason, evidence = {}) => ({ evaluated: false, status: null, reason, ...(Object.keys(evidence).length ? { evidence } : {}) });
 
 /** Levels a fixture can be measured at. */

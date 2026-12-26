@@ -22,7 +22,9 @@ test('enchantements, potions, flèche à effet, couleur, cor : même forme des d
 
 test('contenu de boîte et projectiles : objet équivalent et même nombre', () => {
   const src = { Name: 'minecraft:crossbow', Count: 1, Damage: 0, tag: { chargedItem: { Name: 'minecraft:arrow', Count: 3, Damage: 30 } } };
-  assert.equal(ecartsDetails('bedrock', src, { id: 'minecraft:crossbow', components: { 'minecraft:charged_projectiles': [{ id: 'minecraft:tipped_arrow', count: 3 }] } }).ecarts.length, 0);
+  assert.equal(ecartsDetails('bedrock', src, { id: 'minecraft:crossbow', components: { 'minecraft:charged_projectiles': [{ id: 'minecraft:tipped_arrow', count: 3, components: { 'minecraft:potion_contents': { potion: 'minecraft:long_regeneration' } } }] } }).ecarts.length, 0);
+  // G02 : la flèche à effet rendue SANS son effet n'est plus conforme (ce témoin l'acceptait)
+  assert.equal(ecartsDetails('bedrock', src, { id: 'minecraft:crossbow', components: { 'minecraft:charged_projectiles': [{ id: 'minecraft:tipped_arrow', count: 3 }] } }).ecarts.length, 1);
   assert.equal(ecartsDetails('bedrock', src, { id: 'minecraft:crossbow', components: {} }).ecarts[0].detail, 'minecraft:charged_projectiles');
   const boite = { Name: 'minecraft:lime_shulker_box', Count: 1, Damage: 0, tag: { Items: [{ Name: 'minecraft:diamond', Count: 21, Slot: 12 }] } };
   assert.equal(ecartsDetails('bedrock', boite, { id: 'minecraft:lime_shulker_box', components: { 'minecraft:container': [{ slot: 12, item: { id: 'minecraft:diamond', count: 21 } }] } }).ecarts.length, 0);
@@ -49,4 +51,24 @@ test('blocs-entités (lot 3) : butin, générateur, tessons', () => {
   assert.equal(crossData('block_entity', 'bedrock', fx({ EntityIdentifier: 'minecraft:zombie' }), fx({ SpawnData: { entity: { id: 'minecraft:zombie' } } }), ['MobSpawner']).status, 'PASS');
   const potB = fx({ sherds: ['minecraft:guster_pottery_sherd', 'minecraft:brick', 'minecraft:brick', 'minecraft:brick'] });
   assert.equal(crossData('block_entity', 'bedrock', potB, fx({ sherds: { back: { id: 'minecraft:guster_pottery_sherd' } } }), ['DecoratedPot']).status, 'PASS');
+});
+
+// Banc du 06/12/2026 (A-11/A-12) : carte pointée = même carte que dans la source (centre, échelle, dimension) ;
+// détails des objets de cadre comparés.
+test('carte pointée : absente, autre carte, même carte ; cadre avec carte', async () => {
+  const { ecartCarte } = await import('../../lib/cartes.mjs');
+  const { comparerDetail } = await import('../../lib/details-objet.mjs');
+  const { cadreVerdict } = await import('../../families/entity.mjs');
+  const sig = (x, z) => ({ scale: 0, x, z, dim: 'minecraft:overworld' });
+  const cartes = { src: new Map([['-8589934407', sig(64, 64)]]), dst: new Map([['4', sig(64, 64)], ['5', sig(192, 64)]]) };
+  assert.equal(ecartCarte(cartes, 'carte:-8589934407', 'carte:4'), null);
+  assert.match(ecartCarte(cartes, 'carte:-8589934407', 'carte:5'), /autre carte/);
+  assert.match(ecartCarte(cartes, 'carte:-8589934407', 'carte:9'), /absente/);
+  assert.deepEqual(ecartCarte(cartes, 'carte:123', 'carte:9'), { nonJuge: 'source-map-not-found-or-unreadable' }, 'carte absente de la source : non jugée (A21 : explicitement)');
+  assert.equal(comparerDetail('bedrock', 'minecraft:map_id', 'carte:-8589934407', 'carte:5', cartes).ok, false);
+  assert.equal(comparerDetail('bedrock', 'minecraft:map_id', 'carte:-8589934407', 'carte:5').ok, true, 'sans tables : forme seule (comme avant)');
+  const a = { item: 'minecraft:filled_map', count: 1, rotation: 0, details: { 'minecraft:map_id': 'carte:-8589934407' } };
+  assert.equal(cadreVerdict('bedrock', a, { item: 'minecraft:filled_map', count: 1, rotation: 0, details: { 'minecraft:map_id': 'carte:4' } }, 'x', cartes).status, 'PASS');
+  assert.equal(cadreVerdict('bedrock', a, { item: 'minecraft:filled_map', count: 1, rotation: 0, details: { 'minecraft:map_id': 'carte:5' } }, 'x', cartes).status, 'PARTIAL');
+  assert.equal(cadreVerdict('bedrock', a, { item: 'minecraft:filled_map', count: 1, rotation: 0 }, 'x', cartes).status, 'PARTIAL', 'carte perdue');
 });

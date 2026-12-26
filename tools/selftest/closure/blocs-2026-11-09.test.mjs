@@ -47,7 +47,8 @@ test('A2: état dérivé + clé non résolue — pas ADAPTED', async () => {
   const leaves = (s) => ({ name: 'minecraft:oak_leaves', states: s });
   const src = leaves({ update_bit: 0, persistent_bit: 1 });
   assert.equal((await rtSt('bedrock', src, bedWorld('minecraft:oak_leaves', { update_bit: 1, persistent_bit: 1 }))).state, 'ADAPTED');
-  assert.equal((await rtSt('bedrock', src, bedWorld('minecraft:oak_leaves', { update_bit: 1 }))).state, 'NOT_EVALUATED');
+  // Règle 82 (06/12/2026) : la clé omise vaut le défaut relevé sur le serveur officiel (persistent_bit 0) — plus « non résolue ».
+  assert.equal((await rtSt('bedrock', src, bedWorld('minecraft:oak_leaves', { update_bit: 1 }))).state, 'FAIL');
   assert.equal((await rtSt('bedrock', src, bedWorld('minecraft:oak_leaves', { update_bit: 1, persistent_bit: 0 }))).state, 'FAIL');
   assert.equal((await rtSt('bedrock', src, bedWorld('minecraft:oak_leaves', { update_bit: 0, persistent_bit: 1 }))).state, 'PASS');
   // Valeur connue différente + clé absente : FAIL (la différence prouvée suffit).
@@ -56,16 +57,20 @@ test('A2: état dérivé + clé non résolue — pas ADAPTED', async () => {
 
 test('A3: défauts Bedrock appliqués des deux côtés, seulement si prouvés', async () => {
   const barrel = (s) => ({ name: 'minecraft:barrel', states: s });
+  // (R122d-A3 : `open_bit` du tonneau est devenu un état transitoire dérivé — témoin du défaut pris sur `open_bit` du portillon, toujours jugé)
+  const gate = (s) => ({ name: 'minecraft:fence_gate', states: { 'minecraft:cardinal_direction': 'north', ...s } });
   // Omission côté source.
-  assert.equal((await rtSt('bedrock', barrel({ facing_direction: 1 }), bedWorld('minecraft:barrel', { facing_direction: 1, open_bit: 0 }))).state, 'PASS');
-  assert.equal((await rtSt('bedrock', barrel({ facing_direction: 1 }), bedWorld('minecraft:barrel', { facing_direction: 1, open_bit: 1 }))).state, 'FAIL');
+  assert.equal((await rtSt('bedrock', gate({}), bedWorld('minecraft:fence_gate', { 'minecraft:cardinal_direction': 'north', open_bit: 0 }))).state, 'PASS');
+  assert.equal((await rtSt('bedrock', gate({}), bedWorld('minecraft:fence_gate', { 'minecraft:cardinal_direction': 'north', open_bit: 1 }))).state, 'FAIL');
   // Omission côté retour (comportement déjà présent).
-  assert.equal((await rtSt('bedrock', barrel({ facing_direction: 1, open_bit: 0 }), bedWorld('minecraft:barrel', { facing_direction: 1 }))).state, 'PASS');
-  assert.equal((await rtSt('bedrock', barrel({ facing_direction: 1, open_bit: 1 }), bedWorld('minecraft:barrel', { facing_direction: 1 }))).state, 'FAIL');
+  assert.equal((await rtSt('bedrock', gate({ open_bit: 0 }), bedWorld('minecraft:fence_gate', { 'minecraft:cardinal_direction': 'north' }))).state, 'PASS');
+  assert.equal((await rtSt('bedrock', gate({ open_bit: 1 }), bedWorld('minecraft:fence_gate', { 'minecraft:cardinal_direction': 'north' }))).state, 'FAIL');
   // Autre clé du même bloc toujours comparée.
   assert.equal((await rtSt('bedrock', barrel({ facing_direction: 1 }), bedWorld('minecraft:barrel', { facing_direction: 2, open_bit: 0 }))).state, 'FAIL');
-  // Clé inconnue de la table/du registre : reste non jugée.
-  assert.equal((await rtSt('bedrock', barrel({ facing_direction: 1 }), bedWorld('minecraft:barrel', { facing_direction: 1, mystere: 1 }))).state, 'NOT_EVALUATED');
+  // Règle 86 : clé que le bloc n'a pas = effacée par le jeu (BDS 1.26.66.1) → ignorée ; la vraie clé absente prend son défaut.
+  assert.equal((await rtSt('bedrock', barrel({ facing_direction: 1 }), bedWorld('minecraft:barrel', { facing_direction: 1, mystere: 1 }))).state, 'PASS');
+  assert.equal((await rtSt('bedrock', { name: 'minecraft:structure_block', states: { structure_block_type: 'save' } }, bedWorld('minecraft:structure_block', { mode: 'data' }))).state, 'PASS');
+  assert.equal((await rtSt('bedrock', { name: 'minecraft:structure_block', states: { structure_block_type: 'load' } }, bedWorld('minecraft:structure_block', { mode: 'load' }))).state, 'FAIL');
   // Bloc absent de la table des défauts : non jugé.
   assert.equal((await rtSt('bedrock', { name: 'minecraft:mccb_sans_defaut', states: { a: 1 } }, bedWorld('minecraft:mccb_sans_defaut', { a: 1, b: 0 }))).state, 'NOT_EVALUATED');
 });
@@ -80,4 +85,14 @@ test('B1: cadre Bedrock → entité Java dans la MÊME dimension', async () => {
   assert.equal(await dir([]), 'FAIL');
   assert.equal(await dir([ent('minecraft:the_nether'), ent(OW)]), 'PASS');
   assert.equal(await dir([ent(OW, 'minecraft:glow_item_frame')]), 'FAIL');
+});
+
+test('règle 86 : clé inconnue dans la sortie Bedrock à l’aller = effacée par le jeu, identité conforme (réplique A22b)', async () => {
+  const exp = { name: 'minecraft:red_bed', props: { facing: 'north', part: 'foot', occupied: 'false' }, targets: ['minecraft:bed'] };
+  const ev = (states, name = 'minecraft:bed') => evaluate({ family: 'block', locator: loc, expected: exp, aspects: { identity: { direct: 'EQUIV', roundtrip: 'EQUAL' } } },
+    { sourceEdition: 'java', direct: { edition: 'bedrock', world: bedWorld(name, states) }, roundtrip: null });
+  const a = (await ev({ direction: 2, head_piece_bit: 0, occupied_bit: 0, mccb_etat_invalide: 1 })).identity.direct;
+  assert.equal(st(a), 'PASS');
+  assert.deepEqual(a.evidence.cles_inconnues_effacees_par_le_jeu, ['mccb_etat_invalide']);
+  assert.equal(st((await ev({ direction: 2 }, 'minecraft:stone')).identity.direct), 'FAIL');
 });

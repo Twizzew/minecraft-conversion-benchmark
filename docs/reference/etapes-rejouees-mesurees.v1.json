@@ -1,0 +1,31 @@
+{
+ "methode": "Serveur Java 26.3, 25/12/2026 : aller B03 écrit `light` pour ces chunks, ouvert deux fois, chunks menés à `full` par le jeu, enregistrés puis comparés à la source : aucune créature ajoutée, aucun bloc changé hors ticks naturels. L'étape `spawn` est tirée de la graine et de la position du chunk : même résultat à chaque fois. Journaux : _work-banc-mutations/audit-agent-r128-20/j-b03ws.log et j-b03ws2.log.",
+ "mondes": {
+  "B03@1.0": {
+   "chunks": [
+    "minecraft:overworld|-1,2",
+    "minecraft:the_nether|-4,0",
+    "minecraft:the_nether|-3,-1",
+    "minecraft:the_nether|-3,0",
+    "minecraft:the_nether|-3,1",
+    "minecraft:the_nether|-2,-2",
+    "minecraft:the_nether|-2,2",
+    "minecraft:the_nether|-1,-3",
+    "minecraft:the_nether|-1,-2",
+    "minecraft:the_nether|-1,2",
+    "minecraft:the_nether|-1,3",
+    "minecraft:the_nether|0,-3",
+    "minecraft:the_nether|0,-2",
+    "minecraft:the_nether|0,2",
+    "minecraft:the_nether|0,3",
+    "minecraft:the_nether|1,-2",
+    "minecraft:the_nether|1,2",
+    "minecraft:the_nether|2,-1",
+    "minecraft:the_nether|2,0",
+    "minecraft:the_nether|2,1",
+    "minecraft:the_nether|3,-1",
+    "minecraft:the_nether|3,0"
+   ]
+  }
+ }
+}

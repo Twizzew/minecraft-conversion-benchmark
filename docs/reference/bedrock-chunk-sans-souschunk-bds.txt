@@ -1,0 +1,20 @@
+Chunk Bedrock sans sous-chunk : que fait le jeu ? — serveur officiel BDS 1.26.66.1, 08/12/2026 (audit r114, constat C9)
+Monde : source B02 (monde plat classique : bedrock, terre ×2, herbe), copie de travail _work-banc-mutations/bds/worlds/mccb-b02.
+Outils : _work-banc-mutations/lancer-bds.mjs (commandes), _work-banc-mutations/chunk-sans-souschunk.mjs (retrait des sous-chunks).
+
+1. Chunk (-2,3) de la source telle quelle — clés de la base : 0x36 FinalizedState = 2 et 0x41 ActorDigestVersion SEULEMENT
+   (ni 0x2c Version, ni 0x2b Data3D, ni sous-chunk).
+     testforblock -24 -64 56 bedrock      -> Successfully found the block at -24,-64,56.
+     testforblock -24 -61 56 grass_block  -> Successfully found the block at -24,-61,56.
+     testforblock -24 -64 56 air          -> The block at -24,-64,56 is Bedrock (expected: Air).
+   Après arrêt du serveur, la base porte toujours les seules clés 0x36 et 0x41 pour ce chunk.
+   => sans clé Version, ce n'est PAS un chunk enregistré : le jeu le GÉNÈRE (ici : les couches du monde plat).
+
+2. Chunk (0,0), enregistré (0x2b Data3D, 0x2c Version, 0x31, 0x36 = 2, 0x3f, 0x40, 0x41), dont le seul sous-chunk est retiré.
+     testforblock 8 -64 8 bedrock      -> The block at 8,-64,8 is Air (expected: Bedrock).
+     testforblock 8 -61 8 grass_block  -> The block at 8,-61,8 is Air (expected: Grass Block).
+     testforblock 8 -64 8 air          -> Successfully found the block at 8,-64,8.
+   => un chunk enregistré (clé Version) et finalisé SANS sous-chunk reste VIDE : le jeu ne le régénère pas.
+
+Règle tirée (tools/lib/bedrock/world.mjs `chunkEnregistre`, families/terrain.mjs) : un chunk Bedrock existe pour le jeu s'il
+porte la clé Version (0x2c, ou l'ancienne 0x76) ou au moins un sous-chunk ; sinon il est « à générer », comme un chunk absent.

@@ -20,18 +20,35 @@
 //     game and stays a hole in the void. Round trip: none back as a Java chunk at or past
 //     `features`. Chunks of the same kind that already hold terrain are NOT_EVALUATED (rule 38:
 //     both keeping them half-generated and letting the target generate them are accepted).
+import { cap } from '../lib/preuve.mjs';
 import { r, notEvaluated, PASS, PARTIAL, FAIL, NOT_APPLICABLE, REASON } from '../lib/status.mjs';
 import {
   JAVA_DIMS, JAVA_TO_SPAWN_TYPE, JAVA_WITH_NATIVE_BEDROCK_DATA, JAVA_STATUS_BEFORE_FEATURES,
-  bedrockNameOfJava, bedrockStructureZones, indexZonesByChunk, javaStructureIndex, javaStructureAt, inBox, testPoints,
+  bedrockNameOfJava, bedrockStructureZones, indexZonesByChunk, javaStructureIndex, javaStructureAtV2, inBox, javaBoitesDuChunk, volumeCouvert, volume, parChunk,
+  JAVA_FULL_SPAWN, amputationExtension, gonfle, coupeColonne, boiteValide, SPAWN_TYPE_TO_JAVA, javaIdOfBedrock,
 } from '../lib/structures.mjs';
+import { chunkEnregistre } from '../lib/bedrock/world.mjs';
+import { unites } from '../lib/unites.mjs';
+import { openSource } from '../lib/open.mjs';
+import { chunkRefaitEn } from './terrain.mjs';
 
 const DIM_NAME = Object.fromEntries(JAVA_DIMS.map(([n, d]) => [d, n]));
 const DIM_NUM = Object.fromEntries(JAVA_DIMS);
 const NE_NO_NATIVE = 'NE:no-native-bedrock-structure-data-in-corpus';
+// MCCB 2026-12 (constat A-17) : structures pour lesquelles le serveur Bedrock OFFICIEL ne garde aucune donnée (chunk fini sans
+// 0x77 ni 0x39, docs/reference/bedrock-structures-natives.v1.json) : rien à écrire en Bedrock → NOT_APPLICABLE, prouvé.
+import fs from 'node:fs';
+const SANS_DONNEE_BEDROCK = new Set(JSON.parse(fs.readFileSync(new URL('../../docs/reference/bedrock-structures-natives.v1.json', import.meta.url), 'utf8')).sans_donnee_bedrock.identifiants_java);
+const NA_SANS_DONNEE = 'NA:bedrock-stores-no-data-for-this-structure-bds-1.26.66.1';
 const NE_UNREADABLE = 'NE:unreadable-source-structure-record';
 const NE_HALF_GENERATED = 'NE:natural-content-in-incomplete-chunk';
 
+// Audit r114 (C3) : UNE règle de zone Java, celle du jeu — plus de choix à l'exécution (`MCCB_REGLE_ZONE` est sans effet).
+// Jar 26.3, `data/minecraft/worldgen/structure/*.json` relus le 08/12/2026 : monument, pillager_outpost, ancient_city ont
+// `spawn_overrides … bounding_box: "full"` (le jeu teste la boîte ENTIÈRE de la structure, gonflée de 12 si `terrain_adaptation`
+// — beard_thin pour l'avant-poste, beard_box pour la cité) ; fortress, swamp_hut… ont `"piece"` (chaque pièce). La règle
+// historique « chaque pièce pour tous » jugeait donc faux les espaces entre pièces d'un avant-poste ou d'une cité antique.
+const javaStructureAt = javaStructureAtV2;
 export async function enumerate(ctx) {
   const w = ctx.source.world;
   const out = [];
@@ -49,27 +66,76 @@ export async function enumerate(ctx) {
       out.push({ family: 'structure', locator: { kind: 'bedrock_unreadable', dim: DIM_NAME[u.dim] || `dim${u.dim}`, chunk: [u.cx, u.cz] },
         expected: { key: u.key }, aspects: { spawn_zone: { direct: NE_UNREADABLE, roundtrip: NE_UNREADABLE } } });
     }
+    // Contre-audit r114 (A07) : EXTENSION des zones (agrandissement mesuré à part de l'amputation) — un sujet par chunk, structure
+    // et mécanisme (les pièces d'un même chunk ensemble : l'extension se mesure sur leur union) ; et INVENTAIRE des zones de la
+    // source par dimension (structures entièrement ajoutées par la sortie).
+    const parChunkZ = new Map(); const inventaire = {}; const complet = {};
+    for (const z of sorted) (complet[z.dim] ||= new Set()).add(`${z.cx},${z.cz}|${z.src === '0x39' ? `0x39|${z.type}` : `0x77|${z.name}`}`);
+    for (const z of sorted) {
+      const centre = [(z.bb[0] + z.bb[3]) >> 1, (z.bb[1] + z.bb[4]) >> 1, (z.bb[2] + z.bb[5]) >> 1];
+      if (!terrain.has(`${z.dim}:${centre[0] >> 4},${centre[2] >> 4}`)) continue;
+      const mec = z.src === '0x39' ? `0x39|${z.type}` : `0x77|${z.name}`;
+      (inventaire[z.dim] ||= new Set()).add(`${z.cx},${z.cz}|${mec}`);
+      const k = `${z.dim}|${z.cx},${z.cz}|${mec}`;
+      if (!parChunkZ.has(k)) parChunkZ.set(k, { z, boxes: [] });
+      const c = coupeColonne(z.bb, z.cx, z.cz); if (boiteValide(c)) parChunkZ.get(k).boxes.push(c);
+    }
+    for (const { z, boxes } of parChunkZ.values()) {
+      if (!boxes.length) continue;
+      out.push({ family: 'structure', locator: { kind: 'bedrock_extent', dim: DIM_NAME[z.dim] || `dim${z.dim}`, chunk: [z.cx, z.cz], pos: [z.cx * 16 + 8, boxes[0][1], z.cz * 16 + 8] },
+        expected: { structure: z.id, src: z.src, bedrock: z.src === '0x39' ? { type: z.type } : { name: z.name }, boxes },
+        aspects: { spawn_zone_extent: { direct: JAVA_FULL_SPAWN.has(z.id) ? 'NE:java-full-zone-larger-by-native-rule' : 'JAVA_EXTENT', roundtrip: 'SAME_MECHANISM_EXTENT' } } });
+    }
+    for (const [dimN, dimNum] of JAVA_DIMS) out.push({ family: 'structure', locator: { kind: 'structures_ajoutees', dim: dimN }, expected: { zones: [...(inventaire[dimNum] || [])].sort(), zones_completes: [...(complet[dimNum] || [])].sort() }, aspects: { added_structures: { direct: 'JAVA_STARTS_VS_BEDROCK_ZONES', roundtrip: 'NONE_ADDED' } } });
     return out;
   }
   const idx = await javaStructureIndex(w, { keepEmptyFlag: true });
   for (const [dimId, dim] of JAVA_DIMS) {
     const d = idx.get(dim);
+    // R115-01 : chunk de la source non décodé — ses structures sont inconnues, pas absentes (sujet non jugé ; ajouts voisins non certains)
+    for (const c of w.chunksIllisibles?.(dimId) || []) out.push({ family: 'structure', locator: { kind: 'java_unreadable', dim: dimId, chunk: [c.cx, c.cz] }, expected: { key: 'chunk' }, aspects: { spawn_zone: { direct: NE_UNREADABLE, roundtrip: NE_UNREADABLE } } });
     const decorated = (k) => d.statuses.has(k) && !JAVA_STATUS_BEFORE_FEATURES.has(d.statuses.get(k));
     const starts = [...d.chunks].filter(([, e]) => Object.keys(e.starts).length).sort(([a], [b]) => a.localeCompare(b));
+    // Contre-audit r114 (A26) : le registre suit la RÈGLE DU JEU, la même qu'à la notation — un chunk ne compte pour un début de
+    // structure que s'il le RÉFÉRENCE (le jeu ne teste que les débuts référencés) ; pour une structure en `bounding_box: full`
+    // (monument, avant-poste, cité antique), la zone qui fait apparaître les créatures est la boîte ENTIÈRE (gonflée si le terrain
+    // est adapté), jugée au retour par un sujet de ZONE (`java_zone`, espaces entre pièces compris) ; ses pièces restent jugées à
+    // l'aller (géométrie des pièces, pas fonctionnement de la zone). Une zone par chunk et par structure (union des débuts).
+    const zonesJ = new Map(); const inventaire = [];
     for (const [sk, e] of starts) {
       for (const id of Object.keys(e.starts).sort()) {
+        inventaire.push(`${sk}|${id}`);
+        const full = JAVA_FULL_SPAWN.has(id);
+        const reference = (cx, cz) => (d.chunks.get(`${cx},${cz}`)?.refs?.[id] || []).some(([rx, rz]) => `${rx},${rz}` === sk);
+        const directPiece = JAVA_WITH_NATIVE_BEDROCK_DATA.has(id) ? 'BEDROCK_ZONE' : SANS_DONNEE_BEDROCK.has(id) ? NA_SANS_DONNEE : NE_NO_NATIVE;
         e.starts[id].forEach((bb, piece) => {
           for (let cx = bb[0] >> 4; cx <= bb[3] >> 4; cx++) for (let cz = bb[2] >> 4; cz <= bb[5] >> 4; cz++) {
-            if (!decorated(`${cx},${cz}`)) continue;
-            const c = [Math.max(bb[0], cx * 16), bb[1], Math.max(bb[2], cz * 16), Math.min(bb[3], cx * 16 + 15), bb[4], Math.min(bb[5], cz * 16 + 15)];
+            if (!decorated(`${cx},${cz}`) || !reference(cx, cz)) continue;
+            const c = coupeColonne(bb, cx, cz);
             const p = [(c[0] + c[3]) >> 1, (c[1] + c[4]) >> 1, (c[2] + c[5]) >> 1];
             out.push({ family: 'structure', locator: { kind: 'java_piece', dim: dimId, start_chunk: sk.split(',').map(Number), piece, chunk: [cx, cz], pos: p },
-              expected: { structure: id, bedrock: { name: bedrockNameOfJava(id), type: JAVA_TO_SPAWN_TYPE[id] ?? null } },
-              aspects: { spawn_zone: { direct: JAVA_WITH_NATIVE_BEDROCK_DATA.has(id) ? 'BEDROCK_ZONE' : NE_NO_NATIVE, roundtrip: 'JAVA_PIECE' } } });
+              expected: { structure: id, bedrock: { name: bedrockNameOfJava(id), type: JAVA_TO_SPAWN_TYPE[id] ?? null }, bb: c, bb_piece: bb },
+              aspects: { spawn_zone: { direct: directPiece, roundtrip: full ? 'NE:roundtrip-judged-by-java-zone' : 'JAVA_PIECE' } } });
+            const kz = `${id}|${cx},${cz}`;
+            if (!zonesJ.has(kz)) zonesJ.set(kz, { id, cx, cz, pieces: [], directPiece });
+            zonesJ.get(kz).pieces.push(c);
           }
         });
       }
     }
+    for (const z of [...zonesJ.values()].sort((a, b) => a.id.localeCompare(b.id) || a.cx - b.cx || a.cz - b.cz)) {
+      const boxes = javaBoitesDuChunk(idx, dim, z.id, z.cx, z.cz).map((b) => coupeColonne(b, z.cx, z.cz)).filter(boiteValide);
+      out.push({ family: 'structure', locator: { kind: 'java_zone', dim: dimId, chunk: [z.cx, z.cz], pos: [z.cx * 16 + 8, z.pieces[0][1], z.cz * 16 + 8] },
+        expected: { structure: z.id, bedrock: { name: bedrockNameOfJava(z.id), type: JAVA_TO_SPAWN_TYPE[z.id] ?? null }, boxes, pieces: z.pieces, full: JAVA_FULL_SPAWN.has(z.id) },
+        aspects: { spawn_zone_extent: { direct: JAVA_FULL_SPAWN.has(z.id) ? 'NE:java-full-zone-shape-vs-bedrock-not-proven' : z.directPiece === 'BEDROCK_ZONE' ? 'BEDROCK_EXTENT' : z.directPiece, roundtrip: 'JAVA_ZONE_EXACT' } } });
+    }
+    // Contre-audit r114 (A07, 09/12) : inventaire de l'ALLER — chaque chunk couvert par une structure (référence ou début) sous les
+    // deux formes Bedrock possibles (nom 0x77, type 0x39) ; une zone Bedrock de la sortie hors de cet ensemble est AJOUTÉE.
+    const attendusB = new Set();
+    for (const [ck, e] of d.chunks) for (const id of new Set([...Object.keys(e.refs || {}), ...Object.keys(e.starts || {})])) {
+      attendusB.add(`${ck}|0x77|${bedrockNameOfJava(id)}`); if (JAVA_TO_SPAWN_TYPE[id] !== undefined) attendusB.add(`${ck}|0x39|${JAVA_TO_SPAWN_TYPE[id]}`);
+    }
+    out.push({ family: 'structure', locator: { kind: 'structures_ajoutees', dim: dimId }, expected: { starts: inventaire.sort(), attendus_bedrock: [...attendusB].sort() }, aspects: { added_structures: { direct: 'BEDROCK_ZONES_VS_JAVA_REFS', roundtrip: 'NONE_ADDED' } } });
     const proto = [...d.statuses].filter(([, s]) => JAVA_STATUS_BEFORE_FEATURES.has(s)).map(([k]) => k).sort();
     const empty = proto.filter((k) => d.empty.has(k)), withTerrain = proto.filter((k) => !d.empty.has(k));
     const list = (ks) => ks.map((k) => k.split(',').map(Number));
@@ -83,15 +149,66 @@ export async function enumerate(ctx) {
 
 // Indexes built once per target world (a TargetView), only when a subject needs them.
 async function bedrockIndex(view) {
-  if (!view._structB) { const z = bedrockStructureZones(view.world); view._structB = { byChunk: indexZonesByChunk(z.zones), world: view.world }; }
+  if (!view._structB) { const z = bedrockStructureZones(view.world); view._structB = { byChunk: indexZonesByChunk(z.zones), zones: z.zones, world: view.world, illisibles: new Set(z.unreadable.map((u) => `${u.dim}|${u.cx},${u.cz}|${u.key}`)), unreadable: z.unreadable }; }
   return view._structB;
 }
+/**
+ * (F09) zone manquante dans un chunk dont l'enregistrement de structure n'a pas pu être lu : non évaluée, pas perdue. Mission 13/12 (H04) :
+ * seulement l'enregistrement du MÊME mécanisme (`0x39` / `0x77`, ou les deux) — avant, un 0x77 illisible masquait la disparition certaine
+ * d'une zone 0x39 du même chunk. Une perte certaine prouvée sur des enregistrements lisibles n'est jamais effacée par une inconnue voisine.
+ */
+const MECAS = ['0x39', '0x77'];
+const illisible = (idx, dim, cx, cz, mecas = MECAS) => mecas.some((m) => idx.illisibles.has(`${dim}|${cx},${cz}|${m}`));
 async function javaIndex(view) {
   if (!view._structJ) view._structJ = await javaStructureIndex(view.world);
   return view._structJ;
 }
+/**
+ * Mission 13/12 (H05) : chunks Java de la sortie présents mais non décodés (l'index des structures les ignore). R115-01 : aussi le chunk du DÉBUT
+ * de structure que ce chunk référence — ses pièces sont inconnues, pas absentes.
+ */
+const javaIllisible = (view, dim, chunks, id = null) => chunks.some(([cx, cz]) => view.world.chunkIllisible?.(DIM_NAME[dim], cx, cz)
+  || (id && (view._structJ?.get(dim)?.chunks.get(`${cx},${cz}`)?.refs?.[id] || []).some(([rx, rz]) => view.world.chunkIllisible?.(DIM_NAME[dim], rx, rz))));
 
 const byShare = (ok, n, rule, evidence) => r(ok === n ? PASS : ok ? PARTIAL : FAIL, rule, { covered: ok, of: n, ...evidence });
+const boitesBedrock = (bidx, dim, cx, cz, exp, mechanism = null) => (bidx.byChunk.get(`${dim}|${cx},${cz}`) || []).filter((z) => ((!mechanism || mechanism === '0x77') && z.src === '0x77' && z.name === exp.name)
+  || ((!mechanism || mechanism === '0x39') && z.src === '0x39' && exp.type !== null && exp.type !== undefined && z.type === exp.type)).map((z) => z.bb);
+/**
+ * Rapport F/G (F21) — couverture d'une zone d'une édition à l'AUTRE. Les bornes des deux éditions ne sont pas prouvées identiques au bloc
+ * près, et cette tolérance n'est PAS mesurée : elle ne peut donc ni excuser (avant : un bloc retiré de chaque face — 87,5 % du volume
+ * d'une boîte 4³ jamais contrôlé, une pièce fine réduite à un point) ni accuser. Trois volumes, sur la boîte ENTIÈRE :
+ *   `covered` : blocs dans une zone de la sortie ; `perdus` : blocs hors de toute zone même agrandie d'un bloc (perte certaine) ;
+ *   `not_judged` : blocs couverts seulement avec ce bloc de marge (écart observé, légitimité inconnue).
+ * Une perte certaine fait le verdict ; une marge seule = non évalué ; tout couvert = conforme. Les coupures au bord du chunk ne sont
+ * pas des faces : les zones de la colonne entière sont regardées, aucune bande n'est retirée (A27).
+ */
+/**
+ * R115-02 : un morceau dont l'enregistrement n'est pas décodé (`inconnu`) ne retient que SON volume non couvert (non jugé) ; une perte prouvée dans
+ * un autre chunk de la même zone reste une perte (avant : un seul chunk illisible rendait toute la zone non évaluée).
+ */
+const RAISON_ILLISIBLE = { bedrock: 'target-structure-record-unreadable', java: 'target-chunk-unreadable' };
+export function couvertureExacte(morceaux, rule, ed) {
+  let total = 0, couvert = 0, inconnu = 0;
+  for (const m of morceaux) { const v = volume(m.bb), c = volumeCouvert(m.bb, m.zones); total += v; couvert += c; if (m.inconnu) inconnu += v - c; }
+  const perdus = total - couvert - inconnu; const ev = { covered: couvert, of: total, unite: 'blocs', judged: total - inconnu, ...(inconnu ? { not_judged: inconnu } : {}), unites: unites('volume-de-la-source', total, inconnu ? null : undefined) };
+  return perdus ? r(couvert ? PARTIAL : FAIL, rule, inconnu ? { ...ev, perdus } : ev) : inconnu ? notEvaluated(RAISON_ILLISIBLE[ed], ev) : r(PASS, rule, ev);
+}
+export function couvertureToleree(morceaux, rule, ed = 'bedrock') {
+  let total = 0, exact = 0, large = 0, inconnu = 0;
+  for (const { bb, zones, inconnu: ill } of morceaux) { const v = volume(bb), e = volumeCouvert(bb, zones), l = volumeCouvert(bb, zones.map((z) => gonfle(z, 1))); total += v; exact += e; large += l; if (ill) inconnu += v - l; }
+  const perdus = total - large - inconnu, marge = large - exact;
+  const ev = { covered: exact, of: total, unite: 'blocs', unites: unites('volume-de-la-source', total, marge + inconnu ? null : undefined), judged: total - marge - inconnu, ...(marge + inconnu ? { not_judged: marge + inconnu } : {}), ...(marge ? { marge_non_mesuree: 'un bloc entre les bornes des deux éditions' } : {}), ...(inconnu ? { enregistrement_illisible: inconnu } : {}) };
+  if (perdus) return r(exact ? PARTIAL : FAIL, rule, { ...ev, perdus });
+  if (inconnu) return notEvaluated(RAISON_ILLISIBLE[ed], ev);
+  return marge ? notEvaluated('structure-bounds-one-block-tolerance-not-measured', ev) : r(PASS, rule, ev);
+}
+/** Même partage pour l'EXTENSION d'une zone : au-delà d'un bloc = certaine ; jusqu'à un bloc = observée, non jugée. */
+function extensionToleree(src, tgt, rule) {
+  const large = amputationExtension(src.map((b) => gonfle(b, 1)), tgt), exact = amputationExtension(src, tgt);
+  const marge = Math.max(0, exact.extension - large.extension);
+  const ev = { unite: 'blocs', source: exact.source, cible: exact.cible, commun: exact.commun, extension: large.extension, amputation_jugee_par: 'spawn_zone', judged: exact.cible - marge, ...(marge ? { not_judged: marge } : {}) };
+  return large.extension ? r(PARTIAL, rule, ev) : marge ? notEvaluated('structure-bounds-one-block-tolerance-not-measured', ev) : r(PASS, rule, ev);
+}
 const code = (spec, aspect) => (spec.startsWith('NE:') ? notEvaluated(spec.slice(3)) : spec.startsWith('NA:') ? r(NOT_APPLICABLE, `structure.${aspect}.${spec.slice(3)}`) : null);
 const opens = (view, aspect) => (view.world ? null : r(FAIL, `structure.${aspect}.world-opens`, { observed: REASON.WORLD_DOES_NOT_OPEN }));
 
@@ -105,51 +222,191 @@ function bedrockCovers(bidx, dim, exp, p, mechanism = null) {
   return false;
 }
 
-// Audit 09/11/2026 (N3) : structures SANS règle d'apparition dans le jeu (jar 26.3,
-// `worldgen/structure/<id>.json` : `spawn_overrides` = {}). Leur zone perdue ne change aucune apparition de
-// créature : l'écart reste compté, marqué secondaire (`minor_only`, table 1.6). Les chambres d'épreuve n'en
-// font pas partie : leurs `spawn_overrides` VIDENT toutes les catégories (aucune apparition naturelle).
-const SANS_REGLE_APPARITION = new Set(['minecraft:trail_ruins', 'minecraft:igloo']);
-export const secondaire = (id, v) => (v?.evaluated && v.status !== PASS && SANS_REGLE_APPARITION.has(String(id))
-  ? { ...v, evidence: { ...(v.evidence || {}), minor_only: true, note: `${id} : aucune règle d'apparition de créatures (spawn_overrides vide, jar 26.3)` } } : v);
-
-export async function evaluate(s, ctx) {
-  const out = await evaluerStructure(s, ctx);
-  if (out.spawn_zone && s.expected?.structure) for (const lv of ['direct', 'roundtrip']) out.spawn_zone[lv] = secondaire(s.expected.structure, out.spawn_zone[lv]);
-  return out;
+// R120-P0-1 (audit du 17/12/2026, décision de l'utilisateur) : la règle N3 (« sans règle d'apparition → secondaire », 2 structures
+// sur les 42 dont `spawn_overrides` est vide dans le jar 26.3) est RETIRÉE. Une structure perdue est CRITIQUE (table des classes) et
+// compte UNE fois par jambe : un verdict par structure (début de structure), pas un par pièce × chunk (avant : 69 mines = 13 719
+// verdicts). Le verdict cumule les volumes de toutes ses pièces ; il est porté par la première pièce du registre, les autres sont
+// « jugées avec la structure » (non évaluées, motif nommé, renvoi au porteur).
+const cleStructure = (s) => `${s.locator.dim}|${s.locator.start_chunk}|${s.expected?.structure}`;
+export const MOTIF_JUGEE_AVEC_STRUCTURE = 'structure-judged-as-a-whole';
+/** Verdict d'une structure entière à partir des verdicts de ses pièces (même jambe). */
+export function verdictStructure(vs, info) {
+  // (audit 3, P0-A) une pièce NON APPLICABLE (serveur Bedrock qui ne garde aucune donnée de cette structure) n'est ni un écart ni une
+  // conformité : toutes NA → la structure est NA ; sinon elles sont écartées du verdict (avant : comptées en échec → FAIL CRITIQUE)
+  const ev = vs.filter((v) => v?.evaluated && v.status !== NOT_APPLICABLE);
+  if (!ev.length) return vs.find((v) => v?.evaluated) || vs[0];
+  const ouvre = ev.find((v) => /world-opens$/.test(v.rule || '')); if (ouvre) return ouvre;
+  let covered = 0, of = 0, judged = 0, notJudged = 0, perdus = 0, echec = 0, nonJugees = 0;
+  for (const v of vs) {
+    if (v?.evaluated && v.status === NOT_APPLICABLE) continue;
+    const e = v?.evidence || {};
+    if (!v?.evaluated) { nonJugees++; notJudged += Number(e.of ?? e.not_judged ?? 0); continue; } // pièce non jugée : tout son volume connu
+    covered += Number(e.covered ?? 0); of += Number(e.of ?? 0); judged += Number(e.judged ?? e.of ?? 0); notJudged += Number(e.not_judged ?? 0);
+    if (v.status !== PASS) { echec++; perdus += Number(e.perdus ?? Math.max(0, Number(e.judged ?? e.of ?? 0) - Number(e.covered ?? 0))); }
+  }
+  const premier = ev.find((v) => v.status !== PASS) || ev[0];
+  const statut = !echec ? PASS : echec === ev.length && !covered && !nonJugees ? FAIL : PARTIAL; // (audit 3, P2-4) pièces non jugées : la perte totale n'est pas prouvée
+  const preuve = { unite_de_compte: 'structure', structure: info.structure, start_chunk: info.start_chunk, pieces: vs.length, pieces_jugees: ev.length, pieces_en_ecart: echec, ...(nonJugees ? { pieces_non_jugees: nonJugees } : {}),
+    covered, of, unite: 'blocs', judged, ...(notJudged ? { not_judged: notJudged } : {}), ...(echec ? { perdus } : {}), unites: unites('volume-de-la-source', of, notJudged ? null : undefined) };
+  return r(statut, premier.rule, preuve);
 }
 
+export async function prepare(ctx, subjects = [], tous = subjects) {
+  ctx._structSourceIllisibles = new Map();
+  ctx._structPieces = new Map(); // R120-P0-1 : pièces d'une même structure, dans l'ordre du registre
+  for (const s of tous) if (s.locator.kind === 'java_piece') { const k = cleStructure(s); if (!ctx._structPieces.has(k)) ctx._structPieces.set(k, []); ctx._structPieces.get(k).push(s); }
+  ctx._structPorteur = new Map(); for (const s of subjects) if (s.locator.kind === 'java_piece' && !ctx._structPorteur.has(cleStructure(s))) ctx._structPorteur.set(cleStructure(s), s); // porteur = 1re pièce NOTÉE (notation ciblée : celle visée)
+  for (const s of subjects) if (s.locator.kind === 'bedrock_unreadable' || s.locator.kind === 'java_unreadable') { const k = s.locator.dim; if (!ctx._structSourceIllisibles.has(k)) ctx._structSourceIllisibles.set(k, new Set()); ctx._structSourceIllisibles.get(k).add(`${s.locator.chunk.join(',')}|${s.expected.key}`); }
+}
+export async function evaluate(s, ctx) {
+  if (s.locator.kind !== 'java_piece') return evaluerStructure(s, ctx);
+  // R120-P0-1 : un verdict par structure, porté par sa première pièce
+  const g = ctx._structPieces?.get(cleStructure(s)) || [s];
+  const porteur = ctx._structPorteur?.get(cleStructure(s)) || g[0];
+  if (porteur !== s) { const ne = notEvaluated(MOTIF_JUGEE_AVEC_STRUCTURE, { porteur: porteur.id }); return { spawn_zone: { direct: ne, roundtrip: ne } }; }
+  const parPiece = []; for (const p of g) parPiece.push((await evaluerStructure(p, ctx)).spawn_zone);
+  const info = { structure: s.expected?.structure, start_chunk: s.locator.start_chunk };
+  return { spawn_zone: { direct: verdictStructure(parPiece.map((x) => x.direct), info), roundtrip: verdictStructure(parPiece.map((x) => x.roundtrip), info) } };
+}
+
+// Contre-audit r114 (A07) : amputation et EXTENSION mesurées séparément sur l'union des zones d'un chunk (une zone agrandie
+// déplace les apparitions de créatures : fermes). Au retour (même édition, même règle) : exact ; à l'aller, l'extension au-delà
+// d'un bloc autour des pièces sources (mêmes bornes non prouvées au bloc près) ; zone `full` Java plus grande par la règle native :
+// non jugée à l'aller.
+const parEtendue = (ae, rule, avecAmputation) => {
+  const n = ae.extension + (avecAmputation ? ae.amputation : 0);
+  const ev = { unite: 'blocs', source: ae.source, cible: ae.cible, commun: ae.commun, amputation: ae.amputation, extension: ae.extension, ...(avecAmputation ? {} : { amputation_jugee_par: 'spawn_zone' }) };
+  return !n ? r(PASS, rule, ev) : r(avecAmputation && !ae.commun ? FAIL : PARTIAL, rule, ev);
+};
+async function etendue(s, ctx) {
+  const L = s.locator, A = s.aspects, e = s.expected; const out = {};
+  const dim = DIM_NUM[L.dim]; const [cx, cz] = L.chunk;
+  for (const lv of ['direct', 'roundtrip']) {
+    let v = code(A.spawn_zone_extent[lv], 'spawn_zone_extent');
+    if (!v) v = !ctx[lv] ? notEvaluated(REASON.NO_ROUNDTRIP) : opens(ctx[lv], 'spawn_zone_extent');
+    if (!v) {
+      const cible = ctx[lv];
+      const clip = (l) => l.map((b) => coupeColonne(b, cx, cz)).filter(boiteValide);
+      // Mission 13/12 (H05) : enregistrement de zone de la sortie illisible dans ce chunk — une couverture nulle NON OBSERVÉE ne prouve pas une
+      // étendue conforme (avant : 125 blocs sans zone lue = PASS) ; une extension prouvée par les zones lisibles reste comptée.
+      const inconnu = (x) => (x.evaluated && (x.status === PASS || !x.evidence?.extension) ? notEvaluated('target-structure-record-unreadable', { ...(x.evidence || {}) }) : x);
+      if (L.kind === 'java_zone') {
+        if (lv === 'roundtrip') { v = parEtendue(amputationExtension(e.boxes, clip(javaBoitesDuChunk(await javaIndex(cible), dim, e.structure, cx, cz))), 'structure.spawn_zone_extent.roundtrip.java-rule', false /* (audit 3, P1-B) amputation : spawn_zone, par structure */); if (javaIllisible(cible, dim, [[cx, cz]], e.structure)) v = inconnu(v); }
+        else { const b = await bedrockIndex(cible); const t = clip(boitesBedrock(b, dim, cx, cz, e.bedrock)); v = extensionToleree(e.pieces, t, 'structure.spawn_zone_extent.direct.bedrock-zone'); if (illisible(b, dim, cx, cz)) v = inconnu(v); }
+      } else {
+        const exp = e.src === '0x39' ? { name: null, type: e.bedrock.type } : { name: e.bedrock.name, type: null };
+        if (lv === 'roundtrip') { const b = await bedrockIndex(cible); v = parEtendue(amputationExtension(e.boxes, clip(boitesBedrock(b, dim, cx, cz, exp, e.src))), 'structure.spawn_zone_extent.roundtrip.same-mechanism', false); if (illisible(b, dim, cx, cz, [e.src])) v = inconnu(v); }
+        else { const t = clip(javaBoitesDuChunk(await javaIndex(cible), dim, e.structure, cx, cz)); v = extensionToleree(e.boxes, t, 'structure.spawn_zone_extent.direct.java-rule'); if (javaIllisible(cible, dim, [[cx, cz]], e.structure)) v = inconnu(v); }
+      }
+    }
+    out[lv] = v;
+  }
+  return out;
+}
+// Contre-audit r114 (A07) : structures ENTIÈREMENT ajoutées au retour (même édition) — débuts Java / zones Bedrock que la source
+// n'a pas. À l'aller (autre édition) : inventaire non automatisé, dit comme tel.
+async function structuresAjoutees(s, ctx) {
+  const v0 = code(s.aspects.added_structures.roundtrip, 'added_structures') || (!ctx.roundtrip ? notEvaluated(REASON.NO_ROUNDTRIP) : opens(ctx.roundtrip, 'added_structures'));
+  if (v0) return v0;
+  const dim = DIM_NUM[s.locator.dim]; const plus = []; let inconnus = 0;
+  // Mission 13/12 (H03) : enregistrements de la SOURCE non décodés (registre) — une zone de la sortie à cet endroit n'est pas un ajout certain
+  const srcIll = ctx._structSourceIllisibles?.get(s.locator.dim) || new Set();
+  if (ctx.roundtrip.edition === 'java') {
+    const att = new Set(s.expected.starts || []);
+    const d = (await javaIndex(ctx.roundtrip)).get(dim);
+    for (const [sk, e] of d?.chunks || []) for (const id of Object.keys(e.starts || {})) if (!att.has(`${sk}|${id}`)) { if (srcIll.has(`${sk}|chunk`)) inconnus++; else plus.push(`${sk}|${id}`); } // (R115-01) début source non décodé ici
+    inconnus += ctx.roundtrip.world.chunksIllisibles?.(s.locator.dim).length || 0; // chunks de la sortie non décodés : débuts inconnus
+  } else {
+    // inventaire COMPLET de la source (sans filtre de terrain) quand le registre le porte — contrôle d'identité du 09/12 : B03 contre
+    // lui-même donnait des zones « ajoutées » dont le chunk central n'a pas de terrain (inventaire filtré)
+    const att = new Set(s.expected.zones_completes || s.expected.zones || []);
+    const b = await bedrockIndex(ctx.roundtrip);
+    for (const z of b.zones) { if (z.dim !== dim) continue; const k = `${z.cx},${z.cz}|${z.src === '0x39' ? `0x39|${z.type}` : `0x77|${z.name}`}`; if (att.has(k)) continue; if (srcIll.has(`${z.cx},${z.cz}|${z.src}`)) { inconnus++; continue; } plus.push(k); }
+    inconnus += b.unreadable.filter((u) => u.dim === dim).length; // (H03) enregistrement de la sortie illisible : jamais « aucun ajout »
+  }
+  const u = [...new Set(plus)].sort(); const nj = inconnus ? { not_judged: inconnus, enregistrements_illisibles: inconnus } : {};
+  return u.length ? r(FAIL, `structure.added_structures.roundtrip`, { ajoutees: cap(u, 12), count: u.length, ...nj }) : inconnus ? notEvaluated('structure-records-unreadable', nj) : r(PASS, 'structure.added_structures.roundtrip');
+}
+// Contre-audit r114 (A07, 09/12) : structures AJOUTÉES à l'aller. Seules les structures dont un monde Bedrock natif du corpus stocke la
+// donnée (JAVA_WITH_NATIVE_BEDROCK_DATA) sont jugées : pour les autres, l'absence de donnée Bedrock à la source ne prouve rien (non jugées,
+// comptées). Java → Bedrock : zone de la sortie dans un chunk que la source ne couvre pas de cette structure. Bedrock → Java : début Java
+// de la sortie dans un chunk sans zone Bedrock de cette structure à la source (inventaire complet, sans filtre de terrain).
+async function structuresAjouteesAller(s, ctx) {
+  const v0 = code(s.aspects.added_structures.direct, 'added_structures') || (!ctx.direct ? notEvaluated('no-direct-output') : opens(ctx.direct, 'added_structures'));
+  if (v0) return v0;
+  const dim = DIM_NUM[s.locator.dim]; const plus = []; let nonJuges = 0, illisibles = 0;
+  const natif = (javaId) => JAVA_WITH_NATIVE_BEDROCK_DATA.has(javaId);
+  const srcIll = ctx._structSourceIllisibles?.get(s.locator.dim) || new Set(); const positionsIll = [...srcIll].map((k) => k.split('|')[0].split(',').map(Number));
+  const procheIllisible = (cx, cz) => positionsIll.some(([x, z]) => Math.max(Math.abs(x - cx), Math.abs(z - cz)) <= 8);
+  if (ctx.direct.edition === 'bedrock') {
+    if (!s.expected.attendus_bedrock) return notEvaluated('registry-predates-direct-structure-inventory');
+    const att = new Set(s.expected.attendus_bedrock);
+    const b = await bedrockIndex(ctx.direct); const zones = b.zones;
+    illisibles += b.unreadable.filter((u) => u.dim === dim).length; // (H03)
+    for (const z of zones) {
+      if (z.dim !== dim) continue;
+      const k = `${z.cx},${z.cz}|${z.src === '0x39' ? `0x39|${z.type}` : `0x77|${z.name}`}`; if (att.has(k)) continue;
+      const jid = z.src === '0x39' ? SPAWN_TYPE_TO_JAVA[z.type] : javaIdOfBedrock(z.name);
+      if (!jid || !natif(jid)) { nonJuges++; continue; }
+      // (H03, R115-02) source Java : chunk non décodé à moins de 8 chunks (portée des références de structure du jeu) — la source pouvait y porter le début
+      if (procheIllisible(z.cx, z.cz)) { illisibles++; continue; }
+      plus.push(k);
+    }
+  } else {
+    if (!s.expected.zones_completes) return notEvaluated('registry-predates-direct-structure-inventory');
+    const att = new Set(s.expected.zones_completes);
+    const d = (await javaIndex(ctx.direct)).get(dim);
+    for (const [sk, e] of d?.chunks || []) for (const id of Object.keys(e.starts || {})) {
+      if (!natif(id)) { nonJuges++; continue; }
+      if (att.has(`${sk}|0x77|${bedrockNameOfJava(id)}`) || (JAVA_TO_SPAWN_TYPE[id] !== undefined && att.has(`${sk}|0x39|${JAVA_TO_SPAWN_TYPE[id]}`))) continue;
+      if (srcIll.has(`${sk}|0x77`) || srcIll.has(`${sk}|0x39`)) { illisibles++; continue; } // (H03) zone source non décodée ici
+      plus.push(`${sk}|${id}`);
+    }
+    illisibles += ctx.direct.world.chunksIllisibles?.(s.locator.dim).length || 0;
+  }
+  const u = [...new Set(plus)].sort(); const nj = nonJuges || illisibles ? { not_judged: nonJuges + illisibles, ...(nonJuges ? { motif_non_juges: 'structure sans donnée Bedrock native de référence' /* (R123-T1) texte : non_juges est un compteur (lib/couverture.mjs) */ } : {}), ...(illisibles ? { enregistrements_illisibles: illisibles } : {}) } : {};
+  return u.length ? r(FAIL, 'structure.added_structures.direct', { ajoutees: cap(u, 12), count: u.length, ...nj }) : illisibles ? notEvaluated('structure-records-unreadable', nj) : r(PASS, 'structure.added_structures.direct', nj);
+}
 async function evaluerStructure(s, ctx) {
   const L = s.locator, A = s.aspects;
-  if (L.kind === 'bedrock_unreadable') return { spawn_zone: { direct: code(A.spawn_zone.direct, 'spawn_zone'), roundtrip: code(A.spawn_zone.roundtrip, 'spawn_zone') } };
+  if (L.kind === 'bedrock_unreadable' || L.kind === 'java_unreadable') return { spawn_zone: { direct: code(A.spawn_zone.direct, 'spawn_zone'), roundtrip: code(A.spawn_zone.roundtrip, 'spawn_zone') } };
   if (L.kind === 'bedrock_zone') {
-    const pts = testPoints(s.expected.bb);
     const dim = DIM_NUM[L.dim];
     let direct = opens(ctx.direct, 'spawn_zone');
-    if (!direct) { const j = await javaIndex(ctx.direct); direct = byShare(pts.filter((p) => javaStructureAt(j, dim, s.expected.structure, p)).length, pts.length, 'structure.spawn_zone.direct.java-rule'); }
+    if (!direct) { const j = await javaIndex(ctx.direct); const parts = parChunk(s.expected.bb); direct = couvertureToleree(parts.map((c) => ({ bb: c.bb, zones: javaBoitesDuChunk(j, dim, s.expected.structure, c.cx, c.cz), inconnu: javaIllisible(ctx.direct, dim, [[c.cx, c.cz]], s.expected.structure) })), 'structure.spawn_zone.direct.java-rule', 'java'); }
     let rt;
     if (!ctx.roundtrip) rt = notEvaluated(REASON.NO_ROUNDTRIP);
     else rt = opens(ctx.roundtrip, 'spawn_zone');
     if (!rt) {
       const b = await bedrockIndex(ctx.roundtrip);
       const exp = s.expected.src === '0x39' ? { name: null, type: s.expected.bedrock.type } : { name: s.expected.bedrock.name, type: null };
-      rt = byShare(pts.filter((p) => bedrockCovers(b, dim, exp, p, s.expected.src)).length, pts.length, 'structure.spawn_zone.roundtrip.same-mechanism');
+      const parts = parChunk(s.expected.bb);
+      rt = couvertureExacte(parts.map((c) => ({ bb: c.bb, zones: boitesBedrock(b, dim, c.cx, c.cz, exp, s.expected.src), inconnu: illisible(b, dim, c.cx, c.cz, [s.expected.src]) })), 'structure.spawn_zone.roundtrip.same-mechanism', 'bedrock');
     }
     return { spawn_zone: { direct, roundtrip: rt } };
   }
+  if (L.kind === 'structures_ajoutees') return { added_structures: { direct: await structuresAjouteesAller(s, ctx), roundtrip: await structuresAjoutees(s, ctx) } };
+  if (L.kind === 'java_zone' || L.kind === 'bedrock_extent') return { spawn_zone_extent: await etendue(s, ctx) };
   if (L.kind === 'java_piece') {
     const dim = DIM_NUM[L.dim];
     let direct = code(A.spawn_zone.direct, 'spawn_zone');
     if (!direct) direct = opens(ctx.direct, 'spawn_zone');
     if (!direct) {
       const b = await bedrockIndex(ctx.direct);
-      direct = bedrockCovers(b, dim, s.expected.bedrock, L.pos) ? r(PASS, 'structure.spawn_zone.direct.bedrock-zone') : r(FAIL, 'structure.spawn_zone.direct.bedrock-zone', { observed: 'not-covered' });
+      if (s.expected.bb) direct = couvertureToleree([{ bb: s.expected.bb, zones: boitesBedrock(b, dim, L.chunk[0], L.chunk[1], s.expected.bedrock), inconnu: illisible(b, dim, L.chunk[0], L.chunk[1]) }], 'structure.spawn_zone.direct.bedrock-zone', 'bedrock');
+      else direct = bedrockCovers(b, dim, s.expected.bedrock, L.pos) ? r(PASS, 'structure.spawn_zone.direct.bedrock-zone') : r(FAIL, 'structure.spawn_zone.direct.bedrock-zone', { observed: 'not-covered' });
     }
-    let rt = code(A.spawn_zone.roundtrip, 'spawn_zone');
+    // (audit 3, P1-B) structure à zone « full » (monument, avant-poste, cité antique) : sa perte au retour est jugée ici, par structure
+    // (CRITIQUE), sur ses pièces ; la zone par chunk (java_zone) ne juge plus que son EXTENSION (avant : amputation et perte comptées par chunk, MAJEUR)
+    let rt = code(A.spawn_zone.roundtrip === 'NE:roundtrip-judged-by-java-zone' ? 'JAVA_PIECE' : A.spawn_zone.roundtrip, 'spawn_zone');
     if (!rt) rt = !ctx.roundtrip ? notEvaluated(REASON.NO_ROUNDTRIP) : opens(ctx.roundtrip, 'spawn_zone');
     if (!rt) {
       const j = await javaIndex(ctx.roundtrip);
-      rt = javaStructureAt(j, dim, s.expected.structure, L.pos) ? r(PASS, 'structure.spawn_zone.roundtrip.java-rule') : r(FAIL, 'structure.spawn_zone.roundtrip.java-rule', { observed: 'not-covered' });
+      const inconnu = javaIllisible(ctx.roundtrip, dim, [L.chunk], s.expected.structure);
+      rt = s.expected.bb ? couvertureExacte([{ bb: s.expected.bb, zones: javaBoitesDuChunk(j, dim, s.expected.structure, L.chunk[0], L.chunk[1]), inconnu }], 'structure.spawn_zone.roundtrip.java-rule', 'java')
+        : javaStructureAt(j, dim, s.expected.structure, L.pos) ? r(PASS, 'structure.spawn_zone.roundtrip.java-rule') : inconnu ? notEvaluated('target-chunk-unreadable') : r(FAIL, 'structure.spawn_zone.roundtrip.java-rule', { observed: 'not-covered' });
+      // R128-97 (règle 483) : morceau dans un chunk inachevé que le jeu refait, structure comprise — retiré des comptes comme ses blocs (règle 480)
+      if (rt.status === FAIL) { const src = ctx._terrainSource || (ctx._structSource ||= ctx.worldId ? await openSource(ctx.worldId) : null); if (src && await chunkRefaitEn(src, ctx.roundtrip, L.dim, L.chunk[0], L.chunk[1])) rt = notEvaluated('unfinished-source-chunk-generated-by-target-game', { observed: 'chunk-missing' }); }
     }
     return { spawn_zone: { direct, roundtrip: rt } };
   }
@@ -164,7 +421,8 @@ async function evaluerStructure(s, ctx) {
       const t = w.chunkTags(dim, cx, cz);
       if (!t) continue;
       const f = t.get('54');
-      if ((f && f.length >= 4 && f.readInt32LE(0) === 2) || [...t.keys()].some((k) => k.startsWith('47:'))) finished++;
+      // audit r114 (C9) : « fini » = chunk ENREGISTRÉ (clé Version ou sous-chunk) ; FinalizedState seul = généré par le jeu
+      if ((f && f.length >= 4 && f.readInt32LE(0) === 2 && chunkEnregistre(t)) || [...t.keys()].some((k) => k.startsWith('47:'))) finished++;
       else other++;
     }
     direct = byShare(chunks.length - finished, chunks.length, 'structure.generation_frontier.direct.left-to-generate', { written_as_finished: finished, written_other_keys_only: other });
@@ -175,7 +433,10 @@ async function evaluerStructure(s, ctx) {
     const j = await javaIndex(ctx.roundtrip);
     const st = j.get(DIM_NUM[L.dim])?.statuses || new Map();
     const finished = chunks.filter(([cx, cz]) => { const x = st.get(`${cx},${cz}`); return x !== undefined && !JAVA_STATUS_BEFORE_FEATURES.has(x); }).length;
-    rt = byShare(chunks.length - finished, chunks.length, 'structure.generation_frontier.roundtrip.not-finished', { back_as_finished: finished });
+    // (R115-01) chunk présent mais non décodé : son statut est inconnu — avant, compté « laissé à générer »
+    const ill = chunks.filter(([cx, cz]) => ctx.roundtrip.world.chunkIllisible?.(L.dim, cx, cz)).length;
+    const nj = ill ? { judged: chunks.length - ill, not_judged: ill } : {};
+    rt = ill && !finished ? notEvaluated('target-chunk-unreadable', nj) : byShare(chunks.length - finished - ill, chunks.length, 'structure.generation_frontier.roundtrip.not-finished', { back_as_finished: finished, ...nj });
   }
   return { generation_frontier: { direct, roundtrip: rt } };
 }

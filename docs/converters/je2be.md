@@ -1,5 +1,7 @@
 # je2be in MCCB v1.3
 
+**MCCB 2026-12** grades again the worlds je2be converted for MCCB 2026-11 (same version, same files); results in `results/2026-12/`.
+
 ## MCCB 2026-11
 
 Same build as in v1.3: je2be-core commit `8dfc4de1ba5c7f72e804abea8663380c0dbd5680`, its `example/` programs `j2b` and

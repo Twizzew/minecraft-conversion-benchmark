@@ -73,7 +73,7 @@ export function decodeHardcodedSpawners(buf) {
  *   int32 nB, nB × { key, frontier, d, enclosing } (the others).
  *   Owner of each box: by tail register when the two structures belong to different registers,
  *   otherwise keys above the frontier key belong to the FIRST structure. Each structure has
- *   exactly one enclosing box. Any other shape: null (never guessed).
+ *   exactly one enclosing box (none allowed when the tail registers give the owner, R128-54). Any other shape: null (never guessed).
  */
 const TEMPLATE_STRUCTURES = new Set(['minecraft:trial_chambers', 'minecraft:trail_ruins']);
 export function decodeStructureRecord(buf) {
@@ -107,10 +107,18 @@ export function decodeStructureRecord(buf) {
       e.inline = true;
     }
   }
-  const result = (groups) => groups.map(([name, boxes]) => ({ name, boxes: boxes.map((b) => b.bb) }));
-  if (n === 1 || entries.every((e) => e.inline)) return result(entries.map((e) => [e.name, e.boxes]));
-  if (n !== 2) return null;
+  // R123-FP4 : chaque boîte garde le drapeau « englobante » de la queue quand elle en a une (`enclosing` : true / false), sinon null (forme sans queue).
+  const result = (groups) => groups.map(([name, boxes]) => ({ name, boxes: boxes.map((b) => b.bb), enclosing: boxes.map((b) => (reg.has(b.key) ? reg.get(b.key).enclosing === 1 : null)) }));
   const reg = new Map();
+  if (n === 1 || entries.every((e) => e.inline)) {
+    // R123-FP4 : une queue après les boîtes (même forme qu'avec deux structures) porte le drapeau d'englobante de chacune. Lue seulement si elle
+    // occupe EXACTEMENT la fin de l'enregistrement et nomme toutes les boîtes ; sinon ignorée (forme sans queue : repli géométrique).
+    const queue = new Map(); let q = o, ok = q + 4 <= buf.length;
+    if (ok) { const a = buf.readInt32LE(q); q += 4; ok = a >= 0 && a <= 4096 && q + 12 * a + 4 <= buf.length; if (ok) { for (let i = 0; i < a; i++, q += 12) queue.set(buf.readInt32LE(q), { template: true, enclosing: buf.readInt32LE(q + 8) }); const b = buf.readInt32LE(q); q += 4; ok = b >= 0 && b <= 4096 && q + 16 * b === buf.length; if (ok) for (let i = 0; i < b; i++, q += 16) queue.set(buf.readInt32LE(q), { template: false, enclosing: buf.readInt32LE(q + 12) }); } }
+    if (ok && entries.every((e) => e.boxes.every((b) => queue.has(b.key)))) for (const [k, v] of queue) reg.set(k, v);
+    return result(entries.map((e) => [e.name, e.boxes]));
+  }
+  if (n !== 2) return null;
   if (o + 4 > buf.length) return null;
   const nA = buf.readInt32LE(o); o += 4;
   if (nA < 0 || nA > 4096 || o + 12 * nA + 4 > buf.length) return null;
@@ -120,13 +128,15 @@ export function decodeStructureRecord(buf) {
   for (let i = 0; i < nB; i++, o += 16) reg.set(buf.readInt32LE(o), { template: false, enclosing: buf.readInt32LE(o + 12) });
   const [first, last] = entries;
   const all = last.boxes;
-  let ofFirst;
+  let ofFirst, parRegistre = false;
   if (TEMPLATE_STRUCTURES.has(first.name) !== TEMPLATE_STRUCTURES.has(last.name) && all.every((b) => reg.has(b.key))) {
-    ofFirst = (b) => reg.get(b.key).template === TEMPLATE_STRUCTURES.has(first.name);
+    parRegistre = true; ofFirst = (b) => reg.get(b.key).template === TEMPLATE_STRUCTURES.has(first.name);
   } else if (frontier > 0) ofFirst = (b) => b.key > frontier;
   else return null;
   const g1 = all.filter(ofFirst), g2 = all.filter((b) => !ofFirst(b));
-  for (const g of [g1, g2]) if (g.length && reg.size && g.filter((b) => reg.get(b.key)?.enclosing === 1).length !== 1) return null;
+  // R128-54 : appartenance donnée par la QUEUE (deux registres) = sans ambiguïté, même si aucune boîte de la structure n'est marquée englobante (J03, WorldSwitch : avant-poste
+  // + chambre des épreuves, 6 enregistrements dits illisibles à tort) ; deux englobantes, ou aucune quand l'appartenance vient de la clé frontière : toujours refusé.
+  for (const g of [g1, g2]) { const m = g.filter((b) => reg.get(b.key)?.enclosing === 1).length; if (g.length && reg.size && m !== 1 && !(m === 0 && parRegistre)) return null; }
   return result([[first.name, g1], [last.name, g2]]);
 }
 
@@ -153,7 +163,7 @@ export function bedrockStructureZones(world) {
     if (b77) {
       const recs = decodeStructureRecord(b77);
       if (!recs) unreadable.push({ dim, cx, cz, key: '0x77' });
-      else for (const e of recs) rec77.push({ dim, cx, cz, name: e.name, boxes: e.boxes });
+      else for (const e of recs) rec77.push({ dim, cx, cz, name: e.name, boxes: e.boxes, enclosing: e.enclosing });
     }
   }
   const groups = new Map();
@@ -168,11 +178,14 @@ export function bedrockStructureZones(world) {
         const [x, z] = k.split(',').map(Number);
         for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nk = `${x + a},${z + b}`; if (byChunk.has(nk) && !seen.has(nk)) { seen.add(nk); stack.push(nk); } }
       }
-      let U = null;
-      for (const m of members) for (const bb of m.boxes) U = U ? union(U, bb) : bb.slice();
+      let U = null, nb = 0;
+      for (const m of members) for (const bb of m.boxes) { U = U ? union(U, bb) : bb.slice(); nb++; }
       for (const m of members) {
-        const enclosing = U && [Math.max(U[0], m.cx * 16), U[1], Math.max(U[2], m.cz * 16), Math.min(U[3], m.cx * 16 + 15), U[4], Math.min(U[5], m.cz * 16 + 15)].join(',');
-        for (const bb of m.boxes) if (bb.join(',') !== enclosing) zones.push({ dim: m.dim, id: javaIdOfBedrock(m.name), name: m.name, bb, src: '0x77', cx: m.cx, cz: m.cz });
+        // R123-FP4 : l'englobante est désignée par le DRAPEAU de la queue quand l'enregistrement en a une (avant : seulement par la géométrie, qui
+        // effaçait une pièce seule dans sa grappe — union = la pièce elle-même — alors que la queue la marquait non englobante). Repli géométrique
+        // sans queue, et seulement si la grappe a au moins deux boîtes (une boîte seule n'est pas reconnaissable).
+        const enclosing = U && nb > 1 && [Math.max(U[0], m.cx * 16), U[1], Math.max(U[2], m.cz * 16), Math.min(U[3], m.cx * 16 + 15), U[4], Math.min(U[5], m.cz * 16 + 15)].join(',');
+        m.boxes.forEach((bb, i) => { const d = m.enclosing?.[i]; if (d === true || (d !== false && bb.join(',') === enclosing)) return; zones.push({ dim: m.dim, id: javaIdOfBedrock(m.name), name: m.name, bb, src: '0x77', cx: m.cx, cz: m.cz }); });
       }
     }
   }
@@ -195,6 +208,12 @@ export function indexZonesByChunk(zones) {
 }
 
 const unpackChunkPos = (l) => { const v = BigInt.asIntN(64, BigInt(l)); return [Number(BigInt.asIntN(32, v)), Number(v >> 32n)]; };
+
+/** (R128-97) Références [id, cx, cz] et débuts valables d'un chunk Java. */
+export function structuresDuChunk(tag) {
+  const st = plain(get(get(tag, 'Level') || tag, 'structures')) || {};
+  return { refs: Object.entries(st.References || {}).flatMap(([id, l]) => (l || []).map((x) => [id, ...unpackChunkPos(x)])), debuts: new Set(Object.entries(st.starts || {}).filter(([, s]) => s && s.id !== 'INVALID').map(([id]) => id)) };
+}
 
 /**
  * Structure data and generation status of a Java world.
@@ -233,6 +252,83 @@ export async function javaStructureIndex(world, { keepEmptyFlag = false } = {}) 
   return out;
 }
 
+
+/**
+ * Règle « full » (MCCB 2026-11-28, version 2 de la règle de zone, OPTIONNELLE : MCCB_REGLE_ZONE=2).
+ * Bytecode Java 26.3 : pour une structure dont `spawn_overrides` est en `bounding_box: full`, le jeu
+ * teste `StructureStart.getBoundingBox()` = union des pièces, gonflée de 12 (`Structure.adjustBoundingBox`)
+ * si la structure adapte le terrain. Données du jar 26.3 : monument (full, sans adaptation — boîte
+ * reconstruite), pillager_outpost (full, beard_thin), ancient_city (full, beard_box) ; les autres
+ * structures à zone sont en `piece`. La règle v1 (`javaStructureAt`) reste la règle historique.
+ */
+export const JAVA_FULL_SPAWN = new Map([['minecraft:monument', 0], ['minecraft:pillager_outpost', 12], ['minecraft:ancient_city', 12]]);
+export function javaStructureAtV2(index, dim, id, p) {
+  if (!JAVA_FULL_SPAWN.has(id)) return javaStructureAt(index, dim, id, p);
+  const d = index.get(dim);
+  if (!d) return false;
+  const g = JAVA_FULL_SPAWN.get(id);
+  const c = d.chunks.get(`${p[0] >> 4},${p[2] >> 4}`);
+  for (const [rx, rz] of c?.refs?.[id] || []) {
+    const boxes = d.chunks.get(`${rx},${rz}`)?.starts?.[id] || [];
+    if (!boxes.length) continue;
+    const u = boxes.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2]),
+      Math.max(a[3], b[3]), Math.max(a[4], b[4]), Math.max(a[5], b[5])]);
+    if (inBox(p, [u[0] - g, u[1] - g, u[2] - g, u[3] + g, u[4] + g, u[5] + g])) return true;
+  }
+  return false;
+}
+
+/**
+ * Audit r114 (C4) — boîtes que le jeu Java teste pour les points d'UN chunk (règle du jeu, version 2) : les débuts de
+ * structure que ce chunk RÉFÉRENCE ; structure en `bounding_box: full` : l'union des pièces (gonflée si le terrain est adapté),
+ * sinon chaque pièce.
+ */
+export function javaBoitesDuChunk(index, dim, id, cx, cz) {
+  const d = index.get(dim); if (!d) return [];
+  const out = [];
+  for (const [rx, rz] of d.chunks.get(`${cx},${cz}`)?.refs?.[id] || []) {
+    const boxes = d.chunks.get(`${rx},${rz}`)?.starts?.[id] || [];
+    if (!boxes.length) continue;
+    if (!JAVA_FULL_SPAWN.has(id)) { out.push(...boxes); continue; }
+    const g = JAVA_FULL_SPAWN.get(id); const u = boxes.reduce(union);
+    out.push([u[0] - g, u[1] - g, u[2] - g, u[3] + g, u[4] + g, u[5] + g]);
+  }
+  return out;
+}
+/** Nombre de blocs de la boîte `bb` couverts par l'UNION des boîtes `boxes` (bornes entières, incluses). */
+export function volumeCouvert(bb, boxes) {
+  const cl = boxes.map((b) => [Math.max(b[0], bb[0]), Math.max(b[1], bb[1]), Math.max(b[2], bb[2]), Math.min(b[3], bb[3]), Math.min(b[4], bb[4]), Math.min(b[5], bb[5])]).filter(validBox);
+  if (!cl.length) return 0;
+  const axe = (a, b) => [...new Set(cl.flatMap((x) => [x[a], x[b] + 1]))].sort((p, q) => p - q);
+  const xs = axe(0, 3), ys = axe(1, 4), zs = axe(2, 5);
+  let v = 0;
+  for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < ys.length; j++) for (let k = 0; k + 1 < zs.length; k++) {
+    const x = xs[i], y = ys[j], z = zs[k];
+    if (cl.some((b) => x >= b[0] && x <= b[3] && y >= b[1] && y <= b[4] && z >= b[2] && z <= b[5])) v += (xs[i + 1] - x) * (ys[j + 1] - y) * (zs[k + 1] - z);
+  }
+  return v;
+}
+/** Contre-audit r114 (A07) : volume de l'UNION de boîtes (bornes entières incluses). */
+export function volumeUnion(boxes) {
+  const v = boxes.filter(validBox); if (!v.length) return 0;
+  return volumeCouvert(v.reduce(union), v);
+}
+/** Contre-audit r114 (A07) : volumes de l'union source, de l'union cible, de leur intersection — amputation et extension SÉPARÉES. */
+export function amputationExtension(src, tgt) {
+  const a = volumeUnion(src), b = volumeUnion(tgt);
+  const inter = !a || !b ? 0 : a + b - volumeUnion([...src, ...tgt]);
+  return { source: a, cible: b, commun: inter, amputation: a - inter, extension: b - inter };
+}
+export const gonfle = (bb, g) => [bb[0] - g, bb[1] - g, bb[2] - g, bb[3] + g, bb[4] + g, bb[5] + g];
+export const coupeColonne = (bb, cx, cz) => [Math.max(bb[0], cx * 16), bb[1], Math.max(bb[2], cz * 16), Math.min(bb[3], cx * 16 + 15), bb[4], Math.min(bb[5], cz * 16 + 15)];
+export const boiteValide = validBox;
+export const volume = (bb) => (validBox(bb) ? (bb[3] - bb[0] + 1) * (bb[4] - bb[1] + 1) * (bb[5] - bb[2] + 1) : 0);
+/** Découpe `bb` par chunk : [{ cx, cz, bb }]. */
+export function parChunk(bb) {
+  const out = [];
+  for (let cx = bb[0] >> 4; cx <= bb[3] >> 4; cx++) for (let cz = bb[2] >> 4; cz <= bb[5] >> 4; cz++) out.push({ cx, cz, bb: [Math.max(bb[0], cx * 16), bb[1], Math.max(bb[2], cz * 16), Math.min(bb[3], cx * 16 + 15), bb[4], Math.min(bb[5], cz * 16 + 15)] });
+  return out;
+}
 
 /** Java rule: is point p inside a piece of structure `id` for the game? */
 export function javaStructureAt(index, dim, id, p) {

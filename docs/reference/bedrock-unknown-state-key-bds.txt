@@ -1,0 +1,28 @@
+Bedrock Dedicated Server 1.26.66.1 — entrée de palette portant une clé d'état que le bloc n'a pas (06/12/2026, règle 86)
+Méthode : monde mccb-defauts ; 4 entrées de la couche 0 réécrites dans la base (version 18168865), puis un bloc posé
+dans chaque sous-chunk (setblock … minecraft:glass) pour que le serveur le réenregistre ; relecture de la palette.
+Programme : _work-banc-mutations/cle-etrangere.mjs (étapes 2, 3, 4).
+
+écrit                                                                         → relu après réenregistrement par le jeu
+minecraft:structure_block {mode:"data"}                                       → {structure_block_type:"save"}
+minecraft:dispenser {facing_direction:2, triggered:0b}                        → {facing_direction:2, triggered_bit:0}
+minecraft:observer {minecraft:facing_direction:"up", powered_bit:0, cle_bidon:1b} → {minecraft:facing_direction:"up", powered_bit:0}
+minecraft:cauldron {cauldron_liquid:"water", fill_level:3, cle_bidon:"x"}     → {cauldron_liquid:"water", fill_level:3}
+
+Conclusion (complétée le 23/12/2026, R128-12 : une exception mesurée, `facing_direction` d'un bourgeon d'améthyste, TRADUITE en `minecraft:block_face` —
+bedrock-etats-relus-r128-1.26.70.txt) : la clé inconnue est effacée ; les vraies clés présentes sont gardées ; une vraie clé absente prend le défaut
+de bedrock-omitted-defaults-bds.v1.json. Non mesuré : une entrée à tampon de version ANCIEN (passe par le convertisseur
+de mise à jour du jeu — règle 29).
+
+Jeu 2 (même jour, même méthode, `cle-etrangere.mjs 2|3|4 2`, bloc de réenregistrement minecraft:tinted_glass) : VALEUR
+hors domaine d'une vraie clé, et réplique exacte de la mutation A22b du banc.
+
+écrit                                                                         → relu après réenregistrement par le jeu
+minecraft:bed {direction:0, head_piece_bit:0, occupied_bit:0, mccb_etat_invalide:1b} → {direction:0, head_piece_bit:0, occupied_bit:0} (lit intact)
+minecraft:barrel {facing_direction:9, open_bit:0}                             → {facing_direction:0, open_bit:0}
+minecraft:lever {lever_direction:"nulle_part", open_bit:0}                     → {lever_direction:"down_east_west", open_bit:0}
+minecraft:furnace {minecraft:cardinal_direction:"up"}                          → {minecraft:cardinal_direction:"south"}
+
+Conclusion : A22b est effacée par le jeu (mutation invisible de droit) ; une valeur hors domaine est remplacée par le
+défaut du jeu → c'est une perte réelle (le banc la détecte : mutation A22c). Non distingué : remise à défaut de la seule
+clé fautive ou de tout l'état (dans les 3 cas l'autre clé valait déjà son défaut).

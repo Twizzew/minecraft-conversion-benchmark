@@ -25,3 +25,16 @@ logs/
 fixtures/R01*
 **/R01/
 **/R01_*
+
+# Read from the game itself (names in its executables, bytecode excerpts): never redistributed.
+# docs/reference/NOT-REDISTRIBUTED.md says what they are and how to rebuild the two that the scorer reads.
+/docs/reference/cles-du-jeu-bedrock-1.26.66.1.txt.gz
+/docs/reference/cles-du-jeu-java-26.3.txt.gz
+/docs/reference/java-joueur-persistants-26.3-r123.txt
+/docs/reference/java-persistance-26.3-r125.txt
+/docs/reference/java-preuves-fg-26.3.txt
+/docs/reference/java-preuves-r115-26.3.txt
+/docs/reference/java-preuves-r123-26.3.txt
+/docs/reference/java-preuves-r125-26.3.txt
+/docs/reference/java-ticks-transitoires-26.3-r122c.txt
+/docs/reference/java-ticks-transitoires-26.3-r122d.txt

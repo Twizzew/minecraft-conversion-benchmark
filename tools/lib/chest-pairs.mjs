@@ -21,6 +21,9 @@
 // block, other facing, same type) is ALSO ambiguous — never read as a single chest. `null` is
 // returned only for a chest without any pair marker (and not claimed by a neighbour).
 import { DIM_NUM } from '../families/block.mjs';
+import { fullJavaState } from './registry.mjs';
+// R122e-B1 : un bloc Java est lu dans son état COMPLÉTÉ par les défauts (blocks.json 26.3) — `type=left` sans `facing` est tourné vers le nord pour le jeu.
+const complet = (b) => (b && b.name && !b.nonDecode ? { ...b, props: fullJavaState(b.name, b.props).props } : b);
 
 const CW = { north: 'east', east: 'south', south: 'west', west: 'north' };
 const CCW = { north: 'west', west: 'south', south: 'east', east: 'north' };
@@ -32,14 +35,14 @@ export async function chestPair(edition, world, dim, pos) {
   if (!world) return null;
   const [x, y, z] = pos;
   if (edition === 'java') {
-    const b = await world.blockAt(dim, x, y, z);
+    const b = complet(await world.blockAt(dim, x, y, z));
     if (!b || !/(^|:)(trapped_)?chest$/.test(b.name || '') && !/copper_chest$/.test(b.name || '')) return null;
     const t = b.props?.type;
     if (t !== 'left' && t !== 'right') return null;
     const d = VEC[t === 'left' ? CW[b.props.facing] : CCW[b.props.facing]];
     if (!d) return { half: null, ambiguous: true, partner: null };
     const pp = [x + d[0], y, z + d[1]];
-    const pb = await world.blockAt(dim, ...pp);
+    const pb = complet(await world.blockAt(dim, ...pp));
     if (!pb || pb.name !== b.name || pb.props?.type !== (t === 'left' ? 'right' : 'left') || pb.props?.facing !== b.props.facing) return { half: null, ambiguous: true, partner: pp };
     return { half: t === 'right' ? 0 : 1, partner: pp };
   }
@@ -83,6 +86,27 @@ export async function chestPair(edition, world, dim, pos) {
   return { half: 1, partner: claim[0][1] };
 }
 
+const FACE_ANCIENNE = { 2: 'north', 3: 'south', 4: 'west', 5: 'east' };
+/**
+ * R128-80 : ce coffre est-il DOUBLE pour le jeu (54 cases) ? { double, partner } ; null = non établi.
+ *  - Java : `type` left / right avec la bonne moitié en face (sinon le coffre s'ouvre seul, 27 cases) ;
+ *  - Bedrock (serveur 1.26.70.3, docs/reference/bedrock-coffres-doubles-r128-1.26.70.txt) : deux coffres du même bloc, côte à côte, tournés du même
+ *    côté, dont l'UN AU MOINS désigne l'autre (`pairx`/`pairz`), même sans réponse ; sinon les clés sont effacées au chargement.
+ *    Trois coffres enchaînés ou coffre sans orientation : non mesuré, null.
+ */
+export async function coffreDouble(edition, world, dim, pos) {
+  if (!world?.blockAt) return null;
+  if (edition === 'java') { const p = await chestPair('java', world, dim, pos); return p && !p.ambiguous ? { double: true, partner: p.partner } : { double: false }; }
+  const dn = DIM_NUM[dim]; if (dn === undefined) return null;
+  const lire = (p) => { const e = world.blockEntityAt(dn, ...p)?.value; if (e?.id?.value !== 'Chest') return null; const b = world.blockAt(dn, ...p);
+    return { p, nom: b?.name, face: b?.states?.['minecraft:cardinal_direction'] ?? FACE_ANCIENNE[b?.states?.facing_direction], vise: [plainNum(e.pairx), plainNum(e.pairz)] }; };
+  const vise = (a, b) => a.vise[0] === b.p[0] && a.vise[1] === b.p[2];
+  const lies = (a) => [CW, CCW].map((t) => VEC[t[a.face]]).map(([dx, dz]) => lire([a.p[0] + dx, a.p[1], a.p[2] + dz])).filter((b) => b && b.nom === a.nom && b.face === a.face && (vise(a, b) || vise(b, a)));
+  const moi = lire(pos); if (!moi || !VEC[moi.face]) return null;
+  const l = lies(moi); if (!l.length) return { double: false };
+  return l.length > 1 || lies(l[0]).length > 1 ? null : { double: true, partner: l[0].p };
+}
+
 /**
  * The container observed at (dim, pos) in a TargetView, as the player sees it: for a double
  * chest, both halves' stacks with combined slots (first half 0–26, second 27–53).
@@ -98,5 +122,7 @@ export async function containerAsShown(view, dim, pos) {
   const h = p.ambiguous ? 0 : p.half;
   const items = [...shift(own?.facts?.items, h), ...shift(other?.facts?.items, 1 - h)];
   if (!own && !other) return { obs: null, half: p.half, ambiguous: !!p.ambiguous };
-  return { obs: { ...(own || {}), facts: { ...(own?.facts || other.facts), items } }, half: p.half, ambiguous: !!p.ambiguous };
+  const flou = own?.variantes || other?.variantes ? { variantes: own?.variantes || other.variantes } : {}; // (G08) doublon dans une des deux moitiés
+  const ill = own?.illisible || other?.illisible ? { illisible: true } : {};
+  return { obs: { ...(own || {}), ...flou, ...ill, facts: { ...(own?.facts || other.facts), items } }, half: p.half, ambiguous: !!p.ambiguous };
 }

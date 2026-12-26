@@ -140,6 +140,10 @@ public class MccbNormalize {
     Files.deleteIfExists(world.resolve("level.dat_old"));
     Files.deleteIfExists(world.resolve("session.lock"));
 
+    // Audit r114 (I27) : type de générateur de CHAQUE dimension, lu dans le monde (26.x : data/minecraft/world_gen_settings.dat ;
+    // avant : level.dat WorldGenSettings) — le contexte de mise à jour des chunks le porte, comme le jeu (dimension + générateur).
+    // Avant : « minecraft:noise » pour tous, y compris un ancien monde plat.
+    lireGenerateurs(world);
     // ── 2. every stored unit through the DataFixerUpper ──
     Path dims = world.resolve("dimensions");
     if (Files.isDirectory(dims)) {
@@ -173,7 +177,11 @@ public class MccbNormalize {
       w.write("  \"source\": " + q(src.toString()) + ",\n");
       w.write("  \"level_data_version_before\": " + levelVersionBefore + ",\n");
       w.write("  \"level_data_version_after\": " + levelVersionAfter + ",\n");
-      w.write("  \"file_fix\": " + q(fileFix) + ",\n  \"world_opens\": true,\n  \"units\": {");
+      w.write("  \"file_fix\": " + q(fileFix) + ",\n  \"world_opens\": true,\n");
+      // Audit r114 (C17, I11) : portée de « world_opens » et générateurs passés au DataFixer.
+      w.write("  \"world_opens_scope\": \"file-fix + DataFixer accepted the world; NOT a full load by the game (units listed in errors were dropped)\",\n");
+      w.write("  \"generators\": {" + generateurs.entrySet().stream().sorted(Map.Entry.comparingByKey()).map(e -> q(e.getKey()) + ": " + q(e.getValue())).collect(Collectors.joining(", ")) + "},\n");
+      w.write("  \"units\": {");
       w.write(counts.entrySet().stream().map(e -> q(e.getKey()) + ": " + e.getValue()).collect(Collectors.joining(", ")));
       w.write("},\n  \"legacy_paths_left\": [" + untouched.stream().map(MccbNormalize::q).collect(Collectors.joining(", ")) + "],\n");
       w.write("  \"block_entities_dropped_by_game_load\": [" + beDropped.stream().map(MccbNormalize::q).collect(Collectors.joining(",\n    ")) + "],\n");
@@ -182,6 +190,23 @@ public class MccbNormalize {
       w.write("  \"errors\": [" + errors.stream().map(MccbNormalize::q).collect(Collectors.joining(",\n    ")) + "]\n}\n");
     }
     System.out.println("OK " + world + " units=" + counts + " errors=" + errors.size());
+  }
+
+  static final Map<String, String> generateurs = new HashMap<>();
+  static void lireGenerateurs(Path world) {
+    try {
+      CompoundTag dims = null;
+      Path f = world.resolve("data").resolve("minecraft").resolve("world_gen_settings.dat");
+      if (Files.exists(f)) dims = NbtIo.readCompressed(f, NbtAccounter.unlimitedHeap()).getCompoundOrEmpty("data").getCompoundOrEmpty("dimensions");
+      if (dims == null || dims.isEmpty()) {
+        Path l = world.resolve("level.dat");
+        if (Files.exists(l)) dims = NbtIo.readCompressed(l, NbtAccounter.unlimitedHeap()).getCompoundOrEmpty("Data").getCompoundOrEmpty("WorldGenSettings").getCompoundOrEmpty("dimensions");
+      }
+      if (dims != null) for (String k : dims.keySet()) {
+        String t = dims.getCompoundOrEmpty(k).getCompoundOrEmpty("generator").getStringOr("type", "");
+        if (!t.isEmpty()) generateurs.put(k, t);
+      }
+    } catch (Exception e) { errors.add("generators: " + e); }
   }
 
   static String q(String s) {
@@ -262,7 +287,7 @@ public class MccbNormalize {
             if (type == DataFixTypes.CHUNK) {
               CompoundTag ctx = new CompoundTag();
               ctx.putString("dimension", dimId);
-              ctx.putString("generator", "minecraft:noise");
+              ctx.putString("generator", generateurs.getOrDefault(dimId, "minecraft:noise"));
               tag.put("__context", ctx);
             }
             CompoundTag out = type.updateToCurrentVersion(fixer, tag, v);

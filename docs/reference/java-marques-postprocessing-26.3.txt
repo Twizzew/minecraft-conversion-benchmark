@@ -1,0 +1,17 @@
+Marques `PostProcessing` d'un chunk Java 26.3 — ce que le jeu en fait (R128-49, 23/12/2026)
+==========================================================================================
+Lecture du jar 26.3 (LevelChunk.postProcessGeneration, appelée au premier passage ACTIF d'un chunk fini) — pour chaque marque de `PostProcessing[i]`
+(short v : x = v & 15, y = (yPos + i) * 16 + ((v >> 4) & 15), z = (v >> 8) & 15) :
+  1. si le bloc contient un fluide : `FluidState.tick` (écoulement immédiat) ;
+  2. bloc liquide (`LiquidBlock`) : `BlockState.tick` ; sinon `Block.updateFromNeighbourShapes` puis `setBlock` si l'état change (faces d'une barrière
+     recalculées, sable/gravier : chute programmée 2 ticks plus tard).
+Puis la liste est vidée : la marque n'agit qu'une fois.
+
+Essai au serveur officiel 26.3 (monde plat jetable, 2 régions du monde J03, `random_tick_speed` 0, sans créatures, 25 s) :
+  case marquée                                   source J03 (marques)      sortie qui a perdu les marques (Chunker 1.22.1, retour)
+  3 barrières de chêne à la face fausse          corrigées 3 / 3           inchangées 3 / 3 (restent reliées au vide)
+  13 fluides à côté d'une case d'air             écoulés 13 / 13           immobiles 13 / 13
+  12 graviers / sables au-dessus de l'air        tombés 12 / 12            en l'air 12 / 12
+Second essai (monde J01, 4 chunks) : 11 lichens marqués dont aucune face n'a d'appui : 11 / 11 disparus. Le jeu retire les faces sans appui ; sans face, le bloc devient de l'air.
+Une sortie qui remplace la marque par une mise à jour programmée (`fluid_ticks` / `block_ticks`, délai 0 à 20) fait la même chose au même moment.
+Outils : _work-banc-mutations/audit-r128/marques*.mjs, journaux marques-source.log et marques-chunker-1.22.1.log.

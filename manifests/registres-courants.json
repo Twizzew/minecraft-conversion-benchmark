@@ -1,0 +1,63 @@
+{
+ "schema": "mccb.registres-courants/1",
+ "revision": "r128",
+ "note": "Registres canoniques (rapport F01–G23, F01). R01@1.0 (monde privé) garde son routage historique. Écrit par tools/manifests/preparer-qualification.mjs --router ; lu par tools/lib/fixtures-io.mjs, contenu contrôlé à chaque lecture.",
+ "registres": {
+  "J01@2.0": {
+   "file": "fixtures/J01_2.0-r126.jsonl.gz",
+   "content_sha256": "d35f467d85feac22bbaf976c1187ac85bd059e585348bc41ada2aef7a439ed75",
+   "file_sha256": "5cbe775fc98f508af314990a307840315119e6fed9d684ec48e96e08677a7c0e",
+   "subjects": 187698,
+   "source_sha256": "44369b2c6d9ecd3dab25f8fe9b18ff92dfd7a120e96db46066a244e134a63331"
+  },
+  "J02@2.0": {
+   "file": "fixtures/J02_2.0-r126.jsonl.gz",
+   "content_sha256": "7ffd441da6114b0a7840498fa5de455f13f7af05951276aad2f227bf6e70be10",
+   "file_sha256": "367725aedc8cc434632677ea2bd9706037b212ec2d12182d347ce2e073574102",
+   "subjects": 8530,
+   "source_sha256": "998d1dda72edc12cba52da7ade9cad909dcc5bcba8e51df81086a7c9d31718e9"
+  },
+  "J03@2.0": {
+   "file": "fixtures/J03_2.0-r126.jsonl.gz",
+   "content_sha256": "fa38a49ff1629058ef91f08fe9009c04266e986996e8353c5b1e92a0e6fb94f2",
+   "file_sha256": "359d9b69a4e842dfc98614809026181b9476a83fc6d1c25ee6c9af694eacd4e7",
+   "subjects": 31381,
+   "source_sha256": "703b04f39be6ded9ba1670c160f20a0401e87ae102ad8eefe90c1066644685d4"
+  },
+  "J04@2.0": {
+   "file": "fixtures/J04_2.0-r126.jsonl.gz",
+   "content_sha256": "f78168f6f2cc43c28e246f094eb235e86d913d2b5c95a62d8bad2c1a179da3d7",
+   "file_sha256": "9c2efaef207e7b7f25ba0d2763fff8b4192affcc1002d8ebc90395b0dc2a50a4",
+   "subjects": 29789,
+   "source_sha256": "f54747ba3cc679e0f142d74a286e226e9d80932f15d8b3ee3df3a468ec90ba22"
+  },
+  "J05@1.0": {
+   "file": "fixtures/J05_1.0-r126.jsonl.gz",
+   "content_sha256": "c550da67720b0af6526e6b6c69b4261f7e23628aabbfde62ed25e71ba64feca0",
+   "file_sha256": "31494b81285af27d40e1eb2cc5a052dec5d3c967696ad39739183f3a1053384b",
+   "subjects": 7471,
+   "source_sha256": "9170fde88fbd7286782c3c3216ec0e23087b40ece3f41c2e511d934e1d6031d8"
+  },
+  "B01@1.0": {
+   "file": "fixtures/B01_1.0-r126.jsonl.gz",
+   "content_sha256": "e5f58b411a37999ba0d63e59a1016c6a5638634569d37d08e4ba6218844c9d05",
+   "file_sha256": "2ec77a103ed5b442344bf527f90676b47286bf64c84d1eda05ca17469860f608",
+   "subjects": 487,
+   "source_sha256": "83e8e9909a3d8915980df317073b80c11421152d8f7ed88714fd196e45c0a667"
+  },
+  "B02@1.0": {
+   "file": "fixtures/B02_1.0-r128.jsonl.gz",
+   "content_sha256": "4256e14ac64bbc0b60b68e0bfc4a76732a4722055e927a4e8df23654afcf40fc",
+   "file_sha256": "f9d6432809416e0f4c7a3a603dc4a6ee2a0f3c6c6e1f76b25584675e3050543b",
+   "subjects": 1106,
+   "source_sha256": "34d9b5dfaff557ef5e3907cae8fba31fc5de8dc03cb49c145ab14b0e6f6ccd10"
+  },
+  "B03@1.0": {
+   "file": "fixtures/B03_1.0-r126.jsonl.gz",
+   "content_sha256": "15d3d6ed8f25fe357f4fcdd06764cbe87e114e797a4ae167bb96faf4df8e8c4a",
+   "file_sha256": "5507f7a053df9759ae1f69ae4a95d5b8e55ed071bafa2c538e7d4860b726a5b7",
+   "subjects": 1316,
+   "source_sha256": "fd16e5d795f6b707fb48bce821e09dcad5a8e15c87e101d6e080bb24c911a838"
+  }
+ }
+}

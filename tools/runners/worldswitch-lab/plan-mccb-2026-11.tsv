@@ -14,5 +14,5 @@ J03_aller	jtb	MCCB_J03_JAVA_26.3.zip
 J03_retour	btj	@J03_aller
 J01_aller	jtb	MCCB_J01_JAVA_26.3.zip
 J01_retour	btj	@J01_aller
-R01_aller	btj	R01_PRIVATE.mcworld
+R01_aller	btj	R01_PRIVE.mcworld
 R01_retour	jtb	@R01_aller

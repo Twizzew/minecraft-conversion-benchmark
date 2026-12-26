@@ -69,11 +69,15 @@ export function writeJavaPlayer(tag, uuid = '00000000-0000-0000-0000-00000000000
 }
 
 // ── Java registry: a minimal synthetic report set (Mojang's is not in this environment) ──
+const RAPPORTS_JAVA = process.env.MCCB_JAVA_REPORTS || '';
+/** L'arbre officiel des commandes Java (`commands.json`) est-il disponible ? (analyse des commandes, F14) */
+export const ARBRE_COMMANDES = fs.existsSync(path.join(RAPPORTS_JAVA, 'commands.json'));
 export function useSyntheticJavaReports(items) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-reports-'));
   fs.writeFileSync(path.join(dir, 'blocks.json'), JSON.stringify({ 'minecraft:barrel': { states: [{ default: true, properties: {} }] } }));
   const entries = Object.fromEntries(items.map((x, i) => [x, { protocol_id: i }]));
   fs.writeFileSync(path.join(dir, 'registries.json'), JSON.stringify({ 'minecraft:item': { entries }, 'minecraft:entity_type': { entries: {} }, 'minecraft:block_entity_type': { entries: {} } }));
+  if (ARBRE_COMMANDES) fs.copyFileSync(path.join(RAPPORTS_JAVA, 'commands.json'), path.join(dir, 'commands.json'));
   process.env.MCCB_JAVA_REPORTS = dir;
 }
 

@@ -1,5 +1,14 @@
 # WorldSwitch in MCCB v1.1
 
+## MCCB 2026-12
+
+| Column | Build |
+|---|---|
+| `worldswitch-5e2e2d5` | same build and same converted worlds as in MCCB 2026-11: the engine of the website on 2026-11-01 |
+| `worldswitch-c50` | the engine put online on 2026-12-26, converted before its commit on a Windows PC with default options (Java → Bedrock 26.70) |
+
+Run records: `results/2026-12/<column>/<WORLD>/run-*.json`; converted worlds: `v2026.12-results` (c50), `v2026.11-results` (5e2e2d5).
+
 ## MCCB 2026-11
 
 Two builds of the WorldSwitch engine, run by the real conversion service of the website in the same Linux lab, one fresh container per conversion (`--cpus 4 --memory 5632m --memory-swap 5632m --network none`), default options.

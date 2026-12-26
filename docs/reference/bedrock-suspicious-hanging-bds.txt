@@ -1,0 +1,22 @@
+Clé `hanging` du sable / gravier suspect Bedrock — mesure au serveur officiel, 06/12/2026
+Serveur : Bedrock Dedicated Server 1.26.66.1, monde mccb-defauts, zone active (tickingarea) 0..15 × 0..15.
+Lanceur : _work-banc-mutations/lancer-bds.mjs (commandes envoyées à la console, sortie relue).
+
+1. Défaut du jeu (setblock sans état, posé sur de la pierre)
+   setblock 1 200 1 suspicious_sand            → testforblock ["hanging"=true]  : « Successfully found the block »
+                                                 testforblock ["hanging"=false] : « did not match the expected block state »
+   setblock 3 200 1 suspicious_gravel          → idem (hanging=true)
+   => défaut = hanging 1 (concorde avec bedrock-omitted-defaults-bds.v1.json : {"brushed_progress":0,"hanging":1}).
+
+2. La valeur est gardée telle qu'écrite
+   setblock … suspicious_sand ["hanging"=true]  sur pierre → testforblock ["hanging"=true]  trouvé
+   setblock … suspicious_sand ["hanging"=false] sur pierre → testforblock ["hanging"=false] trouvé
+
+3. Chute
+   a) posé dans le vide, hanging=true et hanging=false (sable et gravier) : les 4 blocs sont de l'air 3 s après (tombés).
+   b) posé sur pierre, puis pierre retirée : hanging=true et hanging=false tombent tous les deux (air 3 s après).
+   => aucune différence de comportement mesurée entre 0 et 1.
+
+Conséquence MCCB (règle 87) : Java n'a pas de `hanging` (seulement `dusted`) ; la valeur Bedrock n'est pas déterminée par
+la source et n'a pas d'effet mesuré → non comparée à l'aller Java → Bedrock. Au retour (Bedrock → Java → Bedrock), la
+réversibilité exacte reste exigée (une source hanging 0 doit revenir 0 ; clé omise = défaut 1).

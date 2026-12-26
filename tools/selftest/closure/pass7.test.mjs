@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { T, jItem, bItem, bEmpty, javaWorld, bedrockWorld, view, run, status, writeJavaPlayer, useSyntheticJavaReports } from './helpers.mjs';
 
 useSyntheticJavaReports(['minecraft:diamond', 'minecraft:emerald', 'minecraft:iron_helmet', 'minecraft:shield', 'minecraft:iron_sword', 'minecraft:carrot', 'minecraft:book', 'minecraft:enchanted_book', 'minecraft:paper', 'minecraft:compass', 'minecraft:filled_map', 'minecraft:stick', 'minecraft:chest']);
@@ -32,7 +32,7 @@ test('rule 57: player inventory round trip [A] → [A, B] is not PASS; [A] → [
   const more = bPlayer({ inv: [bItem('minecraft:diamond', 1, 0), bItem('minecraft:emerald', 1, 5)] });
   const rows = await run('player', { source: bpw(src), sourceEdition: 'bedrock', roundtrip: view('bedrock', bpw(more)) });
   assert.equal(asp(rows, 'inventory', 'roundtrip'), 'PARTIAL');
-  assert.deepEqual(rows[0].res.inventory.roundtrip.evidence.extra, [{ slot: 5, observed: 'minecraft:emerald' }]);
+  assert.deepEqual(rows[0].res.inventory.roundtrip.evidence.extra, [{ slot: 5, observed: 'minecraft:emerald', count: 1 }]); // audit r114 : le nombre est dans la preuve
   const same = await run('player', { source: bpw(src), sourceEdition: 'bedrock', roundtrip: view('bedrock', bpw(src)) });
   assert.equal(asp(same, 'inventory', 'roundtrip'), 'PASS');
 });
@@ -46,11 +46,11 @@ test('rule 57: player ender chest and armour round trip with an added stack are 
   assert.equal(asp(rows, 'inventory', 'roundtrip'), 'PASS');
 });
 
-test('rule 57: the DIRECT level does not judge extra stacks (unchanged)', async () => {
+test('rule 66 (MCCB 2026-12, A-4): the DIRECT level judges extra stacks too', async () => {
   const src = bPlayer({ inv: [bItem('minecraft:diamond', 2, 0)] });
   const f = writeJavaPlayer(T.c({ Pos: T.ld([0, 64, 0]), Dimension: T.str('minecraft:overworld'), playerGameType: T.i(0), Inventory: T.lc([jItem('minecraft:diamond', 2, 0), jItem('minecraft:emerald', 1, 4)]) }));
   const rows = await run('player', { source: bpw(src), sourceEdition: 'bedrock', direct: view('java', javaWorld({ playerFiles: [f], level: T.c({}) })) });
-  assert.equal(asp(rows, 'inventory', 'direct'), 'PASS');
+  assert.equal(asp(rows, 'inventory', 'direct'), 'PARTIAL'); // l'émeraude en case 4 n'était pas dans la source
 });
 
 test('rule 57: entity equipment round trip with an added offhand item is not PASS (Java and Bedrock)', async () => {
@@ -75,10 +75,14 @@ test('rule 57: entity inventories, positional (chest minecart) and unordered (vi
   assert.equal(asp(same, 'inventory', 'roundtrip'), 'PASS');
 });
 
-test('LIMITATION (frozen corpus): an EMPTY source inventory has no assertion; a stack added to a container slot the source left empty has none either', async () => {
-  // player: the aspect exists only when the source holds items — the frozen fixtures have none to judge
+test('audit r114 (C7) : an EMPTY source inventory IS judged (a stack gained is a FAIL); a stack added to a container slot the source left empty is judged by block_entity.extra_items', async () => {
+  // player: before the audit the aspect existed only when the source held items (limitation of the frozen corpus) — now always
   const rows = await run('player', { source: bpw(bPlayer({})), sourceEdition: 'bedrock', roundtrip: view('bedrock', bpw(bPlayer({ inv: [bItem('minecraft:diamond', 1, 0)] }))) });
-  assert.equal(rows[0].res.inventory, undefined);
+  assert.equal(status(rows[0].res.inventory.roundtrip), 'FAIL');
+  assert.equal(rows[0].res.inventory.roundtrip.evidence.extra_count, 1);
+  const vide = await run('player', { source: bpw(bPlayer({})), sourceEdition: 'bedrock', roundtrip: view('bedrock', bpw(bPlayer({}))) });
+  assert.equal(status(vide[0].res.inventory.roundtrip), 'PASS');
+  assert.equal(status(vide[0].res.ender_chest.roundtrip), 'PASS');
   // containers: one assertion per SOURCE stack; block_entity.data leaves Items to item_stack
   const POS = [10, 64, 10];
   const jBE = (items) => T.c({ id: T.str('minecraft:chest'), x: T.i(POS[0]), y: T.i(POS[1]), z: T.i(POS[2]), Items: T.lc(items) });
@@ -176,18 +180,18 @@ test('LIMITATION (frozen corpus): damage GAINED by a stack whose source stored n
 
 // ── rule 60: the Java oracle is authenticated ───────────────────────────────
 const REAL_REPORTS = process.env.MCCB_JAVA_REPORTS_REAL || path.join(REPO, '_staging', 'java-reports', '26.3', 'reports');
-const EXPECT = { jar_sha256: '4508d006323f24fa02876310c192d739af56516eb259000ac50f0909a68c9a2d', blocks_json_sha256: '7a0de8aaf7b04d00c40b8ffdc4cfe75184cff2e821d336a020573201867105a4', registries_json_sha256: '51f62d56f8bd0e9134ee88dd9226b64e9e56cf6a32377540d44291bf47ecdac6' };
+const EXPECT = { jar_sha256: '4508d006323f24fa02876310c192d739af56516eb259000ac50f0909a68c9a2d', blocks_json_sha256: '7a0de8aaf7b04d00c40b8ffdc4cfe75184cff2e821d336a020573201867105a4', registries_json_sha256: '51f62d56f8bd0e9134ee88dd9226b64e9e56cf6a32377540d44291bf47ecdac6', commands_json_sha256: '776c67b0209b88fabc20cd609d9e9967e147194f1f6dc165daaf2972fa1eae6e' }; // audit O12
 const MC = path.join(process.env.APPDATA || path.join(process.env.HOME || '', '.local', 'share'), '.minecraft');
 const haveJava = fs.existsSync(path.join(REAL_REPORTS, 'blocks.json')) && fs.existsSync(path.join(MC, 'versions', '26.3', '26.3.jar'));
 const skipJava = haveJava ? false : 'Mojang 26.3 jar / data reports not present (set MCCB_JAVA_REPORTS_REAL)';
 function oracle(env) {
-  const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import { checkJavaOracle } from ${JSON.stringify(path.join(TOOLS, 'lib', 'java-oracle.mjs'))}; console.log(JSON.stringify(checkJavaOracle(${JSON.stringify(EXPECT)}).problems));`], { encoding: 'utf8', env: { ...process.env, ...env } });
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', `import { checkJavaOracle } from ${JSON.stringify(pathToFileURL(path.join(TOOLS, 'lib', 'java-oracle.mjs')).href)}; console.log(JSON.stringify(checkJavaOracle(${JSON.stringify(EXPECT)}).problems));`], { encoding: 'utf8', env: { ...process.env, ...env } });
   assert.equal(r.status, 0, r.stderr);
   return JSON.parse(r.stdout);
 }
 function reportsCopy(alter) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-r58-'));
-  for (const f of ['blocks.json', 'registries.json']) fs.copyFileSync(path.join(REAL_REPORTS, f), path.join(d, f));
+  for (const f of ['blocks.json', 'registries.json', 'commands.json']) fs.copyFileSync(path.join(REAL_REPORTS, f), path.join(d, f));
   if (alter) { const f = path.join(d, alter); const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (alter === 'blocks.json') delete j['minecraft:stone']; else delete j['minecraft:item'].entries['minecraft:stick']; fs.writeFileSync(f, JSON.stringify(j)); }
   return d;
 }
@@ -209,10 +213,11 @@ test('rule 60: another jar (one byte appended) → refused; the libraries are st
   fs.mkdirSync(v, { recursive: true });
   fs.copyFileSync(path.join(MC, 'versions', '26.3', '26.3.json'), path.join(v, '26.3.json'));
   fs.writeFileSync(path.join(v, '26.3.jar'), Buffer.concat([fs.readFileSync(path.join(MC, 'versions', '26.3', '26.3.jar')), Buffer.from([0])]));
-  fs.symlinkSync(path.join(MC, 'libraries'), path.join(tmp, '.minecraft', 'libraries'));
+  const lien = path.join(tmp, '.minecraft', 'libraries'); fs.symlinkSync(path.join(MC, 'libraries'), lien, 'junction');
   const p = oracle({ APPDATA: tmp, MCCB_JAVA_REPORTS: reportsCopy(null) });
-  assert.equal(p.length, 1); assert.match(p[0], /jar 26\.3\.jar is [0-9a-f]{64}, the freeze records 4508d006/);
-  fs.rmSync(tmp, { recursive: true, force: true });
+  // R115-10 : deux références indépendantes le refusent — l'empreinte attendue et le SHA-1 du manifeste officiel ; aucune bibliothèque mise en cause
+  assert.equal(p.length, 2, p.join('\n')); assert.match(p[0], /jar used is [0-9a-f]{64}, .* records 4508d006/); assert.match(p[1], /26\.3\.jar: SHA-1 differs from the version manifest/);
+  fs.unlinkSync(lien); fs.rmSync(tmp, { recursive: true, force: true });
 });
 
 // An OFFICIAL grading with altered reports stops before any output is opened or row written.

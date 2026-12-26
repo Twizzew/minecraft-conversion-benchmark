@@ -1,0 +1,6 @@
+Mise à jour programmée (block_ticks) portant sur de l'AIR — jeu Java 26.3, javap sur le jar, 08/12/2026 (audit r114, C14)
+  net.minecraft.world.level.block.AirBlock : ne déclare AUCUNE méthode tick (constructeur, getRenderShape, getShape seulement) ;
+    elle hérite de BlockBehaviour.tick(BlockState, ServerLevel, BlockPos, RandomSource), dont le corps est vide.
+  net.minecraft.server.level.ServerLevel.tickBlock(BlockPos, Block) : getBlockState(pos) puis BlockState.is(block) avant d'appeler tick.
+=> une mise à jour programmée dont le bloc est air / cave_air / void_air ne fait rien quand elle se déclenche (restes de la
+   génération des grottes : J03 en porte 25 552 dans 341 chunks). Elle n'est pas comptée (ni attendue, ni « perdue »).

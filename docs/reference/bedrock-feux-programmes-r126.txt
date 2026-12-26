@@ -1,0 +1,12 @@
+Mises à jour de feu perdues (clé de chunk 0x3a RandomTicks) : effet en jeu — serveur officiel BDS 1.26.66.1, 22/12/2026 (R126-M5)
+Monde : source B03, deux copies. A = intacte ; B = clé 0x3a vidée dans les 16 chunks (22 mises à jour). dofiretick 1. Zones de tick sur tous les feux,
+chacun dans SA dimension ; `testforblock <x y z> fire`. Feux encore présents :
+                                   A (intacte)              B (mises à jour perdues)
+    Overworld (7 mises à jour)     3 à 2 s, 0 dès 25 s      6 à 2 s, 5 à 25 s et 50 s ; 4 au second lancement
+    Nether (5, sur nylium)         4 à 2 s, 1 à 60 s        5 à 2 s, 5 à 60 s
+    End (10, sur bedrock)          10 à 60 s                10 à 60 s
+  • Overworld et Nether : le feu brûle et s'éteint avec sa mise à jour, reste FIGÉ sans elle. La perte est jugée.
+  • End : feu éternel sur la bedrock des piliers, aucune différence. Non comptée. Netherrack, magma, sables des âmes : même traitement, par analogie (non mesuré).
+  • 1 mise à jour de l'Overworld (1325,-5,-781) vise de l'air dans la source : sans effet, non comptée.
+Clés 0x40 (BlendingData) et 0x41 : constantes dans tout le corpus (000a ; 00), effet d'une absence non mesuré : non jugées, dites
+`chunk-blending-data-effect-not-measured`.

@@ -1,0 +1,997 @@
+{
+ "schema": "mccb.run/1",
+ "run_id": "J04_retour",
+ "converter": {
+  "name": "WorldSwitch",
+  "engine_package": "worldswitch",
+  "engine_package_version": "2.8.0",
+  "commit": "33f5cb2+local-26-12-c50-lib-87743dd977ca",
+  "working_tree_clean": false,
+  "build": "exécution directe de lib/converter.js (arbre de travail non commité)",
+  "source_available": false,
+  "source_tree": "arbre de travail local du 22/12/2026"
+ },
+ "direction": "bedrock_to_java",
+ "source": {
+  "ref": "J04_aller",
+  "file": "output.mcworld",
+  "sha256": "6c0508223541e2decce1f5d56d328f56333860cda1b9d27c5a68e096d2acffeb",
+  "bytes": 18635784
+ },
+ "options": {
+  "recoverUnlinked": true,
+  "locale": "en",
+  "javaUuid": null,
+  "playerMap": null
+ },
+ "environment": {
+  "kind": "poste Windows, contrôle local"
+ },
+ "started_at": "2026-12-26T17:39:13.001Z",
+ "finished_at": "2026-12-26T17:39:38.420Z",
+ "duration_ms": 25419,
+ "exit_status": 0,
+ "error": null,
+ "output": {
+  "file": "output.zip",
+  "sha256": "d3f25d923938945fca3351b8f82e28621ca42ccdd8735a3de56aeb7d3df1441d",
+  "bytes": 12714206,
+  "engine_filename": "J04_java.zip"
+ },
+ "logs": [
+  "converter.log",
+  "worker.log",
+  "prep.log"
+ ],
+ "peak": {
+  "converter_memory_bytes": 716361728,
+  "worker_memory_bytes": 79298560
+ },
+ "lab": {
+  "job_id": "43f3a4e5-c48b-4aa9-8416-5a9df6206ff3",
+  "final_status": "done",
+  "attempts": 1,
+  "notice": {
+   "tally": {
+    "blocs": 1471626,
+    "types": {
+     "b": {
+      "dirt": 4,
+      "fire": 15,
+      "lava": 154258,
+      "chest": 1,
+      "stone": 459,
+      "barrel": 564,
+      "basalt": 780,
+      "gravel": 3885,
+      "bedrock": 75749,
+      "oak_sign": 472,
+      "obsidian": 40501,
+      "red_wool": 4,
+      "end_stone": 359795,
+      "glowstone": 68,
+      "iron_bars": 146,
+      "soul_fire": 34,
+      "soul_sand": 68436,
+      "soul_soil": 70906,
+      "blackstone": 4597,
+      "gold_block": 91,
+      "netherrack": 595900,
+      "lapis_block": 1,
+      "magma_block": 875,
+      "shroomlight": 12,
+      "copper_block": 2,
+      "crimson_stem": 162,
+      "red_concrete": 470,
+      "smooth_stone": 80874,
+      "stone_button": 986,
+      "command_block": 978,
+      "crimson_roots": 148,
+      "diamond_block": 4,
+      "emerald_block": 4,
+      "weeping_vines": 49,
+      "ancient_debris": 41,
+      "crimson_fungus": 24,
+      "crimson_nylium": 940,
+      "exposed_copper": 2,
+      "nether_gold_ore": 1273,
+      "nether_quartz_ore": 4028,
+      "nether_wart_block": 558,
+      "chain_command_block": 3382,
+      "weeping_vines_plant": 139,
+      "repeating_command_block": 9
+     },
+     "e": {
+      "pig": 7,
+      "piglin": 1,
+      "chicken": 2,
+      "oak_boat": 1,
+      "armor_stand": 302,
+      "end_crystal": 10
+     },
+     "o": {
+      "paper": 1,
+      "stone": 312,
+      "diamond": 6,
+      "emerald": 11,
+      "gold_ingot": 4,
+      "iron_ingot": 2,
+      "written_book": 470
+     }
+    },
+    "cadres": 302,
+    "cartes": 0,
+    "objets": 0,
+    "coffres": 565,
+    "machines": 0,
+    "panneaux": 472,
+    "bannieres": 0,
+    "commandes": 4369,
+    "creatures": 10,
+    "vehicules": 1,
+    "villageois": 0,
+    "apprivoises": 0,
+    "autresBlocs": 0,
+    "objetsEnder": 0,
+    "objetsEntites": 0,
+    "objetsJoueurs": 0,
+    "objetsConteneurs": 806
+   },
+   "report": {
+    "v": 3,
+    "archive": {
+     "bedrock": "written"
+    },
+    "coverage": {
+     "cartes": 0,
+     "profils": 1,
+     "entities": 323,
+     "sections": 2372,
+     "conteneurs": 5406,
+     "blockEntities": 5406,
+     "objetsEntites": 322
+    },
+    "fidelity": {
+     "total": 1,
+     "entries": [
+      {
+       "kind": "world_data",
+       "unit": "event",
+       "count": 1,
+       "detail": "The datapack \"MCCB_J04_R41.zip\" is declared for another Java version and defines dialog: whether Java 26.3 accepts them cannot be checked without the game; kept enabled",
+       "family": "world",
+       "subject": "datapack non vérifiable (MCCB_J04_R41.zip)",
+       "category": "approximated",
+       "reasonId": "world.datapack.unverified:DATAPACK_UNVERIFIED",
+       "consequence": "unknown",
+       "subjectCode": "DATAPACK_UNVERIFIED",
+       "subjectParams": {
+        "n": "MCCB_J04_R41.zip"
+       }
+      }
+     ],
+     "omitted": {
+      "families": 0,
+      "occurrences": 0,
+      "byConsequence": {}
+     },
+     "families": 1,
+     "totalUnit": "observation_occurrence",
+     "byCategory": {
+      "approximated": 1
+     },
+     "byConsequence": {
+      "unknown": 1
+     },
+     "ledgerSaturated": null
+    },
+    "registry": "2026-12-02.1",
+    "outOfTarget": null,
+    "verification": {
+     "blk": {
+      "exp": 0,
+      "sNon": 1471626,
+      "etats": 0,
+      "subst": 0,
+      "retires": 0,
+      "sections": 2372
+     },
+     "ent": {
+      "d": 323,
+      "s": 323,
+      "aD": 0,
+      "aS": 0,
+      "cD": 10,
+      "cS": 10,
+      "mD": 0,
+      "mS": 0,
+      "mX": 0,
+      "nD": 272,
+      "nS": 272,
+      "tX": 0,
+      "mOk": 0,
+      "tNC": 0,
+      "mChg": 0,
+      "mCol": 0,
+      "mInv": 0
+     },
+     "exp": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "cont": {
+      "n": 495,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 806,
+      "iP": 0,
+      "iR": 0,
+      "nD": 1,
+      "nP": 0,
+      "nS": 1,
+      "nv": 0,
+      "pD": 526,
+      "pS": 526,
+      "uA": 0,
+      "uD": 806,
+      "uP": 0,
+      "uS": 806,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "joue": {
+      "n": 1,
+      "eC": 0,
+      "eD": 0,
+      "eP": 0,
+      "eS": 0,
+      "iA": 0,
+      "iC": 0,
+      "iP": 0,
+      "iR": 0,
+      "mv": 0,
+      "nD": 0,
+      "nP": 0,
+      "nS": 0,
+      "nv": 0,
+      "pD": 0,
+      "pS": 0,
+      "uA": 0,
+      "uD": 0,
+      "uP": 0,
+      "uS": 0,
+      "eNC": 0,
+      "eNV": 0,
+      "ePi": 0,
+      "ePq": 0,
+      "eUp": 0,
+      "enD": 0,
+      "enP": 0,
+      "enS": 0,
+      "iNC": 0,
+      "diff": 0,
+      "eDeg": 0,
+      "enMv": 0,
+      "iImb": 0,
+      "tronq": 0,
+      "eAssoc": 0
+     },
+     "etats": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "subst": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "retires": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "objPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "enchPerdus": {
+      "top": [],
+      "omis": 0,
+      "types": 0
+     },
+     "joueursEcrits": 1
+    },
+    "commandObservations": 0
+   },
+   "commands": {
+    "total": 0,
+    "byKind": {},
+    "samples": [
+     {
+      "a": "setblock 25 64 30 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 30 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 30 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 30 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand \"CMD-J-001\" 23 64 33",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 33 {Tags:[\"mccb_j04_001_target\"],CustomName:{text:\"CMD-J-001\"},CustomNameVisible:1b,NoGravity:1b}",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_001_target] run kill @e[tag=mccb_j04_001_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_001_target] run kill @e[tag=mccb_j04_001_target]",
+      "s": "ok"
+     },
+     {
+      "a": "fill 23 64 33 28 68 38 minecraft:air replace minecraft:emerald_block",
+      "n": 1,
+      "p": "fill 23 64 33 28 68 38 minecraft:air replace minecraft:emerald_block",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players set #case j04001 2",
+      "n": 1,
+      "p": "scoreboard players set #case j04001 2",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives add j04001 dummy",
+      "n": 1,
+      "p": "scoreboard objectives add j04001 dummy",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives remove j04001",
+      "n": 1,
+      "p": "scoreboard objectives remove j04001",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 50 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 50 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand \"CMD-J-013\" 23 64 53",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 53 {Tags:[\"mccb_j04_013_target\"],CustomName:{text:\"CMD-J-013\"},CustomNameVisible:1b,NoGravity:1b}",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_013_target] run kill @e[tag=mccb_j04_013_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_013_target] run kill @e[tag=mccb_j04_013_target]",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 50 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 50 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "execute unless block 23 63 53 minecraft:bedrock unless block 23 63 53 minecraft:allow unless block 23 63 53 minecraft:deny run setblock 24 64 54 minecraft:lime_wool",
+      "n": 1,
+      "p": "execute unless block 23 63 53 minecraft:bedrock run setblock 24 64 54 minecraft:lime_wool",
+      "s": "ok"
+     },
+     {
+      "a": "fill 23 64 53 28 68 58 minecraft:air replace minecraft:emerald_block",
+      "n": 1,
+      "p": "fill 23 64 53 28 68 58 minecraft:air replace minecraft:emerald_block",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players set #case j04013 2",
+      "n": 1,
+      "p": "scoreboard players set #case j04013 2",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 24 64 54 minecraft:air",
+      "n": 1,
+      "p": "setblock 24 64 54 minecraft:air",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives add j04013 dummy",
+      "n": 1,
+      "p": "scoreboard objectives add j04013 dummy",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives remove j04013",
+      "n": 1,
+      "p": "scoreboard objectives remove j04013",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 70 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 70 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 70 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 70 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_025_target] run kill @e[tag=mccb_j04_025_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_025_target] run kill @e[tag=mccb_j04_025_target]",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand \"CMD-J-025\" 23 64 73",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 73 {Tags:[\"mccb_j04_025_target\"],CustomName:{text:\"CMD-J-025\"},CustomNameVisible:1b,NoGravity:1b}",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players set #case j04025 3",
+      "n": 1,
+      "p": "scoreboard players set #case j04025 3",
+      "s": "ok"
+     },
+     {
+      "a": "fill 23 64 73 28 68 78 minecraft:air replace minecraft:emerald_block",
+      "n": 1,
+      "p": "fill 23 64 73 28 68 78 minecraft:air replace minecraft:emerald_block",
+      "s": "ok"
+     },
+     {
+      "a": "execute positioned 22.35 65.75 72.6 align xz run setblock ~ ~ ~ minecraft:amethyst_block",
+      "n": 1,
+      "p": "execute positioned 22.35 65.75 72.6 align xz run setblock ~ ~ ~ minecraft:amethyst_block",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives remove j04025",
+      "n": 1,
+      "p": "scoreboard objectives remove j04025",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives add j04025 dummy",
+      "n": 1,
+      "p": "scoreboard objectives add j04025 dummy",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 22 65 72 minecraft:air",
+      "n": 1,
+      "p": "setblock 22 65 72 minecraft:air",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives remove j04035",
+      "n": 1,
+      "p": "scoreboard objectives remove j04035",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives add j04035 dummy",
+      "n": 1,
+      "p": "scoreboard objectives add j04035 dummy",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 24 65 92 minecraft:air",
+      "n": 1,
+      "p": "setblock 24 65 92 minecraft:air",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 90 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 90 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 90 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 90 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_035_target] run kill @e[tag=mccb_j04_035_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_035_target] run kill @e[tag=mccb_j04_035_target]",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand \"CMD-J-035\" 23 64 93",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 93 {Tags:[\"mccb_j04_035_target\"],CustomName:{text:\"CMD-J-035\"},CustomNameVisible:1b,NoGravity:1b}",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players set #case j04035 4",
+      "n": 1,
+      "p": "scoreboard players set #case j04035 4",
+      "s": "ok"
+     },
+     {
+      "a": "fill 23 64 93 28 68 98 minecraft:air replace minecraft:emerald_block",
+      "n": 1,
+      "p": "fill 23 64 93 28 68 98 minecraft:air replace minecraft:emerald_block",
+      "s": "ok"
+     },
+     {
+      "a": "execute positioned 24 65 92 run setblock ~ ~ ~ minecraft:diamond_block",
+      "n": 1,
+      "p": "execute positioned 24 65 92 run setblock ~ ~ ~ minecraft:diamond_block",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 110 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 110 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "execute if score \"#case\" j04041 matches 3..5 run setblock 24 64 114 minecraft:lime_wool",
+      "n": 1,
+      "p": "execute if score #case j04041 matches 3..5 run setblock 24 64 114 minecraft:lime_wool",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_041_target] run kill @e[tag=mccb_j04_041_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_041_target] run kill @e[tag=mccb_j04_041_target]",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand \"CMD-J-041\" 23 64 113",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 113 {Tags:[\"mccb_j04_041_target\"],CustomName:{text:\"CMD-J-041\"},CustomNameVisible:1b,NoGravity:1b}",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard players set #case j04041 4",
+      "n": 1,
+      "p": "scoreboard players set #case j04041 4",
+      "s": "ok"
+     },
+     {
+      "a": "fill 23 64 113 28 68 118 minecraft:air replace minecraft:emerald_block",
+      "n": 1,
+      "p": "fill 23 64 113 28 68 118 minecraft:air replace minecraft:emerald_block",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives add j04041 dummy",
+      "n": 1,
+      "p": "scoreboard objectives add j04041 dummy",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 24 64 114 minecraft:air",
+      "n": 1,
+      "p": "setblock 24 64 114 minecraft:air",
+      "s": "ok"
+     },
+     {
+      "a": "scoreboard objectives remove j04041",
+      "n": 1,
+      "p": "scoreboard objectives remove j04041",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 110 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 110 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand 23 64 393 90 0 minecraft:entity_spawned \"CMD-J-143\"",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 393 {Tags:[\"mccb_j04_143_target\"],CustomName:{text:\"CMD-J-143\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 390 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 390 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_143_target] run kill @e[tag=mccb_j04_143_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_143_target] run kill @e[tag=mccb_j04_143_target]",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 390 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 390 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:pig \"CMD-J-143\" 23 65 394",
+      "n": 1,
+      "p": "summon minecraft:pig 23 65 394 {Tags:[\"mccb_j04_143_target\"],CustomName:{text:\"CMD-J-143\"}}",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_155_target] run kill @e[tag=mccb_j04_155_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_155_target] run kill @e[tag=mccb_j04_155_target]",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 410 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 410 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand 23 64 413 90 0 minecraft:entity_spawned \"CMD-J-155\"",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 413 {Tags:[\"mccb_j04_155_target\"],CustomName:{text:\"CMD-J-155\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:arrow 23 65 414",
+      "n": 1,
+      "p": "summon minecraft:arrow 23 65 414 {Tags:[\"mccb_j04_155_target\"],pickup:0b}",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 410 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 410 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 430 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 430 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_167_target] run kill @e[tag=mccb_j04_167_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_167_target] run kill @e[tag=mccb_j04_167_target]",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 430 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 430 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand 23 64 433 90 0 minecraft:entity_spawned \"CMD-J-167\"",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 433 {Tags:[\"mccb_j04_167_target\"],CustomName:{text:\"CMD-J-167\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 450 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 450 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand 23 64 453 90 0 minecraft:entity_spawned \"CMD-J-179\"",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 453 {Tags:[\"mccb_j04_179_target\"],CustomName:{text:\"CMD-J-179\"},CustomNameVisible:1b,NoGravity:1b,Rotation:[90f,0f]}",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 450 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 450 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 24 64 454 minecraft:barrel [\"facing_direction\"=2,\"open_bit\"=false]",
+      "n": 1,
+      "p": "setblock 24 64 454 minecraft:barrel",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_179_target] run kill @e[tag=mccb_j04_179_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_179_target] run kill @e[tag=mccb_j04_179_target]",
+      "s": "ok"
+     },
+     {
+      "a": "replaceitem block 24 64 454 slot.container 0 minecraft:stone 1 0",
+      "n": 1,
+      "p": "item replace block 24 64 454 container.0 with minecraft:stone 1",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 24 64 474 minecraft:barrel [\"facing_direction\"=2,\"open_bit\"=false]",
+      "n": 1,
+      "p": "setblock 24 64 474 minecraft:barrel",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 470 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 470 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "replaceitem block 24 64 474 slot.container 1 minecraft:golden_apple 2",
+      "n": 1,
+      "p": "item replace block 24 64 474 container.1 with minecraft:golden_apple 2",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 470 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 470 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 23 63 493 minecraft:gold_block",
+      "n": 1,
+      "p": "setblock 23 63 493 minecraft:gold_block",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_216_target] run kill @e[tag=mccb_j04_216_target]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_216_target] run kill @e[tag=mccb_j04_216_target]",
+      "s": "ok"
+     },
+     {
+      "a": "execute if entity @e[tag=mccb_j04_216_target_added] run kill @e[tag=mccb_j04_216_target_added]",
+      "n": 1,
+      "p": "execute if entity @e[tag=mccb_j04_216_target_added] run kill @e[tag=mccb_j04_216_target_added]",
+      "s": "ok"
+     },
+     {
+      "a": "summon minecraft:armor_stand \"CMD-J-216\" 23 64 493",
+      "n": 1,
+      "p": "summon minecraft:armor_stand 23 64 493 {Tags:[\"mccb_j04_216_target\"],CustomName:{text:\"CMD-J-216\"},CustomNameVisible:1b,NoGravity:1b}",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 490 minecraft:red_concrete",
+      "n": 1,
+      "p": "setblock 25 64 490 minecraft:red_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "tag @e[tag=mccb_j04_216_target,c=1] add mccb_j04_216_target_added",
+      "n": 1,
+      "p": "tag @e[tag=mccb_j04_216_target,limit=1] add mccb_j04_216_target_added",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 25 64 490 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 25 64 490 minecraft:lime_concrete",
+      "s": "ok"
+     },
+     {
+      "a": "setblock 47 64 30 minecraft:lime_concrete",
+      "n": 1,
+      "p": "setblock 47 64 30 minecraft:lime_concrete",
+      "s": "ok"
+     }
+    ],
+    "disabled": 0,
+    "reportFile": "worldswitch_command_report.json",
+    "samplesMore": 3536,
+    "approximated": 0
+   },
+   "fidelity": {
+    "total": 1,
+    "impacts": [
+     {
+      "en": "Approximated — world data `datapack could not be checked (MCCB_J04_R41.zip)`",
+      "fr": "Approximé — donnée de monde `datapack non vérifiable (MCCB_J04_R41.zip)`",
+      "category": "approximated"
+     }
+    ],
+    "detailed": 1,
+    "families": 1,
+    "truncated": 0,
+    "byCategory": {
+     "approximated": 1
+    },
+    "impactsIncomplete": false
+   },
+   "provenance": {
+    "at": "2026-12-21T15:38:13.096Z",
+    "bytes": 8837996,
+    "engine": "2.8.0",
+    "sha256": "245bd6376a0aa4cc8a387f2b236ca7b0d097a06ebf20a82806416cd30e1aa81a",
+    "attempt": "1-w-0b591b5e375a-1-3a0e9436-0d5d-4029-8ac0-f2aaaed7f72d",
+    "reportSha256": "fbd5c447e286c65a11f2907baec33f958645cf71fb40163a7972f8de9e404712",
+    "structuresSha256": "2e6e5b97b00cdf1ac50b1919ee04c02f1b9a5770445237260a952fd313b07048",
+    "constituantsSha256": "7550246f1da14d5d99b54fd34d12748ce8edd86186833e96789d511707d0fd82"
+   },
+   "structures": {
+    "v": 2,
+    "sens": "btj",
+    "vide": true,
+    "état": "complet",
+    "familles": []
+   },
+   "sortiePubliee": {
+    "etag": "\"10f1491a7d66c99c0bf236065e6b62c4-mpu\"",
+    "bytes": 8837996,
+    "lastModified": "2026-12-21T15:38:13.000Z"
+   },
+   "totauxComptes": true
+  },
+  "upload_ms": 195,
+  "analysis_ms": 2050,
+  "analysis": {
+   "fraudFingerprint": {
+    "v": 1,
+    "edition": "bedrock",
+    "seed": "8840385028973226004",
+    "lastPlayed": "1793147927",
+    "time": "30000",
+    "dataVersion": 10,
+    "chunks": 16246,
+    "regions": {
+     "nether": {
+      "0,0": "DwAAAA8AAAAPAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAADwAAAA8AAAA=",
+      "-1,0": "AAAA4AAAAOAAAADgAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAA4AAAAOA="
+     },
+     "end": {
+      "0,0": "DwAAAA8AAAAPAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAADwAAAA8AAAA=",
+      "-1,0": "AAAA4AAAAOAAAADgAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAA4AAAAOA="
+     },
+     "overworld": {
+      "0,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,2": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "0,3": "//////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "0,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8=",
+      "0,-1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "1,0": "////////////////////////////////////////D/7//w8A////H/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "1,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "1,2": "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f////wA=",
+      "1,3": "//9/AP//PwD//x8A//8DAP//AwD//wMA//8AAP//AAD/PwAA/x8AAP8PAAD/BwAA/wMAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "1,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAA/wEAAP8DAAA=",
+      "1,-1": "/w8AAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8DAP//AwD//wMA//8HAP//DwD//w8A//8PAP//DwD//w8A//////////8=",
+      "2,0": "//8AAP//AAD//wAA//8AAP//AAD//wAA/wMAAP8AAAAAAAAAAAAAAAAAAAAAAAAA////f////3////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "2,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "2,2": "/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wf///8D////AP//HwD//wEA/z8AAP8DAAB/AAAAAAAAAAAAAAA=",
+      "2,-1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AAP//AAA=",
+      "-2,0": "AAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOA=",
+      "-2,1": "AAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOA=",
+      "-2,2": "AAAA4AAAAOAAAADgAAAAwAAAAMAAAADAAAAAgAAAAIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-2,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAA4AAAAOA=",
+      "-2,-1": "AAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOAAAADgAAAA4AAAAOA=",
+      "-1,0": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,2": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+      "-1,3": "//////////////////////////////////////////////////////////////////////7///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "-1,-2": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8=",
+      "-1,-1": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+     }
+    },
+    "secondes": []
+   },
+   "detectedType": "Bedrock",
+   "version": "Bedrock 1.26.50",
+   "sizeBytes": 13638572,
+   "sizeFormatted": "13.0 Mo",
+   "uncompressedBytes": 114253796,
+   "chunkCount": 28,
+   "levelName": "J04",
+   "valid": true,
+   "gameMode": "creative",
+   "difficulty": "normal",
+   "spawn": "0, -60, 0",
+   "worldAgeTicks": 17390,
+   "worldRootPrefix": "",
+   "worldCount": 1,
+   "extractBytes": 114253796,
+   "players": [
+    {
+     "sourceId": "~local_player",
+     "isHost": true,
+     "sourceLabel": "Joueur principal",
+     "labelSource": "host",
+     "displayIndex": 1,
+     "xuid": null,
+     "msaId": null,
+     "identifiers": [],
+     "profile": {
+      "items": 0,
+      "armor": 0,
+      "ender": 0,
+      "xpLevel": 0,
+      "dimension": "overworld",
+      "vit": {
+       "hp": 20,
+       "hpMax": 20,
+       "food": 20,
+       "sat": 5,
+       "mode": "creative"
+      },
+      "slots": {
+       "inventory": [],
+       "armor": [],
+       "offhand": [],
+       "ender": []
+      },
+      "pos": [
+       955,
+       111,
+       771
+      ],
+      "nameHints": [],
+      "empty": true
+     },
+     "profileReadable": true,
+     "sharesAccountWith": 0
+    }
+   ],
+   "playersScanned": true,
+   "playersSkippedReason": null,
+   "curedVillagers": 0,
+   "datapacks": [
+    {
+     "pack": "MCCB_J04_R41.zip",
+     "decision": "garde",
+     "declareCompatible": false,
+     "bloquants": [],
+     "nBloquants": 0,
+     "degrades": [],
+     "nDegrades": 0,
+     "nonVerifiables": [
+      "dialog"
+     ],
+     "dependances": []
+    }
+   ]
+  },
+  "queue_to_done_ms": 8529,
+  "wall_s_worker_start_to_terminal": 9.823,
+  "converter": {
+   "memory_peak_bytes": 716361728,
+   "cpu_usec": 15761864,
+   "oom_kills": 0,
+   "scratch_peak_bytes_sampled_2s": 156342058
+  },
+  "worker": {
+   "memory_peak_bytes": 79298560,
+   "cpu_usec": 1139721,
+   "scratch_peak_bytes_sampled_2s": 0
+  }
+ }
+}

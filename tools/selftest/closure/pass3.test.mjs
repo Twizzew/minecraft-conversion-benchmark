@@ -9,6 +9,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { SORTIE_JAVA, registre, registresDuBac, effacerALaFin } from './bac-officiel.mjs';
 import { T, jItem, bItem, javaWorld, bedrockWorld, view, run, status, useSyntheticJavaReports } from './helpers.mjs';
 import { gameRead, gameReadMap, snbt } from '../../lib/nbt.mjs';
 
@@ -137,11 +138,11 @@ test('B3: a real single chest (no pair markers) is still read on its own', async
 // ── B4. official grading locked on the freeze ───────────────────────────────
 const SRCDIR = process.env.MCCB_SOURCES_DIR || path.join(REPO, '_staging', 'v1.1-source-worlds');
 const SOURCES = { 'B01@1.0': ['MCCB_B01_STATIC_BEDROCK.mcworld', '83e8e9909a3d8915980df317073b80c11421152d8f7ed88714fd196e45c0a667'], 'B02@1.0': ['MCCB_B02_LIVING_BEDROCK.mcworld', '34d9b5dfaff557ef5e3907cae8fba31fc5de8dc03cb49c145ab14b0e6f6ccd10'] };
-const haveB = Object.values(SOURCES).every(([f]) => fs.existsSync(path.join(SRCDIR, f)));
+const haveB = [...Object.values(SOURCES), SORTIE_JAVA].every(([f]) => fs.existsSync(path.join(SRCDIR, f)));
 // A disposable copy of the repository (tools, manifests, rules, freeze, two fixtures): the
 // official checkout is never touched; "H2" is made in the copy only.
 function sandbox() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-freeze-'));
+  const root = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mccb-freeze-')), '02-mccb'); fs.mkdirSync(root);
   fs.cpSync(TOOLS, path.join(root, 'tools'), { recursive: true, filter: (s) => !s.includes(`${path.sep}node_modules`) });
   fs.symlinkSync(path.join(TOOLS, 'node_modules'), path.join(root, 'tools', 'node_modules'));
   for (const d of ['manifests', 'docs', path.join('reports', 'freeze')]) fs.cpSync(path.join(REPO, d), path.join(root, d), { recursive: true });
@@ -149,11 +150,13 @@ function sandbox() {
   fs.copyFileSync(path.join(REPO, 'results', 'v1.3', 'OUTPUTS.sha256'), path.join(root, 'results', 'v1.3', 'OUTPUTS.sha256'));
   fs.mkdirSync(path.join(root, 'fixtures'));
   for (const w of Object.keys(SOURCES)) fs.copyFileSync(path.join(REPO, 'fixtures', `${w.replace('@', '_')}.jsonl.gz`), path.join(root, 'fixtures', `${w.replace('@', '_')}.jsonl.gz`));
+  registresDuBac(REPO, root, SOURCES, SRCDIR); effacerALaFin(root);
   const runs = path.join(root, 'runs');
   for (const [w, [f, sha]] of Object.entries(SOURCES)) for (const id of [`t-1_${w}_b2j`, `t-1_${w}_b2j2b`]) {
     fs.mkdirSync(path.join(runs, id), { recursive: true });
-    fs.copyFileSync(path.join(SRCDIR, f), path.join(runs, id, 'output.mcworld'));
-    fs.writeFileSync(path.join(runs, id, 'run.json'), JSON.stringify({ run_id: id, source: { sha256: sha }, output: { file: 'output.mcworld', sha256: sha }, converter: { name: 'T' }, direction: 'bedrock_to_java', options: {} }));
+    const retour = id.endsWith('_b2j2b'), sortie = retour ? [f, sha] : SORTIE_JAVA;
+    fs.copyFileSync(path.join(SRCDIR, sortie[0]), path.join(runs, id, 'output.mcworld'));
+    fs.writeFileSync(path.join(runs, id, 'run.json'), JSON.stringify({ run_id: id, source: { sha256: retour ? SORTIE_JAVA[1] : sha }, output: { file: 'output.mcworld', sha256: sortie[1] }, converter: { name: 'T' }, direction: id.endsWith('_b2j2b') ? 'java_to_bedrock' : 'bedrock_to_java', options: {} }));
   }
   fs.writeFileSync(path.join(root, 'suite.json'), JSON.stringify({ worlds: Object.keys(SOURCES).map((id) => ({ id, direction: 'bedrock_to_java' })) }));
   const env = { ...process.env, MCCB_RUNS_DIR: runs, MCCB_WORK_DIR: path.join(root, 'work') };
@@ -163,7 +166,7 @@ function sandbox() {
     root, res,
     suite: (...a) => node('oracles/evaluate-suite.mjs', ['--converter', 't', '--prefix', 't-1', '--suite', path.join(root, 'suite.json'), '--results-dir', res, '--heap', '2048', ...a]),
     table: (...a) => node('results/table-v13.mjs', ['--dir', res, '--builds', 'T=t/t-1_', '--worlds', 'B01@1.0,B02@1.0', ...a]),
-    tamper: (w) => { const f = path.join(root, 'fixtures', `${w.replace('@', '_')}.jsonl.gz`); fs.writeFileSync(f, zlib.gzipSync(Buffer.concat([zlib.gunzipSync(fs.readFileSync(f)), Buffer.from('\n')]))); },
+    tamper: (w) => { const f = path.join(root, 'fixtures', registre(w)); fs.writeFileSync(f, zlib.gzipSync(Buffer.concat([zlib.gunzipSync(fs.readFileSync(f)), Buffer.from('\n')]))); },
     summary: (w) => path.join(res, 't', `t-1_${w}_b2j`, 'summary.json'),
   };
 }
@@ -208,8 +211,10 @@ test('B4: an official workflow without a freeze reference is refused (suite and 
 
 test('B4: a summary graded on H2 is refused by the official table even if H2 is the registry now on disk', { skip: skipB }, () => {
   const s = sandbox();
-  s.tamper('B02@1.0');
   assert.equal(s.suite('--dev').status, 0);
+  // (R127) un registre altéré est refusé dès la notation, même en --dev ; le résumé noté sur H2 est donc fabriqué ici
+  s.tamper('B02@1.0'); assert.match(s.suite('--dev').stdout + s.suite('--dev').stderr, /différent du routage/);
+  const f = s.summary('B02@1.0'), j = JSON.parse(fs.readFileSync(f, 'utf8')); j.fixtures.content_sha256 = '2'.repeat(64); fs.writeFileSync(f, JSON.stringify(j));
   const t = s.table('--freeze', FREEZE, '--outputs', OUTPUTS);
   assert.notEqual(t.status, 0);
   assert.match(t.stderr, /B02@1\.0.*fixture/s);

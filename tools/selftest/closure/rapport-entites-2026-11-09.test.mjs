@@ -50,7 +50,8 @@ test('4 — bateau : l’essence est comparée (poplar et Variant >= 10 non jug�
   assert.deepEqual(cles(cd('java', { id: 'minecraft:dark_oak_boat' }, { Variant: 0 }, ids('minecraft:dark_oak_boat'))), ['Variant']);
   assert.equal(cd('java', { id: 'minecraft:bamboo_raft' }, { Variant: 7 }, ids('minecraft:bamboo_raft')).status, 'PASS');
   assert.deepEqual(cles(cd('java', { id: 'minecraft:poplar_boat' }, { Variant: 0 }, ids('minecraft:poplar_boat'))), ['Variant']);
-  assert.equal(cd('java', { id: 'minecraft:poplar_boat' }, { Variant: 10 }, ids('minecraft:poplar_boat')), null);
+// mission 13/12 (L07) : non évalué AVEC son périmètre (avant : null, comptes perdus) — jamais PASS ni FAIL
+  { const v = cd('java', { id: 'minecraft:poplar_boat' }, { Variant: 10 }, ids('minecraft:poplar_boat')); assert.ok(v === null || v.evaluated === false); }
   assert.equal(crossData('entity', 'bedrock', facts({ Variant: 2 }), facts({ id: 'minecraft:birch_boat' }), ['minecraft:boat', 'minecraft:oak_boat']).status, 'PASS');
   assert.deepEqual(cles(crossData('entity', 'bedrock', facts({ Variant: 2 }), facts({ id: 'minecraft:oak_boat' }), ['minecraft:boat'])), ['Variant']);
 });
@@ -66,9 +67,12 @@ test('5 — effets : nature, puissance et durée (numéros mesurés sur BDS)', (
   assert.equal(cd('java', jE('minecraft:slow_falling', 0, 100), bE(27, 0, 100), ids).status, 'PASS');
   assert.equal(cd('bedrock', bE(29, 0, 50), jE('minecraft:hero_of_the_village', 0, 50), ids).status, 'PASS');
   // Seulement des effets sans équivalent (luck, glowing) : rien à comparer, même si la sortie n'a aucun effet.
-  assert.equal(cd('java', { active_effects: [{ id: 'minecraft:luck', amplifier: 0, duration: 9 }] }, {}, ids), null);
+  // mission 13/12 (L07) : non évalué avec son périmètre (avant : null) — jamais un écart
+  { const v = cd('java', { active_effects: [{ id: 'minecraft:luck', amplifier: 0, duration: 9 }] }, {}, ids); assert.ok(v === null || v.evaluated === false); }
   assert.deepEqual(cles(cd('java', jE('minecraft:poison', 0, 200), {}, ids)), ['active_effects']); // effet perdu
-  assert.equal(cd('java', jE('minecraft:speed', 0, 1), bE(99, 0, 1), ids), null); // numéro inconnu : non jugé
+  // R115-02 (14/12) : le numéro 99 est inconnu et COMPTÉ non jugé ; la vitesse, dont le numéro Bedrock est connu (1), est perdue — certain (avant : tout non jugé)
+  { const v = cd('java', jE('minecraft:speed', 0, 1), bE(99, 0, 1), ids); assert.equal(v.status, 'FAIL'); assert.deepEqual(v.evidence.unproven_in_target, ['active_effects:sortie#1']); assert.equal(v.evidence.not_judged, 1); }
+  { const v = cd('java', { active_effects: [{ id: 'minecraft:speed', amplifier: 0, duration: 1 }] }, { ActiveEffects: [{ Id: 1, Amplifier: 0, Duration: 1 }, { Id: 99, Amplifier: 0, Duration: 1 }] }, ids); assert.equal(v.status, 'PASS'); assert.equal(v.evidence.not_judged, 1); } // témoin : conservée, l'inconnu reste compté
 });
 
 test('6 — montures et passagers (aller), et passagers Bedrock au retour', () => {
@@ -76,7 +80,8 @@ test('6 — montures et passagers (aller), et passagers Bedrock au retour', () =
   // Java : cochon avec un zombie → Bedrock : cochon lié à un zombie.
   const e = facts({ Passengers: [{ id: 'minecraft:zombie' }] }, { id: 'minecraft:pig' });
   const ok = relationsAller('java', 'bedrock', e, { uuid: '7' }, rel(null, new Map([['7', ['minecraft:zombie']]])));
-  assert.deepEqual(ok.map((c) => [c.k, c.ok]), [['Passengers', true]]);
+  // mission 13/12 (L06) : mêmes types, identité du passager non établie (aucun appariement fourni) = inconnu, jamais conforme
+  assert.deepEqual(ok.map((c) => [c.k, c.inconnu ? 'inconnu' : c.ok]), [['Passengers', 'inconnu']]);
   const perdu = relationsAller('java', 'bedrock', e, { uuid: '7' }, rel(null, new Map()));
   assert.deepEqual(perdu.map((c) => [c.k, c.ok]), [['Passengers', false]]);
   // Bedrock : passager ajouté dans la sortie Java.
@@ -87,9 +92,10 @@ test('6 — montures et passagers (aller), et passagers Bedrock au retour', () =
 });
 
 test('7 — adulte non apprivoisé devenu bébé apprivoisé : détecté', () => {
-  const v = cd('java', { Health: 8 }, { IsBaby: 1, IsTamed: 1, Attributes: [{ Name: 'minecraft:health', Current: 8, Max: 8 }] }, ['minecraft:wolf']);
+  // (R125-FN2) sorties persistantes : un loup Java n'est jamais retiré, la persistance effective est jugée
+  const v = cd('java', { Health: 8 }, { IsBaby: 1, IsTamed: 1, Persistent: 1, Attributes: [{ Name: 'minecraft:health', Current: 8, Max: 8 }] }, ['minecraft:wolf']);
   assert.deepEqual(cles(v), ['IsBaby', 'Tame']);
-  assert.equal(cd('java', { Health: 8 }, { IsBaby: 0, IsTamed: 0, Attributes: [] }, ['minecraft:wolf']).status, 'PASS');
+  assert.equal(cd('java', { Health: 8 }, { IsBaby: 0, IsTamed: 0, Persistent: 1, Attributes: [] }, ['minecraft:wolf']).status, 'PASS');
   // Source bébé / apprivoisée : jugé par les aspects baby / tamed, pas ici (pas de double compte).
   assert.deepEqual(cles(cd('java', { Health: 8, Age: -100, Owner: [1, 2, 3, 4] }, { IsBaby: 0, IsTamed: 0, Attributes: [] }, ['minecraft:wolf'])).filter((k) => k === 'IsBaby' || k === 'Tame'), []);
   // Bedrock sans IsBaby écrit : non prouvé, non jugé.
@@ -106,10 +112,14 @@ test('8 — entités présentes seulement dans la sortie', async () => {
   const cadre = { dim, origin: 'actorprefix', facts: { id: 'minecraft:item_frame', pos: [90, 64, 90] } };
   const ctx = (ents, srcEd = 'java') => ({ sourceEdition: srcEd, _entitySubjects: source, _entityMatch: { direct: new Map([['a', apparie]]) }, direct: { edition: srcEd === 'java' ? 'bedrock' : 'java', world: {}, entitiesIndex: async () => ents }, roundtrip: null });
   const st = async (ents, ed) => (await evalEnTrop(subject, ctx(ents, ed))).extra.direct;
-  assert.equal((await st([apparie, voisin])).status, 'PASS');
+  // MCCB 2026-12 (constat A-5) : la vache source A SA cible ; le cochon voisin est donc EN TROP (doublon / ajout sur place).
+  assert.equal((await st([apparie, voisin])).status, 'FAIL');
   const v = await st([apparie, voisin, loin]);
   assert.equal(v.status, 'FAIL');
-  assert.deepEqual(v.evidence.by_type, { 'minecraft:zombie': 1 });
+  assert.deepEqual(v.evidence.by_type, { 'minecraft:pig': 1, 'minecraft:zombie': 1 });
+  // Type vraiment changé : la source n'a PAS de cible ; l'entité voisine d'un autre type est jugée par entity.identity.
+  const sansCible = { ...ctx([voisin]), _entityMatch: { direct: new Map() } };
+  assert.equal((await evalEnTrop(subject, sansCible)).extra.direct.status, 'PASS');
   assert.equal((await st([apparie, cadre], 'bedrock')).status, 'PASS');
   assert.equal((await st([apparie, cadre], 'java')).status, 'FAIL');
   // Entité source sans cible (déplacée hors du rayon) : déjà perdue pour `entity`, pas comptée en trop.
@@ -141,7 +151,7 @@ test('9 — propriétaire : l’animal du joueur hôte reste à l’hôte', () =
 test('10 — conditions d’échange : une par aspect, la non stockée reste non jugée', async () => {
   const offres = { Recipes: [{ buy: { id: 'minecraft:coal', count: 15 }, sell: { id: 'minecraft:emerald', count: 1 }, maxUses: 16, xp: 2 }] };
   const a = aspectsEchanges('java', { Offers: JSON.stringify(offres) }, 'EQUIV_OFFERS');
-  assert.deepEqual(Object.keys(a).sort(), ['trade_max_uses', 'trade_reward_xp', 'trade_uses', 'trade_xp']);
+  assert.deepEqual(Object.keys(a).sort(), ['trade_details', 'trade_max_uses', 'trade_reward_xp', 'trade_uses', 'trade_xp']); // (K03, 13/12)
   const e = { id: 'minecraft:villager', sem: { Offers: JSON.stringify(offres) }, data: {}, equipment: [], inventory: [] };
   const g = { id: 'minecraft:villager', sem: { Offers: JSON.stringify({ Recipes: [{ buyA: { Name: 'minecraft:coal', Count: 15 }, sell: { Name: 'minecraft:emerald', Count: 1 }, maxUses: 16, uses: 0 }] }) }, data: {} };
   const subject = { id: 's', family: 'entity', locator: { dim: 'minecraft:overworld', pos: [0, 64, 0] }, expected: { ...e, targets: ['minecraft:villager_v2'] }, aspects: a };

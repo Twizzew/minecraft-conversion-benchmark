@@ -1,301 +1,843 @@
 {
-  "schema": "mccb.impact-classes/1",
-  "version": "1.14",
-  "written": "2026-11-01, before any WorldSwitch 5e2e2d5 output of MCCB 2026-11 was graded",
-  "purpose": "Sort FAIL / PARTIAL verdicts by what a PLAYER loses. It never changes a verdict and never names a converter. First matching rule wins (order matters).",
-  "classes": [
-    {
-      "id": "CRITICAL",
-      "label": "CRITIQUE",
-      "meaning": "Perte du travail ou de la progression du joueur, ou monde inutilisable : objets, inventaires, échanges de villageois, animaux apprivoisés, livres, panneaux, blocs de commande, dimension entière, monde qui ne s'ouvre pas."
+ "schema": "mccb.impact-classes/1",
+ "version": "1.40",
+ "written": "2026-12-25",
+ "purpose": "Sort FAIL / PARTIAL verdicts by what a PLAYER loses. It never changes a verdict and never names a converter. First matching rule wins (order matters).",
+ "classes": [
+  {
+   "id": "CRITICAL",
+   "label": "CRITIQUE",
+   "meaning": "Perte du travail ou de la progression du joueur, ou monde inutilisable : objets, inventaires, échanges de villageois, animaux apprivoisés, livres, panneaux, blocs de commande, monde qui ne s'ouvre pas."
+  },
+  {
+   "id": "MAJOR",
+   "label": "MAJEUR",
+   "meaning": "Différence visible dans le monde ou dans le jeu : bloc manquant ou remplacé, état de bloc (orientation, forme), créature absente, équipement, nom, santé, règles du monde, structures (apparition des créatures)."
+  },
+  {
+   "id": "MINOR",
+   "label": "MINEUR",
+   "meaning": "Détail visible mais secondaire : position d'une créature à quelques blocs près, couleur ou cire d'un panneau, réglages d'un bloc de commande, données internes sans effet de jeu évident."
+  },
+  {
+   "id": "NORMAL",
+   "label": "NORMALE (perte sans solution)",
+   "meaning": "Perte réelle pour le joueur, mais que rien dans l’autre édition ne peut porter sans pack ajouté : bloc, objet ou créature propre à une édition, commande intraduisible, progrès et statistiques, bordure du monde, dimension personnalisée. Aucun convertisseur ne peut l’éviter."
+  },
+  {
+   "id": "TRANSIENT",
+   "label": "ÉTAT TEMPORAIRE",
+   "meaning": "Compteur ou état en cours qui se termine de lui-même (mèche, cuisson, temps de recharge, âge) : perdu, l'action reprend ou se termine plus tôt ou plus tard."
+  },
+  {
+   "id": "TECHNICAL",
+   "label": "TECHNIQUE (invisible)",
+   "meaning": "Donnée régénérée par le jeu ou sans effet observable en jeu (graines de butin, horodatages, caches)."
+  }
+ ],
+ "no_solution_class": "NORMAL",
+ "aspects": [
+  {
+   "match": "^player\\.host_link$",
+   "class": "CRITICAL",
+   "label": "joueur local que le jeu Java n’ouvrira pas (singleplayer_uuid sans fichier) : inventaire et position non chargés"
+  },
+  {
+   "match": "^player\\.tags$",
+   "class": "MAJOR",
+   "label": "étiquettes du joueur (/tag) lues par les commandes du monde"
+  },
+  {
+   "match": "^player\\.(rotation|secondary)$",
+   "class": "MINOR",
+   "label": "regard du joueur ; temps sans sommeil, permission, mode de jeu précédent"
+  },
+  {
+   "match": "^world\\.value:etat:(horloge_arretee|experiences|packs)$",
+   "class": "MAJOR",
+   "label": "temps arrêté, expériences activées, packs actifs du monde"
+  },
+  {
+   "class": "CRITICAL",
+   "match": "^world\\.crash$",
+   "label": "format dont le plantage du jeu officiel au chargement est mesuré"
+  },
+  {
+   "class": "MAJOR",
+   "match": "^block_entity\\.added$",
+   "label": "bloc-entité ajouté là où la source n’en a pas"
+  },
+  {
+   "class": "MAJOR",
+   "match": "^world\\.biome$",
+   "label": "biome d’un monde plat (chunks futurs)"
+  },
+  {
+   "class": "MINOR",
+   "match": "^donnees\\.relation$",
+   "label": "réservation d’un lit / poste par un autre villageois (le jeu réattribue)"
+  },
+  {
+   "class": "CRITICAL",
+   "match": "^(entity|block).frame_item$",
+   "label": "objet d’un cadre"
+  },
+  {
+   "class": "MINOR",
+   "match": "^world.artefacts$",
+   "label": "copie de secours d’objets d’un joueur posée par le convertisseur (blocs ajoutés, objets en double ; le profil d’origine est gardé)"
+  },
+  {
+   "class": "MAJOR",
+   "match": "^terrain.(blocks|added|generation|states|water|biomes|hors_source)$",
+   "label": "blocs d’un chunk (tous), ajouts, génération, biomes (couleurs, créatures, météo), chunks ajoutés hors de la source"
+  },
+  {
+   "class": "MAJOR",
+   "match": "^block.variant$",
+   "label": "couleur de lit / bannière, plante en pot, contenu de chaudron"
+  },
+  {
+   "class": "MAJOR",
+   "match": "^block_entity.extra_items$",
+   "label": "objets ajoutés dans un conteneur"
+  },
+  {
+   "match": "^entity.trade_details$",
+   "class": "CRITICAL",
+   "label": "détail d’un objet échangé par un villageois ou le marchand (livre enchanté, outil enchanté, potion, cuir teint…)"
+  },
+  {
+   "match": "^entity.trade_terms$",
+   "class": "MINOR",
+   "label": "conditions d’un échange : stock maximal, expérience du villageois ou du joueur"
+  },
+  {
+   "match": "^entity\\.trade_(max_uses|xp|reward_xp)$",
+   "class": "MINOR",
+   "label": "condition d’un échange : stock maximal, expérience du villageois, expérience donnée au joueur (une condition par aspect, registre r113)"
+  },
+  {
+   "match": "^entity.trade_uses$",
+   "class": "TRANSIENT",
+   "label": "échange épuisé ou non (le villageois réassortit à son poste de travail)"
+  },
+  {
+   "match": "^world\\.opens$",
+   "class": "CRITICAL",
+   "label": "le monde ne s'ouvre pas dans le jeu de référence"
+  },
+  {
+   "match": "^custom_dimension\\.(blocks|biomes|generation|hors_source)$",
+   "class": "MAJOR",
+   "label": "chunk d'une dimension de datapack perdu ou abîmé (aller-retour) — même classe que terrain.* (table 1.24)"
+  },
+  {
+   "match": "^item_stack\\.(identity|count)$",
+   "class": "CRITICAL",
+   "label": "objet perdu ou changé dans un conteneur"
+  },
+  {
+   "match": "^item_stack\\.component:(minecraft:)?(enchantments|stored_enchantments|container|bundle_contents|written_book_content|writable_book_content|custom_name|charged_projectiles|potion_contents|firework_explosion|fireworks|trim|lodestone_tracker|map_id|instrument|jukebox_playable|banner_patterns|base_color|dyed_color|profile)$",
+   "class": "CRITICAL",
+   "label": "propriété importante d'un objet (enchantements, contenu, livre, nom…)"
+  },
+  {
+   "match": "^item_stack\\.(tag|aux)$",
+   "class": "MAJOR",
+   "label": "données Bedrock d'un objet (tag / aux)"
+  },
+  {
+   "match": "^item_stack\\.component:",
+   "class": "MAJOR",
+   "label": "autre propriété d'un objet"
+  },
+  {
+   "match": "^entity\\.(inventory|trades|tamed)$",
+   "class": "CRITICAL",
+   "label": "inventaire, échanges ou apprivoisement d'une créature"
+  },
+  {
+   "match": "^player\\.(inventory|ender_chest|armor|xp_level)$",
+   "class": "CRITICAL",
+   "label": "inventaire, coffre de l'Ender, armure ou niveau du joueur"
+  },
+  {
+   "match": "^player\\.details$",
+   "class": "CRITICAL",
+   "label": "détail d’un objet du joueur (enchantement, décoration d’armure, potion, contenu…)"
+  },
+  {
+   "match": "^block_entity\\.(sign_text|lectern_book|command)$",
+   "class": "CRITICAL",
+   "label": "texte de panneau, livre de pupitre ou commande"
+  },
+  {
+   "match": "^world\\.value:seed$",
+   "class": "CRITICAL",
+   "label": "graine du monde (terrain futur différent)"
+  },
+  {
+   "match": "^world\\.value:(game_type|hardcore|commands|difficulty|spawn)$",
+   "class": "MAJOR",
+   "label": "réglage majeur du monde"
+  },
+  {
+   "match": "^world\\.value:gamerule:(keepInventory|keep_inventory|doMobSpawning|spawn_mobs|doDaylightCycle|advance_time|mobGriefing|mob_griefing|doFireTick|naturalRegeneration|natural_health_regeneration|doImmediateRespawn|showCoordinates|show_coordinates|pvp|tntexplodes|tnt_explodes)$",
+   "class": "MAJOR",
+   "label": "règle de jeu qui change la partie"
+  },
+  {
+   "match": "^world\\.value:(forced_chunks|ticking_area)$",
+   "class": "MAJOR",
+   "label": "zones chargées en permanence (fermes, horloges)"
+  },
+  {
+   "match": "^player\\.(xp_progress|advancements)$",
+   "class": "MAJOR",
+   "label": "progression du joueur (niveau en cours, progrès)"
+  },
+  {
+   "match": "^player\\.stats$",
+   "class": "MINOR",
+   "label": "statistiques du joueur"
+  },
+  {
+   "match": "^world\\.value:(generator|simulation_ajoutee)$",
+   "class": "MAJOR",
+   "label": "générateur du monde / chunks tenus chargés en plus"
+  },
+  {
+   "match": "^world\\.value:java_only:(datapack_files|saved:.*command_storage.*)$",
+   "class": "MAJOR",
+   "label": "contenu des packs de données / stockage des commandes"
+  },
+  {
+   "match": "^structure\\.(spawn_zone_extent|added_structures)$",
+   "class": "MAJOR",
+   "label": "zone de structure agrandie ou structure ajoutée (apparitions de créatures déplacées)"
+  },
+  {
+   "match": "^custom_dimension\\.dimensions_ajoutees$",
+   "class": "MAJOR",
+   "label": "dimension entière ajoutée"
+  },
+  {
+   "match": "^player\\.(added_players|persistent)$",
+   "class": "MAJOR",
+   "label": "joueur ajouté ; effets, capacités, saturation… du joueur"
+  },
+  {
+   "match": "^world\\.value:packs_ajoutes$",
+   "class": "MAJOR",
+   "label": "pack de données ajouté qui change le jeu (un pack sans effet démontré est marqué secondaire par la famille)"
+  },
+  {
+   "match": "^world\\.value:donnees_sauvegardees_ajoutees$",
+   "class": "MINOR",
+   "label": "donnée sauvegardée ajoutée (fichier que la source n’a pas)"
+  },
+  {
+   "match": "^world\\.value:",
+   "class": "MINOR",
+   "label": "autre donnée de monde"
+  },
+  {
+   "match": "^block\\.identity$",
+   "class": "MAJOR",
+   "label": "bloc manquant ou remplacé"
+  },
+  {
+   "match": "^block\\.state$",
+   "class": "MAJOR",
+   "label": "état du bloc (orientation, forme, âge…)"
+  },
+  {
+   "match": "^block\\.waterlog$",
+   "class": "MAJOR",
+   "label": "eau dans le bloc"
+  },
+  {
+   "match": "^block_entity\\.(presence|record|custom_name)$",
+   "class": "MAJOR",
+   "label": "bloc-entité absent, disque ou nom de conteneur"
+  },
+  {
+   "match": "^block_entity\\.(sign_flags|sign_color|command_flags)$",
+   "class": "MINOR",
+   "label": "couleur / cire / lueur d'un panneau, réglage d'un bloc de commande"
+  },
+  {
+   "match": "^entity_extra\\.extra$",
+   "class": "MAJOR",
+   "label": "créature présente seulement dans la sortie (ajoutée par la conversion)"
+  },
+  {
+   "match": "^entity\\.(identity|custom_name|baby|equipment|health)$",
+   "class": "MAJOR",
+   "label": "créature absente, nom, bébé, équipement ou santé"
+  },
+  {
+   "match": "^entity\\.(details|item_details)$",
+   "class": "MAJOR",
+   "label": "détail d’un objet porté par une créature (enchantement, décoration d’armure, flèches chargées…)"
+  },
+  {
+   "match": "^entity\\.position$",
+   "class": "MINOR",
+   "label": "position d'une créature"
+  },
+  {
+   "match": "^player\\.(position|dimension|spawn_point|game_mode|health|food)$",
+   "class": "MAJOR",
+   "label": "position, point de réapparition, mode de jeu, santé ou faim du joueur"
+  },
+  {
+   "match": "^scoreboard\\.",
+   "class": "MAJOR",
+   "label": "tableau des scores (objectifs, scores, affichage)"
+  },
+  {
+   "match": "^structure\\.spawn_zone$",
+   "class": "CRITICAL",
+   "label": "structure perdue ou amputée (un verdict par structure, R120-P0-1 : décision de l'utilisateur du 17/12/2026)"
+  },
+  {
+   "match": "^structure\\.generation_frontier$",
+   "class": "MAJOR",
+   "label": "bord de génération"
+  },
+  {
+   "class": "MAJOR",
+   "match": "^donnees.record$",
+   "label": "enregistrements du monde : image et position des cartes, combat du dragon, villages et points d’intérêt, portails, évènements (patrouilles, marchand)"
+  }
+ ],
+ "aspect_default": "MINOR",
+ "data_keys": [
+  {
+   "match": "^(Enabled|depart_du_marchand|temperament|archetype|comportement)$",
+   "class": "MAJOR",
+   "label": "wagonnet à entonnoir désactivé qui aspire de nouveau, marchand permanent qui repart, caractère d’un panda — R128-41, 42, 44"
+  },
+  {
+   "match": "^(Ticks|Direction)$",
+   "ids": "^Bell$",
+   "class": "TRANSIENT",
+   "label": "cloche Bedrock : `Ticks` tourne sans arrêt au repos (BDS 1.26.70.3 : 39 → 25, 0 → 36), `Direction` est le côté du dernier coup"
+  },
+  {
+   "match": "^remise_de_soin$",
+   "class": "MAJOR",
+   "label": "remise d’un villageois soigné : perdue, ses offres reviennent au prix de base — R128-20"
+  },
+  {
+   "match": "^(EggLayTime|scute_time)$",
+   "class": "TRANSIENT",
+   "label": "minuteur de ponte ou d’écaille : perdu, le jeu en tire un autre — R128-14"
+  },
+  {
+   "match": "^(BlockState|disabled_slots)$",
+   "class": "MAJOR",
+   "label": "bloc qui tombe (autre bloc), cases désactivées d’un fabricateur (autre recette) — R128-6"
+  },
+  {
+   "match": "^(facing|Facing|Direction)$",
+   "ids": "^minecraft:(painting|item_frame|glow_item_frame)$",
+   "class": "MAJOR",
+   "label": "face d’un tableau ou d’un cadre (R126-T3)"
+  },
+  {
+   "match": "^(exit_portal|ExactTeleport)$",
+   "ids": "^minecraft:end_gateway$",
+   "class": "MAJOR",
+   "label": "destination d’une passerelle de l’End (jar 26.3 : `exit_portal` [0, 0, 0] est lu comme une vraie sortie) — R128-63"
+  },
+  {
+   "match": "^AttachFace$",
+   "class": "MAJOR",
+   "label": "face d’accroche d’un shulker (R126-T3)"
+  },
+  {
+   "match": "^allow_op_features$",
+   "class": "TECHNICAL",
+   "label": "drapeau ajouté au panneau par le convertisseur de données Java en relisant une sortie étiquetée DataVersion ancienne ; sans effet en jeu quand le panneau n’a aucun événement de clic (KNOWN_LIMITATIONS § 3) — table 1.24 ; avec un clic : allow_op_features_click_class (table 1.25)"
+  },
+  {
+   "match": "^(Dimension|TileX|TileY|TileZ)$",
+   "class": "TECHNICAL",
+   "label": "R124-FP13/FP14 (table 1.28) : clés qu'aucune entité non joueur ne lit en 26.3 — `Dimension` (constante absente de toutes les classes hors MinecraftServer et ServerPlayer ; la dimension du joueur est jugée par player.dimension), `TileX/TileY/TileZ` (lues seulement par les correctifs de données ; BlockAttachedEntity ne lit que block_pos) — docs/reference/java-preuves-r124-26.3.txt"
+  },
+  {
+   "match": "^TargetID$",
+   "class": "TRANSIENT",
+   "label": "R125-P3 (table 1.29) : cible d'attaque en cours d'une créature Bedrock — état d'IA que le jeu réacquiert (capteurs de cible) ; perdue, la créature recherche sa cible"
+  },
+  {
+   "match": "^conditionMet$",
+   "class": "TRANSIENT",
+   "label": "R124-FP20 (table 1.28) : bloc de commande — recalculé (markConditionMet, setPoweredAndUpdate) avant toute exécution suivante ; la valeur chargée ne décide que du premier tick (CommandBlock.tick, jar 26.3)"
+  },
+  {
+   "class": "MAJOR",
+   "match": "^(PersistenceRequired|Persistent|Invulnerable|Tags|powered|carriedBlockState|MainGene|HiddenGene|exit_pos|primary_effect|secondary_effect|config|normal_config|ominous_config|attributes|leash|Brain)$",
+   "label": "audit 05/12/2026"
+  },
+  {
+   "match": "^(ArmorItems|HandItems|ArmorDropChances|HandDropChances)$",
+   "class": "TECHNICAL"
+  },
+  {
+   "match": "^TradeTablePath$",
+   "class": "MAJOR",
+   "label": "table des échanges futurs d’un villageois Bedrock, incohérente avec son métier (échanges faux aux niveaux suivants)"
+  },
+  {
+   "match": "^(LootTable|Sheared|RabbitType|Size|ChestedHorse|Strength|sherds|SpawnData)$",
+   "class": "MAJOR",
+   "lot": "1.11"
+  },
+  {
+   "match": "^(Items|Inventory|Offers|Recipes|Book|Text|front_text|back_text|Command|CustomName|Owner|OwnerNew|Tame|IsTamed|Sitting|Saddle|SaddleItem|ArmorItem|equipment|Bees|bees|Occupants|RecordItem|record_item|item|Item|Patterns|patterns|Book|Lock|lock|Variant|variant|Color|color|CollarColor|Type|type|Profession|VillagerData|Xp|xp|Leash|leash|Passengers|Riding|Attributes|attributes|Brain|Effects|active_effects|ActiveEffects|mobEffects|definitions|identifier|Charged|Powered|CustomNameVisible|ConversionTime|PatrolLeader|IsIllagerCaptain|IsBaby|LinksTag)$",
+   "class": "MAJOR"
+  },
+  {
+   "match": "^(HasTicked|wasOnGround|EatingHaystack|speed_multiplier|BurnTime|BurnDuration|CookTime|CookTimeTotal|lit_time_remaining|lit_total_time|cooking_time_spent|cooking_total_time|BrewTime|CookingTimes|CookingTotalTimes|ItemTime\\d|TransferCooldown|Cooldown|cooldown|progress|Progress|LastProgress|NewState|State|extending|Extending|source|Age|age|Life|life|LifeTime|Lifetime|PickupDelay|Duration|duration|WaitTime|ReapplicationDelay|Time|HurtTime|DeathTime|ticks_since_song_started|ticks|TicksInGround|inGround|life_ticks|ignited|IsIgnited|FuseTimer|warning_time|spawn_delay|SpawnDelay|ticks_in_hive|TicksInHive|MinOccupationTicks|crafting_ticks_remaining|AnimationProgress|animation_progress|rott|last_vibration_frequency|cooldown_end_at|next_mob_spawns_at)$",
+   "class": "TRANSIENT"
+  },
+  {
+   "match": "^(Fuse|fuse|TNTFuse)$",
+   "ids": "^minecraft:(tnt|tnt_minecart)$",
+   "class": "TRANSIENT"
+  },
+  {
+   "match": "^Fuel$",
+   "ids": "^minecraft:furnace_minecart$",
+   "class": "TRANSIENT"
+  },
+  {
+   "match": "^(Fuse|ExplosionRadius|explosion_power)$",
+   "class": "MAJOR"
+  },
+  {
+   "match": "^(LastExecution|total_brew_time|total_fuel|LootTableSeed|loot_table_seed|UUID|uuid|UniqueID|LastPlayed|LastUpdated|DataVersion|version|keepPacked|isMovable|PortalCooldown|FallDistance|fall_distance|Motion|OnGround|Air|Fire|LastDimensionId|internalComponents|tick)$",
+   "class": "TECHNICAL"
+  }
+ ],
+ "data_default": "MINOR",
+ "changelog": [
+  {
+   "version": "1.1",
+   "date": "2026-11-01",
+   "seen_outputs": "J05 (WorldSwitch 5e2e2d5)",
+   "change": "ArmorItems/HandItems retirés de MAJOR et classés TECHNICAL : ce sont des clés d’ancien format qu’une sortie 1.20.4 garde après la mise à niveau Mojang ; le jeu 26.3 ne les lit pas et les objets portés sont jugés par entity.equipment. Une clé PERDUE dont la valeur source est nulle (0, 0b, 0f, \"\", [], {}) est TECHNICAL : le jeu relit l’absence comme cette valeur (vérifié sur les poulets de J05 : Age 0, InLove 0, AgeLocked 0b…)."
+  },
+  {
+   "version": "1.2",
+   "date": "2026-11-01",
+   "seen_outputs": "B01, B02 (WorldSwitch 5e2e2d5)",
+   "change": "Un inventaire (joueur, créature) dont CHAQUE pile en défaut est le même objet, en même nombre, au même emplacement — seules ses données internes diffèrent (constaté : compound Block{name,states} des objets-blocs absent au retour Bedrock) — passe de CRITIQUE à MAJEUR. Le verdict MCCB (PARTIAL) ne change pas. À vérifier en jeu : la pile se combine-t-elle avec le même objet ramassé neuf ?"
+  },
+  "1.3 (2026-11-02) : data À L'ALLER jugée (règle 59, tools/lib/cross-data.mjs) ; ConversionTime (soin en cours) et PatrolLeader/IsIllagerCaptain (capitaine) = MAJEUR.",
+  {
+   "version": "1.4",
+   "date": "2026-11-02",
+   "seen_outputs": "R01 (WorldSwitch 5e2e2d5-c10)",
+   "change": "Une perte dont la preuve porte technical_only (règle de lecture MCCB 2026-11 : même objet à la même position, seuls des champs sans effet en jeu diffèrent — WasPickedUp, wasJustBrewed, ancien nom Bedrock renommé par le jeu, position dans un inventaire non ouvrable ; ou échange dont seul buyA.Count, remise périmée, est rendu au prix de base buyCountA inchangé) est TECHNICAL. Le verdict MCCB (PARTIAL) ne change pas : la différence reste comptée. Vérifié en jeu le 02/11/2026 : potions et prix des villageois identiques dans les 3 mondes."
+  },
+  {
+   "version": "1.5",
+   "date": "2026-11-02",
+   "seen_outputs": "R01 (WorldSwitch 5e2e2d5-c12)",
+   "change": "Une clé Bedrock DOUBLON d'une autre (legacy_duplicate_keys : OwnerID, ancienne graphie de OwnerNew — la source porte la même valeur dans les deux sur 95 409 objets au sol de R01) perdue alors que la clé moderne revient (ni perdue ni modifiée) est TECHNICAL. Si la clé moderne change, c'est elle qui porte la gravité. Le verdict MCCB ne change pas. Une clé AJOUTÉE au retour que le jeu efface au rechargement de l'acteur (added_ignored_keys : JavaSaveData, annexe Java du convertisseur — bedrock_server 1.26.36.1 supprime les balises inconnues d'un acteur dès qu'il le réécrit, mesuré le 03/08/2026, worldswitch/proof/entity-passthrough-bds-2026-08-03/) est TECHNICAL. Lecture des preuves (lib/slots.mjs, lib/key-detail.mjs, sans changer la table) : pile identique dans la vue lue par le jeu (semx:equal — Block dérivé, tag.Items vide d un seul côté) = technique ; definitions rejouées (+g/-g) : mêmes groupes actifs = TECHNICAL, écart limité aux groupes posés par l horloge du jeu (schedule_* de villager_v2.json, attack_cooldown, angry, celebrate) = MINOR. `item` (champ Java du trident/flèche recopié pour l aller-retour J→B→J ; nom inconnu de Bedrock, qui l efface au rechargement de l acteur) rejoint added_ignored_keys."
+  },
+  {
+   "version": "1.12",
+   "date": "2026-11-09",
+   "seen_outputs": "aucune sortie lue pour fixer ces classes (audit des scripts)",
+   "change": "Révision 1.12 du registre : état et détails des échanges jugés à l’aller (families/entity.mjs). trade_details CRITIQUE comme les échanges et les enchantements d’un objet ; trade_terms (maxUses, xp ↔ traderExp, rewardExp) MINEUR ; trade_uses (uses) TRANSITOIRE (réassort). Défauts Java prouvés au jar 26.3 (codec MerchantOffer). Aussi : structure.spawn_zone d’une structure sans règle d’apparition (trail_ruins, igloo : spawn_overrides vide) marquée minor_only par la famille ; santé, faim et XP du joueur lues avec les défauts du jeu (Java) ou non jugées (Bedrock absent). Clé TradeTablePath (J→B) : table d’échanges futurs incohérente avec le métier de la sortie — MAJEUR ; absente = non jugée."
+  }
+ ],
+ "changes_1_6": {
+  "date": "2026-11-04",
+  "seen_outputs": "R01 (WorldSwitch 5e2e2d5-c18)",
+  "change": "Aucun verdict changé, aucune différence retirée du compte. Lecture : lib/key-detail.mjs (groupes passagers justifiés par événement BDS, effets, ruches, échanges buyCount, recul du hoglin), families/item_stack.mjs (normePile : Potion qui redit l'aux, Type 0, Block dérivé), families/block.mjs (même fluide, même liquid_depth)."
+ },
+ "zero_lost_is_technical": true,
+ "same_item_wrong_is_major": true,
+ "technical_only_is_technical": true,
+ "transient_only_is_transient": true,
+ "added_component_takes_component_class": true,
+ "legacy_duplicate_keys": {
+  "OwnerID": "OwnerNew"
+ },
+ "added_ignored_keys": [
+  "JavaSaveData",
+  "item",
+  "conditionalMode"
+ ],
+ "changes_1_7": {
+  "date": "2026-11-04",
+  "seen_outputs": "R01, J02, B02 (WorldSwitch 5e2e2d5-c19)",
+  "change": "Aucun verdict changé, aucune différence retirée du compte. Lecture : families/entity.mjs (appariement au retour d’un bateau écrit en forme 1.20.4 boat/chest_boat + Type, que BoatSplitFix du jeu 26.3 renomme en l’id par essence) ; lib/key-detail.mjs (id/Type de ce bateau ; valeur par défaut écrite d’un seul côté : Tame 0, ConversionTime/DrownedConversionTime/anger_end_time −1, liens Bedrock −1 ; Variant inerte du cochon et du bogged, Variant imposé par le groupe de métier du villageois ; groupes passagers justifiés par événement BDS 1.26.36.1 : can_have_equipment, alert_for_attack_targets, wild_child_ocelot_spawn, jockeys, emerging/pushable, angry_bee/take_nearest_target, slime_calm/aggressive, village_created, horaires ; groupes d’attaque réglés par capteur du squelette, du stray, du bogged et du noyé)."
+ },
+ "changes_1_8": {
+  "date": "2026-11-04",
+  "seen_outputs": "R01, J05, B02 (WorldSwitch 5e2e2d5-c20, c21)",
+  "change": "Aucun verdict changé, aucune différence retirée du compte. Lecture : families/entity.mjs + lib/key-detail.mjs (lien Bedrock vers un ACTEUR — balle de shulker, flèche — : même acteur au retour, même type à 1 bloc près, ou cible absente des DEUX mondes, le jeu résolvant le lien par UniqueID → TECHNICAL ; un lien vers un joueur garde la règle des joueurs) ; lib/key-detail.mjs (effets 1.20.4 `ActiveEffects` à Id numérique ≡ `active_effects` moderne, sortie DataVersion 3700 que le DataFixer renomme ; objet porté — `Item` d’un objet au sol — normalisé comme la famille item_stack : `tag.Potion` qui redit l’aux) ; lib/slots.mjs (`tooltip_display.hide_tooltip` faux ≡ absent : champ facultatif de TooltipDisplay, jar 26.2, que le DataFixer écrit en migrant HideFlags) ; families/block.mjs (pot de fleurs, `update_bit` seul : les 5 pots R01 à 1 portent une plante écrite par une version ancienne, les 10 pots plantés récents sont à 0 → evidence technical_only) ; lib/key-detail.mjs (source Java : `equipment` moderne contre `HandItems`/`ArmorItems` 1.20.4 au retour, mêmes emplacements, objets et nombres → MINOR, le contenu étant jugé par l’aspect entity.equipment)."
+ },
+ "empty_item_lost_is_technical": true,
+ "changes_1_9": {
+  "date": "2026-11-06",
+  "seen_outputs": "R01 (Chunker 1.21.0, je2be core-8dfc4de)",
+  "change": "Aucune différence retirée du compte. Clé perdue dont la valeur source est une pile VIDE (Count 0, nom vide ou minecraft:air) = TECHNICAL : rien n'est retiré du monde. Constaté sur les pots décorés (`item`) : 950 pots vides de R01 natif sur 951, 1 de B01, 92 de B03 portent tous la pile vide ; un pot sans `item` ne peut pas contenir d'objet. S'applique à tous les convertisseurs. Lecture (families/entity.mjs) : appariement des objets au sol, passe 2a — à rayon égal, d'abord l'objet au sol qui porte le MÊME objet (je2be renumérote les entités : un tas mélangé était apparié en croix, laine ↔ mouton cuit, sondé sur R01 entity/006227 et 006419). Lecture (lib/java/world.mjs chunksStream, lib/structures.mjs, families/block_entity.mjs) : parcours complets sans cache (J04 Chunker > 22 Go), aucune note changée (J04 WorldSwitch renoté à l'identique)."
+ },
+ "double_chest_swap_is_minor": true,
+ "changes_1_10": {
+  "date": "2026-11-07",
+  "seen_outputs": "R01 (Chunker 1.21.0), B02 (UMT 1.5.10)",
+  "decision": "utilisateur, 07/11/2026",
+  "change": "Aucun verdict changé, aucune différence retirée du compte. Pile de coffre double retrouvée, même objet, à l’emplacement miroir de l’autre moitié (preuve cause = double-chest-halves-shown-in-other-order, règle 49 : les deux moitiés sont montrées dans l’autre ordre) = MINOR : rien n’est perdu, le contenu est décalé d’une moitié à l’autre. Toute autre pile perdue ou changée garde sa gravité."
+ },
+ "changes_1_11": {
+  "date": "2026-11-08",
+  "seen_outputs": "B02 (4 convertisseurs, essai du lot 1)",
+  "change": "Lot 1 « détails » : aspects ajoutés par la révision 1.11 du registre (fixtures/derive-r111.mjs). item_stack.component:X à l’aller classé par les règles item_stack.component existantes ; component:mccb:couleur (couleur d’un lit ou d’une bannière) = MAJOR (règle générale item_stack.component:) ; player.details = CRITICAL comme l’inventaire du joueur ; entity.details = MAJOR comme l’équipement. Aucun verdict existant changé. Clés de données (lots 2 et 3) : `LootTable` (table de butin d’un conteneur pas encore ouvert — la perdre vide le coffre) passe de TECHNICAL à MAJOR, `LootTableSeed` reste TECHNICAL ; tonte, type de lapin, taille du slime, coffre et force du lama, tessons, créature du générateur = MAJOR. Objet au sol (`Item`) dont la source Bedrock porte un `Block` ancien (état disparu, ex. sand + sand_type=red) : sa différence au retour = TECHNICAL (règle 40 étendue, le jeu met ce Block à jour) ; même règle pour une pile rangée dans un objet (boîte, sac) : identité non jugée, nombre jugé (lib/details-objet.mjs)."
+ },
+ "legacy_item_block_is_technical": true,
+ "changes_1_12": "Ajout de trois aspects d’échange (registre r112) ; aucune classe existante modifiée.",
+ "changes_1_13": "Contrôles de l’audit externe du 09/11/2026 (registre r113) : aspects trade_max_uses / trade_xp / trade_reward_xp (MINEUR, comme trade_terms qu’ils remplacent), famille entity_extra (MAJEUR, comme une créature absente), clés IsBaby (adulte devenu bébé) et LinksTag (passagers Bedrock) en MAJEUR comme Tame et Passengers. Aucune classe existante modifiée.",
+ "falling_block_variant_is_technical": true,
+ "changes_1_14": "10/11/2026 (WorldSwitch c29, R01 : 115 blocs en chute) : le Variant d’une entité minecraft:falling_block est l’identifiant réseau du bloc qui tombe (FNV-1a de {name, states} depuis 1.19.80, ancien index avant), dérivé de FallingBlock — jugé à part. Sorties lues : R01 source gravier Variant 13134 (index ancien) ; retour Variant 1529044762 (hachage, identique aux natifs récents), FallingBlock gravier identique. Classé TECHNICAL ; aucune autre classe modifiée.",
+ "changes_1_15": {
+  "date": "2026-12-05",
+  "raison": "audit exhaustif du 05/12/2026 et banc de mutations",
+  "details": [
+   "nouveaux aspects : terrain.*, block.variant, block_entity.extra_items, entity/block.frame_item",
+   "PersistenceRequired / Persistent / Invulnerable : TECHNIQUE → MAJEUR (une créature qui disparaît, une entité qui devient vulnérable se voient)",
+   "Rotation : n’est plus TECHNIQUE (porte-armures) ; LootTable n’apparaît plus en double",
+   "entity_extra : chaque entité en trop compte (impact-report)"
+  ]
+ },
+ "changes_1_17": {
+  "date": "2026-12-06",
+  "raison": "audit indépendant O17 (06/12/2026) : aspects sans règle tombés en MINEUR par défaut",
+  "details": [
+   "terrain.biomes : MINEUR par défaut → MAJEUR (un biome change couleurs, créatures, météo, structures)",
+   "terrain.hors_source (nouveau, audit O15) : MAJEUR, comme terrain.added",
+   "donnees.record (cartes, dragon, villages, portails, évènements) : MINEUR par défaut → MAJEUR",
+   "world.artefacts inchangé : MINEUR, une assertion par cellule (décision à confirmer)"
+  ]
+ },
+ "zero_lost_except": {
+  "bedrock": "^(RewardPlayersOnFirstFounding)$",
+  "java": "^(Health|Air|CollarColor|Fuse|fuse|ExplosionRadius|Count|SpawnCount|SpawnRange|MaxNearbyEntities|RequiredPlayerRange|MinSpawnDelay|MaxSpawnDelay|Delay|ignoreEntities|showboundingbox|integrity|TrackOutput|UpdateLastExecution|rewardExp|maxUses|xp)$",
+  "java_par_entite": {
+   "minecraft:shulker": "^Color$"
+  }
+ },
+ "fixed_loot_seed_class": {
+  "direct": "TECHNICAL",
+  "roundtrip": "MINOR"
+ },
+ "command_refused_class": "MAJOR",
+ "changes_1_18": {
+  "date": "2026-12-08",
+  "source": "audit r114 (C19, C22, I32, I34, C15)",
+  "points": [
+   "zero_lost_except (par édition de la source) : la règle « valeur nulle perdue = technique » ne vaut plus pour les clés dont le jeu lit AUTRE CHOSE que 0 quand elles manquent ; elles suivent leur propre classe. Bedrock — serveur officiel 1.26.66.1, 77 clés nulles retirées de 61 acteurs et 52 blocs-entités de B02 puis réenregistrées, plus un témoin (docs/reference/bedrock-cles-absentes-bds.txt) : toutes relues nulles, ou non écrites par le jeu lui-même quand elles valent 0, SAUF RewardPlayersOnFirstFounding (relue 1) — seule exception Bedrock ; une clé d'un type d'acteur absent de B02 n'est pas mesurée et garde la règle. Java 26.3 — lectures getXOr(clé, défaut) du jeu (docs/reference/java-defauts-cles-26.3.txt) : Health = vie maximale, Air = air maximal, Fuse 30 / fuse 80, ExplosionRadius 3, Count 1, réglages du générateur (4, 6, 16, 200, 800, 20), booléens lus vrais (ignoreEntities, showboundingbox, TrackOutput, UpdateLastExecution), integrity 1.0, Color du seul shulker 16 ; offres : rewardExp vrai, maxUses 4, xp 1 ; CollarColor 14 (déjà documentés dans tools/lib).",
+   "fixed_loot_seed_class : graine de butin FIXÉE (≠ 0) perdue ou changée au retour = MINOR (le contenu déterminé par cette graine n'est plus le même ; la table de butin, elle, est jugée à part) ; graine 0 ou absente (tirage aléatoire) : inchangé, TECHNICAL.",
+   "legacy_item_block_is_technical : exige la preuve `legacy_item.plausible` de la notation (même nombre, nom actuel du registre cohérent avec l'ancien nom et son état) ; sans elle la différence `Item` suit sa classe.",
+   "same_item_wrong_is_major : décidé sur `internal_only` (liste complète) ; une preuve tronquée d'une ancienne notation n'est plus crue.",
+   "rapport : état d'ouverture de chaque sortie affiché ; empreintes de la notation triée enregistrées (lues par le comparatif)."
+  ]
+ },
+ "changes_1_19": {
+  "date": "2026-12-08",
+  "source": "audit r114 (I8) — décision de l’utilisateur du 08/12/2026",
+  "points": [
+   "command_refused_class : commande de sortie que le jeu cible REFUSE de lire (règle `block_entity.command.refused-by-target-game`, lecture par un vrai bloc de commande du serveur Bedrock officiel) = MAJOR. Le bloc est là et son texte est gardé, mais il ne fait plus rien tant que la commande n'est pas réécrite. Une commande EFFACÉE alors que l'autre édition l'a reste CRITICAL (le texte est perdu)."
+  ]
+ },
+ "command_loss_class": "MAJOR",
+ "zero_lost_proven": {
+  "bedrock": [
+   "Sitting",
+   "Tags",
+   "TradeTier",
+   "TradeExperience",
+   "canPickupItems",
+   "BreedCooldown",
+   "InLove",
+   "HighTierCuredDiscount",
+   "LowTierCuredDiscount",
+   "NearbyCuredDiscount",
+   "NearbyCuredDiscountTimeStamp",
+   "Riches",
+   "Willing",
+   "ReactToBell",
+   "IsInRaid",
+   "HomeDimensionId",
+   "GrowthPaused",
+   "HasExecuted",
+   "isCreative",
+   "mobEffects",
+   "player",
+   "auxValue",
+   "enchantFlame",
+   "enchantInfinity",
+   "enchantPower",
+   "enchantPunch",
+   "BlockEntityVersion",
+   "Findable",
+   "Ringing",
+   "secondary",
+   "Color",
+   "Color2",
+   "Variant",
+   "MarkVariant",
+   "SkinID",
+   "Strength",
+   "StrengthMax",
+   "Chested",
+   "Saddled",
+   "Sheared",
+   "IsBaby",
+   "IsTamed",
+   "IsAngry",
+   "IsAutonomous",
+   "IsEating",
+   "IsGliding",
+   "IsGlobal",
+   "IsIllagerCaptain",
+   "IsOrphaned",
+   "IsOutOfControl",
+   "IsPregnant",
+   "IsRoaring",
+   "IsScared",
+   "IsStunned",
+   "IsSwimming",
+   "IsTrusting",
+   "Invulnerable",
+   "LootDropped",
+   "NaturalSpawn",
+   "ShowBottom",
+   "Surface",
+   "PortalCooldown",
+   "FallDistance",
+   "Dead",
+   "DeathTime",
+   "HurtTime",
+   "boundX",
+   "boundY",
+   "boundZ",
+   "hasBoundOrigin"
+  ],
+  "java": {
+   "powered": "^minecraft:(creeper|structure_block)$",
+   "ignited": "^minecraft:creeper$",
+   "AbsorptionAmount": ".",
+   "FallFlying": ".",
+   "IsBaby": ".",
+   "Age": "^minecraft:(armadillo|axolotl|bee|camel|cat|chicken|cow|dolphin|donkey|fox|glow_squid|goat|happy_ghast|hoglin|horse|llama|mooshroom|mule|nautilus|ocelot|panda|pig|polar_bear|rabbit|sheep|skeleton_horse|sniffer|squid|strider|sulfur_cube|trader_llama|turtle|wandering_trader|wolf|zombie_horse)$",
+   "AgeLocked": "^minecraft:(armadillo|axolotl|bee|camel|cat|chicken|cow|dolphin|donkey|fox|glow_squid|goat|happy_ghast|hoglin|horse|llama|mooshroom|mule|nautilus|ocelot|panda|pig|polar_bear|rabbit|sheep|skeleton_horse|sniffer|squid|strider|sulfur_cube|tadpole|trader_llama|turtle|wandering_trader|wolf|zombie_horse)$",
+   "AttachFace": "^minecraft:(shulker)$",
+   "AttackTick": "^minecraft:(ravager)$",
+   "Bred": "^minecraft:(camel|camel_husk|donkey|horse|llama|mule|skeleton_horse|trader_llama|zombie_horse)$",
+   "CanBreakDoors": "^minecraft:(drowned|husk|zombie|zombie_villager|zombified_piglin)$",
+   "CanJoinRaid": "^minecraft:(evoker|pillager|ravager|vindicator|witch)$",
+   "CanPickUpLoot": "^minecraft:(allay|armadillo|axolotl|bat|bee|blaze|bogged|breeze|camel|camel_husk|cat|cave_spider|chicken|cod|copper_golem|cow|creaking|creeper|dolphin|donkey|drowned|elder_guardian|enderman|endermite|evoker|fox|frog|ghast|glow_squid|goat|guardian|happy_ghast|hoglin|horse|husk|iron_golem|llama|magma_cube|mooshroom|mule|nautilus|ocelot|panda|parched|parrot|phantom|pig|polar_bear|pufferfish|rabbit|ravager|salmon|sheep|shulker|silverfish|skeleton|skeleton_horse|slime|sniffer|snow_golem|spider|squid|stray|strider|tadpole|trader_llama|tropical_fish|turtle|vex|vindicator|wandering_trader|warden|witch|wither|wither_skeleton|wolf|zoglin|zombie|zombie_horse|zombie_nautilus|zombie_villager|zombified_piglin)$",
+   "CannotBeHunted": "^minecraft:(hoglin)$",
+   "CannotHunt": "^minecraft:(piglin)$",
+   "ChestedHorse": "^minecraft:(donkey|llama|mule|trader_llama)$",
+   "Crouching": "^minecraft:(fox)$",
+   "DarkTicksRemaining": "^minecraft:(glow_squid)$",
+   "DuplicationCooldown": "^minecraft:(allay)$",
+   "EatingHaystack": "^minecraft:(camel|camel_husk|donkey|horse|llama|mule|skeleton_horse|trader_llama|zombie_horse)$",
+   "FlippedRotation": "^minecraft:(chest_minecart|command_block_minecart|furnace_minecart|hopper_minecart|minecart|tnt_minecart)$",
+   "FoodLevel": "^minecraft:(villager)$",
+   "ForcedAge": "^minecraft:(armadillo|axolotl|bee|camel|cat|chicken|cow|dolphin|donkey|fox|glow_squid|goat|happy_ghast|hoglin|horse|llama|mooshroom|mule|nautilus|ocelot|panda|pig|polar_bear|rabbit|sheep|skeleton_horse|sniffer|squid|strider|sulfur_cube|trader_llama|turtle|wandering_trader|wolf|zombie_horse)$",
+   "Fuel": "^minecraft:(furnace_minecart)$",
+   "Gossips": "^minecraft:(villager|zombie_villager)$",
+   "GotFish": "^minecraft:(dolphin)$",
+   "HasTicked": "^minecraft:(chest_minecart|command_block_minecart|furnace_minecart|hopper_minecart|minecart|tnt_minecart)$",
+   "InLove": "^minecraft:(armadillo|axolotl|bee|camel|camel_husk|cat|chicken|cow|donkey|fox|frog|goat|happy_ghast|hoglin|horse|llama|mooshroom|mule|nautilus|ocelot|panda|parrot|pig|polar_bear|rabbit|sheep|skeleton_horse|sniffer|strider|trader_llama|turtle|wolf|zombie_horse|zombie_nautilus)$",
+   "Inventory": "^minecraft:(allay|piglin|pillager|villager|wandering_trader)$",
+   "Invisible": "^minecraft:(glow_item_frame|item_frame)$",
+   "Invul": "^minecraft:(wither)$",
+   "Invulnerable": "^minecraft:(cow|cushion)$",
+   "IsChickenJockey": "^minecraft:(chicken)$",
+   "IsImmuneToZombification": "^minecraft:(hoglin|piglin|piglin_brute)$",
+   "Items": "^minecraft:(bamboo_chest_raft|birch_chest_boat|jungle_chest_boat|mangrove_chest_boat|pale_oak_chest_boat)$",
+   "LastGossipDecay": "^minecraft:(villager)$",
+   "LastPoseTick": "^minecraft:(camel_husk)$",
+   "LastRestock": "^minecraft:(villager)$",
+   "LeftHanded": "^minecraft:(allay|armadillo|axolotl|bat|bee|blaze|bogged|breeze|camel|camel_husk|cat|cave_spider|chicken|cod|copper_golem|cow|creaking|creeper|dolphin|donkey|drowned|elder_guardian|enderman|endermite|evoker|fox|frog|ghast|glow_squid|goat|guardian|happy_ghast|hoglin|horse|husk|iron_golem|llama|magma_cube|mooshroom|mule|nautilus|ocelot|panda|parched|parrot|phantom|pig|piglin|piglin_brute|pillager|polar_bear|pufferfish|rabbit|ravager|salmon|sheep|shulker|silverfish|skeleton|skeleton_horse|slime|sniffer|snow_golem|spider|squid|stray|strider|sulfur_cube|tadpole|trader_llama|tropical_fish|turtle|vex|vindicator|wandering_trader|warden|witch|wither|wither_skeleton|wolf|zoglin|zombie|zombie_horse|zombie_nautilus|zombie_villager|zombified_piglin)$",
+   "Lifetime": "^minecraft:(endermite)$",
+   "MoreCarrotTicks": "^minecraft:(rabbit)$",
+   "PatrolLeader": "^minecraft:(evoker|pillager|ravager|vindicator|witch)$",
+   "Patrolling": "^minecraft:(evoker|pillager|ravager|vindicator|witch)$",
+   "Peek": "^minecraft:(shulker)$",
+   "PersistenceRequired": "^minecraft:(cow|villager)$",
+   "PushX": "^minecraft:(furnace_minecart)$",
+   "PushZ": "^minecraft:(furnace_minecart)$",
+   "RestocksToday": "^minecraft:(villager)$",
+   "RoarTick": "^minecraft:(ravager)$",
+   "Sitting": "^minecraft:(cat|fox|nautilus|parrot|wolf|zombie_nautilus)$",
+   "SkeletonTrap": "^minecraft:(skeleton_horse)$",
+   "SkeletonTrapTime": "^minecraft:(skeleton_horse)$",
+   "Sleeping": "^minecraft:(fox)$",
+   "SpellTicks": "^minecraft:(evoker)$",
+   "StunTick": "^minecraft:(ravager)$",
+   "Temper": "^minecraft:(llama|trader_llama)$",
+   "TimeInOverworld": "^minecraft:(hoglin|piglin|piglin_brute)$",
+   "Trusted": "^minecraft:(fox)$",
+   "Trusting": "^minecraft:(ocelot)$",
+   "Wave": "^minecraft:(evoker|pillager|ravager|vindicator|witch)$",
+   "from_bucket": "^minecraft:(sulfur_cube)$",
+   "has_egg": "^minecraft:(turtle)$",
+   "pickup_timer": "^minecraft:(sulfur_cube)$",
+   "sheared": "^minecraft:(bogged)$",
+   "size": "^minecraft:(phantom)$",
+   "still_timeout": "^minecraft:(happy_ghast)$",
+   "wasOnGround": "^minecraft:(magma_cube|slime|sulfur_cube)$"
+  }
+ },
+ "changes_1_20": [
+  "Contre-audit r114 du 08/12/2026, révision du 09/12 (05-rapports/SUIVI-CORRECTIONS.md, A01–A38).",
+  "command_loss_class : toute perte d’une commande (supprimée malgré une écriture transposable, refusée par le jeu, sortie revue fausse, bloc absent) = MAJOR par défaut — décision méthodologique du rapport consolidé (« majeur par défaut, critique seulement si les conséquences le justifient ; mêmes critères pour suppressions et refus »). Remplace, pour la famille des commandes, la classe CRITIQUE de `block_entity.command` (texte de panneau et livre inchangés).",
+  "fixed_loot_seed_class par niveau : aller TECHNICAL (aucun équivalent déterministe entre les deux générateurs de butin : distribution équivalente au mieux) ; retour MINOR (inchangé, décision du 08/12 ; à revoir si la restitution déterministe doit peser plus).",
+  "zero_lost_proven.bedrock : « valeur nulle perdue = technique » seulement pour les clés Bedrock mesurées (BDS 1.26.66.1) ; toute autre clé garde sa classe ordinaire. Java : inchangé (défauts non nuls relevés au bytecode 26.3 ; champs de codec non relevés : limite dite).",
+  "Nouveaux aspects classés : structure.spawn_zone_extent / added_structures, custom_dimension.dimensions_ajoutees, player.added_players / persistent, world packs_ajoutes = MAJOR ; donnees_sauvegardees_ajoutees = MINOR ; terrain.ticks (pertes ET ajouts) reste au défaut MINOR."
+ ],
+ "changes_1_21": [
+  "Décisions de l'utilisateur du 09/12/2026, appliquées sans changer les classes : (1) toute perte de commande = command_loss_class MAJOR, qu'elle soit supprimée par le convertisseur ou refusée par le jeu cible (même critère) ; (2) fixed_loot_seed_class : retour MINOR par défaut — une classe supérieure exige une conséquence fonctionnelle MAJEURE démontrée (aucune n'est automatisée : la classe reste MINOR, jamais devinée) ; (3) clés absentes des chaînes du jeu : aucune classe — recensées à part (summary.cles_inconnues_du_jeu), ni écart ni équivalence (aspect NON ÉVALUÉ quand elles sont la seule différence).",
+  "Mesures natives (BDS 1.26.66.1, 09/12/2026) sans effet sur les classes : sous-chunk à 7 bits par cellule = plantage du serveur (perte du sous-chunk dans la notation, plantage dit dans la preuve) ; mise à jour programmée d'état différent exécutée (conservée)."
+ ],
+ "changes_1_22": [
+  "Rapport consolidé F01–F22 / G01–G23 (13/12/2026).",
+  "zero_lost_proven.java (F20) : « valeur nulle perdue = technique » exige aussi en Java une équivalence démontrée, par clé et par type — lectures getXOr du jar 26.3 (docs/reference/java-defauts-cles-26.3.txt : powered et ignited du creeper, powered du bloc de structure, AbsorptionAmount, FallFlying ; IsBaby : lu faux par défaut par zombie, piglin, zoglin, ignoré ailleurs — tools/lib/nbt.mjs KNOWN_DEFAULTS). Toute autre clé Java garde sa classe ordinaire (avant : déclassée d'office sauf exceptions).",
+  "Nouveaux aspects : world.crash CRITICAL (V2) ; block_entity.added MAJOR (G09) ; terrain.water MAJOR (G11, séparé de terrain.states, même classe) ; world.biome MAJOR (G15, séparé de world.value:generator) ; donnees.relation MINOR (F12).",
+  "Aucune autre classe changée ; décisions du 09/12/2026 (commandes MAJOR, graine de butin MINOR au retour, clés inconnues recensées) conservées."
+ ],
+ "changes_1_23": [
+  "Second audit indépendant de la notation (17/12/2026), décisions de l'utilisateur.",
+  "structure.spawn_zone : MAJEUR → CRITIQUE, un verdict par structure (R120-P0-1) ; structure.generation_frontier reste MAJEUR.",
+  "La marque minor_only des structures sans règle d'apparition (trail_ruins, igloo ; révision 1.12) est retirée.",
+  "block_entity.command : décision J04 « PARTIEL » rendue PARTIAL (règle block_entity.command.j04-reviewed-partial), classe inchangée : MAJEUR (command_loss_class, appliquée avant la table des aspects depuis la table 1.20 ; la ligne CRITICAL de block_entity.command n'est plus atteinte). Correction du texte, R122b (18/12/2026) : il disait « CRITIQUE »."
+ ],
+ "changes_1_24": [
+  "Contre-audit n° 6 de la notation (19/12/2026), décisions de l'utilisateur (R122c).",
+  "custom_dimension.blocks : CRITIQUE PAR CHUNK → MAJEUR, comme terrain.blocks (un chunk perdu d'une dimension de datapack pèse ce que pèse un chunk perdu de l'Overworld) ; custom_dimension.biomes, .generation et .hors_source, jusque-là au défaut MINEUR, prennent la classe de terrain.* : MAJEUR (R122c-P1-1). Effet attendu, retour J01 : UMT 729 CRITIQUES → MAJEURES et 1 458 MINEURES → MAJEURES ; Chunker ≈ 576 CRITIQUES → MAJEURES ; WorldSwitch 0.",
+  "Clé de données allow_op_features : MINEUR (défaut) → TECHNIQUE, cohérent avec KNOWN_LIMITATIONS § 3 (« no effect in play ») — J04 retour : 472 pour WorldSwitch et 472 pour Chunker (R122c-AOF).",
+  "Aucune autre classe changée."
+ ],
+ "allow_op_features_click_class": "MAJOR",
+ "changes_1_25": [
+  "Audit indépendant n° 7 de la notation (19/12/2026), corrections validées par l'utilisateur (R122d).",
+  "entity.item_details (détail d'un objet au sol : enchantement, livre…) : MINEUR (défaut, aspect oublié par la table) → MAJEUR, comme entity.details (R122d-A5).",
+  "Clé allow_op_features : TECHNIQUE seulement si le panneau source ne porte AUCUN événement de clic (click_event) ; sinon allow_op_features_click_class = MAJEUR, comme une perte de commande (command_loss_class) — jar 26.3, SignBlockEntity : le drapeau autorise l'exécution des clics run_command (permission GAMEMASTER), show_dialog et custom (R122d-A6). Corpus : 0 des 472 panneaux de J04 a un clic, classe inchangée (TECHNIQUE).",
+  "Livre écrit dont seul le drapeau resolved diffère, sans page résoluble : preuve technical_only écrite par la famille item_stack → TECHNIQUE (règle existante technical_only_is_technical), plus CRITIQUE (R122d-A0) ; Chunker J04 retour : 470 CRITIQUES → TECHNIQUES attendues.",
+  "Aucune autre classe changée."
+ ],
+ "absence_proven": {
+  "java": {
+   "PersistenceRequired": {
+    "jamais_retire_types": "^minecraft:(allay|armadillo|bee|camel|copper_golem|cow|donkey|fox|frog|goat|happy_ghast|horse|iron_golem|llama|mooshroom|mule|panda|parrot|pig|polar_bear|rabbit|sheep|shulker|skeleton_horse|sniffer|snow_golem|strider|trader_llama|turtle|villager|wandering_trader|warden|wolf)$",
+    "jamais_retire_preuve": "R128-34 : jar 26.3 (java-persistance-26.3-r125.txt) — removeWhenFarAway rend FAUX quoi qu'il arrive : le jeu ne retire jamais ces espèces, drapeau ou non ; il ne change que le décompte du plafond d'apparition → MINEUR.",
+    "preuve": "jar 26.3 : seule Mob.readAdditionalSaveData lit la clé (getBooleanOr, défaut faux) ; serveur 26.3 : coussin et porte-armure invoqués AVEC la clé → non gardée (R122e-B3). Hors de ces types : clé sans effet, quelle que soit sa valeur.",
+    "lu_par_types": "^minecraft:(allay|armadillo|axolotl|bat|bee|blaze|bogged|breeze|camel|camel_husk|cat|cave_spider|chicken|cod|copper_golem|cow|creaking|creeper|dolphin|donkey|drowned|elder_guardian|ender_dragon|enderman|endermite|evoker|fox|frog|ghast|giant|glow_squid|goat|guardian|happy_ghast|hoglin|horse|husk|illusioner|iron_golem|llama|magma_cube|mooshroom|mule|nautilus|ocelot|panda|parched|parrot|phantom|pig|piglin|piglin_brute|pillager|polar_bear|pufferfish|rabbit|ravager|salmon|sheep|shulker|silverfish|skeleton|skeleton_horse|slime|sniffer|snow_golem|spider|squid|stray|strider|sulfur_cube|tadpole|trader_llama|tropical_fish|turtle|vex|villager|vindicator|wandering_trader|warden|witch|wither|wither_skeleton|wolf|zoglin|zombie|zombie_horse|zombie_nautilus|zombie_villager|zombified_piglin)$"
+   }
+  },
+  "bedrock": {
+   "Persistent": {
+    "preuve": "BDS 1.26.66.1, définitions des packs vanilla : `Persistent` n'agit que par le composant minecraft:despawn ; types dont la définition n'en porte AUCUN (ni composant ni groupe) : drapeau sans effet (R122e-B3).",
+    "sans_effet_types": "^minecraft:(agent|allay|area_effect_cloud|armor_stand|arrow|bee|boat|breeze|breeze_wind_charge_projectile|chest_boat|chest_minecart|command_block_minecart|copper_golem|cushion|dragon_fireball|egg|elder_guardian|ender_crystal|ender_dragon|ender_pearl|eye_of_ender_signal|fireball|fireworks_rocket|fishing_hook|hopper_minecart|ice_ball|iron_golem|leash_knot|lightning_bolt|lingering_potion|llama_spit|minecart|npc|ominous_item_spawner|painting|player|shulker|shulker_bullet|small_fireball|sniffer|snow_golem|snowball|splash_potion|thrown_trident|tnt|tnt_minecart|tripod_camera|villager|villager_v2|warden|wind_charge_projectile|wither|wither_skull|wither_skull_dangerous|xp_bottle|xp_orb)$"
+   },
+   "constantes_definition": {
+    "minecraft:trader_llama": {
+     "StrengthMax": "5"
     },
-    {
-      "id": "MAJOR",
-      "label": "MAJEUR",
-      "meaning": "Différence visible dans le monde ou dans le jeu : bloc manquant ou remplacé, état de bloc (orientation, forme), créature absente, équipement, nom, santé, règles du monde, structures (apparition des créatures)."
-    },
-    {
-      "id": "MINOR",
-      "label": "MINEUR",
-      "meaning": "Détail visible mais secondaire : position d'une créature à quelques blocs près, couleur ou cire d'un panneau, réglages d'un bloc de commande, données internes sans effet de jeu évident."
-    },
-    {
-      "id": "TRANSIENT",
-      "label": "ÉTAT TEMPORAIRE",
-      "meaning": "Compteur ou état en cours qui se termine de lui-même (mèche, cuisson, temps de recharge, âge) : perdu, l'action reprend ou se termine plus tôt ou plus tard."
-    },
-    {
-      "id": "TECHNICAL",
-      "label": "TECHNIQUE (invisible)",
-      "meaning": "Donnée régénérée par le jeu ou sans effet observable en jeu (graines de butin, horodatages, caches)."
+    "minecraft:llama": {
+     "StrengthMax": "5"
     }
-  ],
-  "aspects": [
-    {
-      "match": "^entity.trade_details$",
-      "class": "CRITICAL",
-      "label": "détail d’un objet échangé par un villageois ou le marchand (livre enchanté, outil enchanté, potion, cuir teint…)"
-    },
-    {
-      "match": "^entity.trade_terms$",
-      "class": "MINOR",
-      "label": "conditions d’un échange : stock maximal, expérience du villageois ou du joueur"
-    },
-    {
-      "match": "^entity\\.trade_(max_uses|xp|reward_xp)$",
-      "class": "MINOR",
-      "label": "condition d’un échange : stock maximal, expérience du villageois, expérience donnée au joueur (une condition par aspect, registre r113)"
-    },
-    {
-      "match": "^entity.trade_uses$",
-      "class": "TRANSIENT",
-      "label": "échange épuisé ou non (le villageois réassortit à son poste de travail)"
-    },
-    {
-      "match": "^world\\.opens$",
-      "class": "CRITICAL",
-      "label": "le monde ne s'ouvre pas dans le jeu de référence"
-    },
-    {
-      "match": "^custom_dimension\\.blocks$",
-      "class": "CRITICAL",
-      "label": "dimension de datapack perdue ou abîmée (aller-retour)"
-    },
-    {
-      "match": "^item_stack\\.(identity|count)$",
-      "class": "CRITICAL",
-      "label": "objet perdu ou changé dans un conteneur"
-    },
-    {
-      "match": "^item_stack\\.component:(minecraft:)?(enchantments|stored_enchantments|container|bundle_contents|written_book_content|writable_book_content|custom_name|charged_projectiles|potion_contents|firework_explosion|fireworks|trim|lodestone_tracker|map_id|instrument|jukebox_playable|banner_patterns|base_color|dyed_color|profile)$",
-      "class": "CRITICAL",
-      "label": "propriété importante d'un objet (enchantements, contenu, livre, nom…)"
-    },
-    {
-      "match": "^item_stack\\.(tag|aux)$",
-      "class": "MAJOR",
-      "label": "données Bedrock d'un objet (tag / aux)"
-    },
-    {
-      "match": "^item_stack\\.component:",
-      "class": "MAJOR",
-      "label": "autre propriété d'un objet"
-    },
-    {
-      "match": "^entity\\.(inventory|trades|tamed)$",
-      "class": "CRITICAL",
-      "label": "inventaire, échanges ou apprivoisement d'une créature"
-    },
-    {
-      "match": "^player\\.(inventory|ender_chest|armor|xp_level)$",
-      "class": "CRITICAL",
-      "label": "inventaire, coffre de l'Ender, armure ou niveau du joueur"
-    },
-    {
-      "match": "^player\\.details$",
-      "class": "CRITICAL",
-      "label": "détail d’un objet du joueur (enchantement, décoration d’armure, potion, contenu…)"
-    },
-    {
-      "match": "^block_entity\\.(sign_text|lectern_book|command)$",
-      "class": "CRITICAL",
-      "label": "texte de panneau, livre de pupitre ou commande"
-    },
-    {
-      "match": "^world\\.value:seed$",
-      "class": "CRITICAL",
-      "label": "graine du monde (terrain futur différent)"
-    },
-    {
-      "match": "^world\\.value:(game_type|hardcore|commands|difficulty|spawn)$",
-      "class": "MAJOR",
-      "label": "réglage majeur du monde"
-    },
-    {
-      "match": "^world\\.value:gamerule:(keepInventory|keep_inventory|doMobSpawning|spawn_mobs|doDaylightCycle|advance_time|mobGriefing|mob_griefing|doFireTick|naturalRegeneration|natural_health_regeneration|doImmediateRespawn|showCoordinates|show_coordinates|pvp|tntexplodes|tnt_explodes)$",
-      "class": "MAJOR",
-      "label": "règle de jeu qui change la partie"
-    },
-    {
-      "match": "^world\\.value:(forced_chunks|ticking_area)$",
-      "class": "MAJOR",
-      "label": "zones chargées en permanence (fermes, horloges)"
-    },
-    {
-      "match": "^world\\.value:",
-      "class": "MINOR",
-      "label": "autre donnée de monde"
-    },
-    {
-      "match": "^block\\.identity$",
-      "class": "MAJOR",
-      "label": "bloc manquant ou remplacé"
-    },
-    {
-      "match": "^block\\.state$",
-      "class": "MAJOR",
-      "label": "état du bloc (orientation, forme, âge…)"
-    },
-    {
-      "match": "^block\\.waterlog$",
-      "class": "MAJOR",
-      "label": "eau dans le bloc"
-    },
-    {
-      "match": "^block_entity\\.(presence|record|custom_name)$",
-      "class": "MAJOR",
-      "label": "bloc-entité absent, disque ou nom de conteneur"
-    },
-    {
-      "match": "^block_entity\\.(sign_flags|sign_color|command_flags)$",
-      "class": "MINOR",
-      "label": "couleur / cire / lueur d'un panneau, réglage d'un bloc de commande"
-    },
-    {
-      "match": "^entity_extra\\.extra$",
-      "class": "MAJOR",
-      "label": "créature présente seulement dans la sortie (ajoutée par la conversion)"
-    },
-    {
-      "match": "^entity\\.(identity|custom_name|baby|equipment|health)$",
-      "class": "MAJOR",
-      "label": "créature absente, nom, bébé, équipement ou santé"
-    },
-    {
-      "match": "^entity\\.details$",
-      "class": "MAJOR",
-      "label": "détail d’un objet porté par une créature (enchantement, décoration d’armure, flèches chargées…)"
-    },
-    {
-      "match": "^entity\\.position$",
-      "class": "MINOR",
-      "label": "position d'une créature"
-    },
-    {
-      "match": "^player\\.(position|dimension|spawn_point|game_mode|health|food)$",
-      "class": "MAJOR",
-      "label": "position, point de réapparition, mode de jeu, santé ou faim du joueur"
-    },
-    {
-      "match": "^scoreboard\\.",
-      "class": "MAJOR",
-      "label": "tableau des scores (objectifs, scores, affichage)"
-    },
-    {
-      "match": "^structure\\.(spawn_zone|generation_frontier)$",
-      "class": "MAJOR",
-      "label": "structure (zone d'apparition des créatures) ou bord de génération"
-    }
-  ],
-  "aspect_default": "MINOR",
-  "data_keys": [
-    {
-      "match": "^(ArmorItems|HandItems|ArmorDropChances|HandDropChances)$",
-      "class": "TECHNICAL"
-    },
-    {
-      "match": "^TradeTablePath$",
-      "class": "MAJOR",
-      "label": "table des échanges futurs d’un villageois Bedrock, incohérente avec son métier (échanges faux aux niveaux suivants)"
-    },
-    {
-      "match": "^(LootTable|Sheared|RabbitType|Size|ChestedHorse|Strength|sherds|SpawnData)$",
-      "class": "MAJOR",
-      "lot": "1.11"
-    },
-    {
-      "match": "^(Items|Inventory|Offers|Recipes|Book|Text|front_text|back_text|Command|CustomName|Owner|OwnerNew|Tame|IsTamed|Sitting|Saddle|SaddleItem|ArmorItem|equipment|Bees|bees|Occupants|RecordItem|record_item|item|Item|Patterns|patterns|Book|Lock|lock|Variant|variant|Color|color|CollarColor|Type|type|Profession|VillagerData|Xp|xp|Leash|leash|Passengers|Riding|Attributes|attributes|Brain|Effects|active_effects|ActiveEffects|mobEffects|definitions|identifier|Charged|Powered|CustomNameVisible|ConversionTime|PatrolLeader|IsIllagerCaptain|IsBaby|LinksTag)$",
-      "class": "MAJOR"
-    },
-    {
-      "match": "^(Fuse|fuse|BurnTime|BurnDuration|CookTime|CookTimeTotal|lit_time_remaining|lit_total_time|cooking_time_spent|cooking_total_time|BrewTime|Fuel|CookingTimes|CookingTotalTimes|ItemTime\\d|TransferCooldown|Cooldown|cooldown|progress|Progress|LastProgress|NewState|State|extending|Extending|source|Age|age|Life|life|LifeTime|Lifetime|PickupDelay|Duration|duration|WaitTime|ReapplicationDelay|Time|HurtTime|DeathTime|ticks_since_song_started|ticks|TicksInGround|inGround|life_ticks|explosion_power|ExplosionRadius|ignited|IsIgnited|FuseTimer|warning_time|spawn_delay|SpawnDelay|ticks_in_hive|TicksInHive|MinOccupationTicks|crafting_ticks_remaining|AnimationProgress|animation_progress|last_vibration_frequency|cooldown_end_at|next_mob_spawns_at)$",
-      "class": "TRANSIENT"
-    },
-    {
-      "match": "^(LootTableSeed|LootTable|loot_table_seed|UUID|uuid|UniqueID|LastPlayed|LastUpdated|DataVersion|version|keepPacked|isMovable|PortalCooldown|FallDistance|fall_distance|Motion|Rotation|OnGround|Air|Fire|Invulnerable|LastDimensionId|internalComponents|tick|Persistent|PersistenceRequired)$",
-      "class": "TECHNICAL"
-    }
-  ],
-  "data_default": "MINOR",
-  "changelog": [
-    {
-      "version": "1.1",
-      "date": "2026-11-01",
-      "seen_outputs": "J05 (WorldSwitch 5e2e2d5)",
-      "change": "ArmorItems/HandItems retirés de MAJOR et classés TECHNICAL : ce sont des clés d’ancien format qu’une sortie 1.20.4 garde après la mise à niveau Mojang ; le jeu 26.3 ne les lit pas et les objets portés sont jugés par entity.equipment. Une clé PERDUE dont la valeur source est nulle (0, 0b, 0f, \"\", [], {}) est TECHNICAL : le jeu relit l’absence comme cette valeur (vérifié sur les poulets de J05 : Age 0, InLove 0, AgeLocked 0b…)."
-    },
-    {
-      "version": "1.2",
-      "date": "2026-11-01",
-      "seen_outputs": "B01, B02 (WorldSwitch 5e2e2d5)",
-      "change": "Un inventaire (joueur, créature) dont CHAQUE pile en défaut est le même objet, en même nombre, au même emplacement — seules ses données internes diffèrent (constaté : compound Block{name,states} des objets-blocs absent au retour Bedrock) — passe de CRITIQUE à MAJEUR. Le verdict MCCB (PARTIAL) ne change pas. À vérifier en jeu : la pile se combine-t-elle avec le même objet ramassé neuf ?"
-    },
-    "1.3 (2026-11-02) : data À L'ALLER jugée (règle 59, tools/lib/cross-data.mjs) ; ConversionTime (soin en cours) et PatrolLeader/IsIllagerCaptain (capitaine) = MAJEUR.",
-    {
-      "version": "1.4",
-      "date": "2026-11-02",
-      "seen_outputs": "R01 (WorldSwitch 5e2e2d5-c10)",
-      "change": "Une perte dont la preuve porte technical_only (règle de lecture MCCB 2026-11 : même objet à la même position, seuls des champs sans effet en jeu diffèrent — WasPickedUp, wasJustBrewed, ancien nom Bedrock renommé par le jeu, position dans un inventaire non ouvrable ; ou échange dont seul buyA.Count, remise périmée, est rendu au prix de base buyCountA inchangé) est TECHNICAL. Le verdict MCCB (PARTIAL) ne change pas : la différence reste comptée. Vérifié en jeu le 02/11/2026 : potions et prix des villageois identiques dans les 3 mondes."
-    },
-    {
-      "version": "1.5",
-      "date": "2026-11-02",
-      "seen_outputs": "R01 (WorldSwitch 5e2e2d5-c12)",
-      "change": "Une clé Bedrock DOUBLON d'une autre (legacy_duplicate_keys : OwnerID, ancienne graphie de OwnerNew — la source porte la même valeur dans les deux sur 95 409 objets au sol de R01) perdue alors que la clé moderne revient (ni perdue ni modifiée) est TECHNICAL. Si la clé moderne change, c'est elle qui porte la gravité. Le verdict MCCB ne change pas. Une clé AJOUTÉE au retour que le jeu efface au rechargement de l'acteur (added_ignored_keys : JavaSaveData, annexe Java du convertisseur — bedrock_server 1.26.36.1 supprime les balises inconnues d'un acteur dès qu'il le réécrit, mesuré le 03/08/2026, worldswitch/proof/entity-passthrough-bds-2026-08-03/) est TECHNICAL. Lecture des preuves (lib/slots.mjs, lib/key-detail.mjs, sans changer la table) : pile identique dans la vue lue par le jeu (semx:equal — Block dérivé, tag.Items vide d un seul côté) = technique ; definitions rejouées (+g/-g) : mêmes groupes actifs = TECHNICAL, écart limité aux groupes posés par l horloge du jeu (schedule_* de villager_v2.json, attack_cooldown, angry, celebrate) = MINOR. `item` (champ Java du trident/flèche recopié pour l aller-retour J→B→J ; nom inconnu de Bedrock, qui l efface au rechargement de l acteur) rejoint added_ignored_keys."
-    },
-    {
-      "version": "1.12",
-      "date": "2026-11-09",
-      "seen_outputs": "aucune sortie lue pour fixer ces classes (audit des scripts)",
-      "change": "Révision 1.12 du registre : état et détails des échanges jugés à l’aller (families/entity.mjs). trade_details CRITIQUE comme les échanges et les enchantements d’un objet ; trade_terms (maxUses, xp ↔ traderExp, rewardExp) MINEUR ; trade_uses (uses) TRANSITOIRE (réassort). Défauts Java prouvés au jar 26.3 (codec MerchantOffer). Aussi : structure.spawn_zone d’une structure sans règle d’apparition (trail_ruins, igloo : spawn_overrides vide) marquée minor_only par la famille ; santé, faim et XP du joueur lues avec les défauts du jeu (Java) ou non jugées (Bedrock absent). Clé TradeTablePath (J→B) : table d’échanges futurs incohérente avec le métier de la sortie — MAJEUR ; absente = non jugée."
-    }
-  ],
-  "changes_1_6": {
-    "date": "2026-11-04",
-    "seen_outputs": "R01 (WorldSwitch 5e2e2d5-c18)",
-    "change": "Aucun verdict changé, aucune différence retirée du compte. Lecture : lib/key-detail.mjs (groupes passagers justifiés par événement BDS, effets, ruches, échanges buyCount, recul du hoglin), families/item_stack.mjs (normePile : Potion qui redit l'aux, Type 0, Block dérivé), families/block.mjs (même fluide, même liquid_depth)."
-  },
-  "zero_lost_is_technical": true,
-  "same_item_wrong_is_major": true,
-  "technical_only_is_technical": true,
-  "legacy_duplicate_keys": {
-    "OwnerID": "OwnerNew"
-  },
-  "added_ignored_keys": [
-    "JavaSaveData",
-    "item"
-  ],
-  "changes_1_7": {
-    "date": "2026-11-04",
-    "seen_outputs": "R01, J02, B02 (WorldSwitch 5e2e2d5-c19)",
-    "change": "Aucun verdict changé, aucune différence retirée du compte. Lecture : families/entity.mjs (appariement au retour d’un bateau écrit en forme 1.20.4 boat/chest_boat + Type, que BoatSplitFix du jeu 26.3 renomme en l’id par essence) ; lib/key-detail.mjs (id/Type de ce bateau ; valeur par défaut écrite d’un seul côté : Tame 0, ConversionTime/DrownedConversionTime/anger_end_time −1, liens Bedrock −1 ; Variant inerte du cochon et du bogged, Variant imposé par le groupe de métier du villageois ; groupes passagers justifiés par événement BDS 1.26.36.1 : can_have_equipment, alert_for_attack_targets, wild_child_ocelot_spawn, jockeys, emerging/pushable, angry_bee/take_nearest_target, slime_calm/aggressive, village_created, horaires ; groupes d’attaque réglés par capteur du squelette, du stray, du bogged et du noyé)."
-  },
-  "changes_1_8": {
-    "date": "2026-11-04",
-    "seen_outputs": "R01, J05, B02 (WorldSwitch 5e2e2d5-c20, c21)",
-    "change": "Aucun verdict changé, aucune différence retirée du compte. Lecture : families/entity.mjs + lib/key-detail.mjs (lien Bedrock vers un ACTEUR — balle de shulker, flèche — : même acteur au retour, même type à 1 bloc près, ou cible absente des DEUX mondes, le jeu résolvant le lien par UniqueID → TECHNICAL ; un lien vers un joueur garde la règle des joueurs) ; lib/key-detail.mjs (effets 1.20.4 `ActiveEffects` à Id numérique ≡ `active_effects` moderne, sortie DataVersion 3700 que le DataFixer renomme ; objet porté — `Item` d’un objet au sol — normalisé comme la famille item_stack : `tag.Potion` qui redit l’aux) ; lib/slots.mjs (`tooltip_display.hide_tooltip` faux ≡ absent : champ facultatif de TooltipDisplay, jar 26.2, que le DataFixer écrit en migrant HideFlags) ; families/block.mjs (pot de fleurs, `update_bit` seul : les 5 pots R01 à 1 portent une plante écrite par une version ancienne, les 10 pots plantés récents sont à 0 → evidence technical_only) ; lib/key-detail.mjs (source Java : `equipment` moderne contre `HandItems`/`ArmorItems` 1.20.4 au retour, mêmes emplacements, objets et nombres → MINOR, le contenu étant jugé par l’aspect entity.equipment)."
-  },
-  "empty_item_lost_is_technical": true,
-  "changes_1_9": {
-    "date": "2026-11-06",
-    "seen_outputs": "R01 (Chunker 1.21.0, je2be core-8dfc4de)",
-    "change": "Aucune différence retirée du compte. Clé perdue dont la valeur source est une pile VIDE (Count 0, nom vide ou minecraft:air) = TECHNICAL : rien n'est retiré du monde. Constaté sur les pots décorés (`item`) : 950 pots vides de R01 natif sur 951, 1 de B01, 92 de B03 portent tous la pile vide ; un pot sans `item` ne peut pas contenir d'objet. S'applique à tous les convertisseurs. Lecture (families/entity.mjs) : appariement des objets au sol, passe 2a — à rayon égal, d'abord l'objet au sol qui porte le MÊME objet (je2be renumérote les entités : un tas mélangé était apparié en croix, laine ↔ mouton cuit, sondé sur R01 entity/006227 et 006419). Lecture (lib/java/world.mjs chunksStream, lib/structures.mjs, families/block_entity.mjs) : parcours complets sans cache (J04 Chunker > 22 Go), aucune note changée (J04 WorldSwitch renoté à l'identique)."
-  },
-  "double_chest_swap_is_minor": true,
-  "changes_1_10": {
-    "date": "2026-11-07",
-    "seen_outputs": "R01 (Chunker 1.21.0), B02 (UMT 1.5.10)",
-    "decision": "utilisateur, 07/11/2026",
-    "change": "Aucun verdict changé, aucune différence retirée du compte. Pile de coffre double retrouvée, même objet, à l’emplacement miroir de l’autre moitié (preuve cause = double-chest-halves-shown-in-other-order, règle 49 : les deux moitiés sont montrées dans l’autre ordre) = MINOR : rien n’est perdu, le contenu est décalé d’une moitié à l’autre. Toute autre pile perdue ou changée garde sa gravité."
-  },
-  "changes_1_11": {
-    "date": "2026-11-08",
-    "seen_outputs": "B02 (4 convertisseurs, essai du lot 1)",
-    "change": "Lot 1 « détails » : aspects ajoutés par la révision 1.11 du registre (fixtures/derive-r111.mjs). item_stack.component:X à l’aller classé par les règles item_stack.component existantes ; component:mccb:couleur (couleur d’un lit ou d’une bannière) = MAJOR (règle générale item_stack.component:) ; player.details = CRITICAL comme l’inventaire du joueur ; entity.details = MAJOR comme l’équipement. Aucun verdict existant changé. Clés de données (lots 2 et 3) : `LootTable` (table de butin d’un conteneur pas encore ouvert — la perdre vide le coffre) passe de TECHNICAL à MAJOR, `LootTableSeed` reste TECHNICAL ; tonte, type de lapin, taille du slime, coffre et force du lama, tessons, créature du générateur = MAJOR. Objet au sol (`Item`) dont la source Bedrock porte un `Block` ancien (état disparu, ex. sand + sand_type=red) : sa différence au retour = TECHNICAL (règle 40 étendue, le jeu met ce Block à jour) ; même règle pour une pile rangée dans un objet (boîte, sac) : identité non jugée, nombre jugé (lib/details-objet.mjs)."
-  },
-  "legacy_item_block_is_technical": true,
-  "changes_1_12": "Ajout de trois aspects d’échange (registre r112) ; aucune classe existante modifiée.",
-  "changes_1_13": "Contrôles du audit externe du 09/11/2026 (registre r113) : aspects trade_max_uses / trade_xp / trade_reward_xp (MINEUR, comme trade_terms qu’ils remplacent), famille entity_extra (MAJEUR, comme une créature absente), clés IsBaby (adulte devenu bébé) et LinksTag (passagers Bedrock) en MAJEUR comme Tame et Passengers. Aucune classe existante modifiée.",
-  "falling_block_variant_is_technical": true,
-  "changes_1_14": "10/11/2026 (WorldSwitch c29, R01 : 115 blocs en chute) : le Variant d’une entité minecraft:falling_block est l’identifiant réseau du bloc qui tombe (FNV-1a de {name, states} depuis 1.19.80, ancien index avant), dérivé de FallingBlock — jugé à part. Sorties lues : R01 source gravier Variant 13134 (index ancien) ; retour Variant 1529044762 (hachage, identique aux natifs récents), FallingBlock gravier identique. Classé TECHNICAL ; aucune autre classe modifiée."
+   },
+   "constantes_preuve": "BDS 1.26.66.1 trader_llama.json, llama.json : minecraft:strength max 5 dans chacun des groupes strength_1..5 (R122e-B9). MarkVariant RETIRÉ : le vérificateur indépendant a mesuré qu'un lama de marchand chargé SANS MarkVariant est réenregistré à 0 par le BDS (le natif garde 1) — sa perte reste un écart."
+  }
+ },
+ "changes_1_26": [
+  "Corrections R122e (19/12/2026) — erreurs du banc relevées par l'audit des pertes de WorldSwitch (_work-banc-mutations/audit-ws/RAPPORT.md § 3.2), preuves dans _work-banc-mutations/audit-bench-corr/RAPPORT.md.",
+  "zero_lost_proven.java (R122e-B2) : 62 clés ajoutées, PAR TYPE, seulement quand le défaut lu en l'absence de la clé est nul À LA FOIS au bytecode du jar 26.3 (docs/reference/java-defauts-cles-26.3-r122e.txt) ET au serveur 26.3 (créature invoquée sans la clé, valeur relue par data get). CanPickUpLoot exclu pour piglin, pillager, sulfur_cube (relu vrai au serveur).",
+  "TRANSIENT (R122e-B10) : HasTicked (drapeau du premier tick, remis à faux à la fin du premier tick : AbstractMinecart.tick), wasOnGround (réécrit à chaque tick : AbstractCubeMob.tick), EatingHaystack (fin au 50e tick : AbstractHorse), speed_multiplier (multiplicateur du combustible EN COURS, reposé à chaque combustible : AbstractFurnaceBlockEntity.serverTick).",
+  "TECHNICAL (R122e-B10) : LastExecution (seul usage : performCommand refuse une 2e exécution DANS LE MÊME tick du monde ; absente = -1) ; total_brew_time, total_fuel (lus seulement par l'affichage du menu : BrewingStandBlockEntity$1.get).",
+  "Aucune autre classe changée."
+ ],
+ "changes_1_27": [
+  "Corrections R123 (20/12/2026) — faux positifs du banc relevés par l'audit de la notation (05-rapports/AUDIT-NOTATION-FAUX-POSITIFS-2026-12-20.md).",
+  "added_ignored_keys (R123-FP2) : conditionalMode — clé AJOUTÉE à un bloc de commande Bedrock que le jeu efface au réenregistrement (BDS 1.26.70.3, docs/reference/bedrock-commandblock-defauts-1.26.70-r123.txt), TECHNICAL comme JavaSaveData.",
+  "Aucune autre classe changée (les autres corrections R123 sont des lectures : défauts, équivalences, appariements)."
+ ],
+ "changes_1_28": [
+  "Corrections R124 (20/12/2026) — faux positifs relevés par le réaudit de la notation R123 (05-rapports/REAUDIT-NOTATION-R123-2026-12-20.md).",
+  "data_keys (R124-FP13, FP14) : Dimension, TileX, TileY, TileZ → TECHNICAL (aucune entité non joueur ne les lit, jar 26.3).",
+  "data_keys (R124-FP20) : conditionMet → TRANSIENT (recalculé avant toute exécution suivante).",
+  "Les autres corrections R124 sont des lectures (équivalences prouvées, carte parente sans porteur Java non applicable)."
+ ],
+ "changes_1_29": [
+  "Corrections R125 (21/12/2026) — réaudit de la notation R124 (05-rapports/REAUDIT-NOTATION-R124-2026-12-21.md) et décisions E-1, E-2, E-3, D-2.",
+  "data_keys (R125-P3) : TargetID → TRANSIENT (cible d'attaque en cours, réacquise par le jeu).",
+  "transient_only_is_transient (R125-P6) : un verdict dont la preuve dit qu'un compte à rebours seul diffère (`transient_only`) est TRANSIENT — compte à rebours du marchand ambulant.",
+  "absence_proven.bedrock.Persistent.sans_effet_types (R125-P1) : + leash_knot, painting (acteurs codés en dur, sans définition ni minecraft:despawn), ice_ball (projectile 1.26.70, sans despawn).",
+  "Les autres corrections R125 sont des lectures : persistance effective (FN-2, FP-21, G-2), coffre-fort, pot de fleurs, enregistrements vides ou non NBT, générateur d'épreuves, panneau jugé une seule fois, bonus d'apparition Java (E-1, par key_detail : ne fait que descendre), contenu de pile (E-2), cartes inatteignables (E-3), stades GeyserMC non mesurés (D-2)."
+ ],
+ "changes_1_30": [
+  "Corrections R125c (21/12/2026) — réaudit R125 (05-rapports/REAUDIT-NOTATION-R125-2026-12-21.md, F-1) et audit indépendant (05-rapports/AUDIT-AGENT-R125-2026-12-21.md, D-1, D-2).",
+  "added_component_takes_component_class (R125-F1, décision MAJEUR du 21/12) : composant AJOUTÉ à une pile au retour (preuve `ajoutes` de item_stack.identity.roundtrip.added-data) = classe du composant lui-même (item_stack.component:X ; `tag` → item_stack.tag), la pire des classes ajoutées ; preuve tronquée → classe de l’identité. Avant : CRITIQUE d’office (bâton qui gagne consumable), alors que le même composant PERDU était MAJEUR.",
+  "data_keys : une règle peut porter `ids` (expression sur l’identifiant du sujet) — la règle ne vaut que pour ces types.",
+  "data_keys (R125-D2) : Fuse, fuse, TNTFuse → TRANSIENT pour la TNT et le wagonnet TNT seulement ; Fuel → TRANSIENT pour le wagonnet à fourneau seulement (déjà la portée de zero_lost_proven) ; Fuse (creeper), ExplosionRadius, explosion_power → MAJOR (réglages permanents, comme Powered) ; Fuel de l’alambic (charges de poudre de blaze, ≤ 1 poudre) → classe par défaut MINOR. Avant : TRANSIENT pour tout type (3 FAIL UMT cachés)."
+ ],
+ "changes_1_32": [
+  "R127 (22/12/2026), décision de l’utilisateur : nouvelle classe NORMAL (« perte sans solution »), entre MINEUR et ÉTAT TEMPORAIRE. no_solution_class : tout verdict de l’aller dont la preuve porte `sans_solution: true` (tools/lib/sans-solution.mjs) y est rangé. Avant : ces pertes étaient NON APPLICABLES ou NON ÉVALUÉES (hors des comptes), et les traductions partielles de commandes J04 étaient MAJEURES."
+ ],
+ "village_poi_class": "MINOR",
+ "extra_offers_only_class": "MAJOR",
+ "stopped_rule_class": "MAJOR",
+ "changes_1_33": [
+  "R127-14 (décision de l’utilisateur, 22/12/2026) : lit, poste ou cloche réservé par un villageois MAJEUR → MINEUR — le jeu réattribue ces lieux (Java 26.3 : AcquirePoi dans VillagerGoalPackages) ; vers Bedrock, réattribution non mesurée.",
+  "R127-15 (même décision) : offres en plus chez un villageois, toutes celles de la source gardées : CRITIQUE → MAJEUR, comme un objet ajouté dans un conteneur. Une offre perdue ou verrouillée reste CRITIQUE."
+ ],
+ "changes_1_31": [
+  "Corrections R126 (22/12/2026) — audit de la notation R125c (05-rapports/AUDIT-NOTATION-R125c-2026-12-22.md, M-1..M-7, T-1..T-7).",
+  "Nouveaux aspects player.host_link (CRITIQUE), player.tags (MAJEUR), player.rotation et player.secondary (MINEURS) ; clés de monde etat:* (horloge_arretee, experiences, packs MAJEURES, les autres MINEURES par la règle générale world.value).",
+  "data_keys : face d’un tableau, d’un cadre ou d’un shulker → MAJEUR, comme l’orientation d’un bloc (avant : non jugée à l’aller, MINEURE au retour)."
+ ],
+ "changes_1_34": [
+  "R127-19 (22/12/2026), décision de l’utilisateur : une donnée de commande qu’un modèle de structure rangé dans le monde sait garder n’est plus « sans solution » (NORMAL) mais une perte ordinaire de commande (MAJEUR), pour tous les convertisseurs. Aucune classe d’aspect ne change."
+ ],
+ "changes_1_35": [
+  "R128 (23/12/2026) : `BlockState` (bloc d’un falling_block) et `disabled_slots` (fabricateur) MAJEURS ; ils tombaient en MINEUR par défaut au retour et n’étaient pas jugés à l’aller. `EggLayTime`, `scute_time` TRANSITOIRES. Les autres clés nouvelles de R128 suivent les règles existantes."
+ ],
+ "changes_1_36": [
+  "R128 (23/12/2026, quatrième audit) : `rott` (rotation du livre de la table d’enchantement Bedrock, réécrite par le jeu à chaque instant : BDS 1.26.70.3) MINEUR par défaut → TRANSITOIRE. `PersistenceRequired` MAJEUR → MINEUR pour les seules espèces Java que le jeu ne retire jamais (`absence_proven.java.PersistenceRequired.jamais_retire_types`). Cloche Bedrock : `Ticks` et `Direction` MINEURS par défaut → TRANSITOIRES. Aucune autre classe changée."
+ ],
+ "changes_1_37": [
+  "Audit n° 5 (23/12/2026), R128-38 à 47 : trois propriétés nouvelles rangées MAJEURES (Enabled, depart_du_marchand, temperament).",
+  "Table d’échanges étrangère au métier : jugée par entity.trades (CRITIQUE) — le jeu remplace toutes les offres au chargement ; la clé TradeTablePath n’est plus accusée à part à l’aller.",
+  "Aucune autre classe changée."
+ ],
+ "changes_1_38": [
+  "Audit n° 8 (24/12/2026), R128-63 : destination d’une passerelle de l’End (`exit_portal`, `ExactTeleport`) MINEURE par défaut → MAJEURE, comme `exit_pos` : la passerelle emmène ailleurs, ou dans le vide.",
+  "Pousse des plantes ou propagation du feu arrêtée d’un seul côté (règle world.gamerule.stopped, R128-59) MINEURE → MAJEURE, comme doFireTick. Objet d’un pot, configuration d’un générateur d’épreuves : clés déjà MAJEURES.",
+  "Aucune autre classe changée."
+ ],
+ "blank_sign_lost_class": "MAJOR",
+ "changes_1_39": [
+  "Audit n° 9 (24/12/2026), R128-66 : comportement donné à un cube de soufre par le bloc avalé (`archetype`), comparé pour la première fois : MAJEUR.",
+  "R128-68 : attribut Bedrock changé sans effet en jeu (vitesse d’un porte-armure, résistance au recul déjà totale) MAJEUR → MINEUR.",
+  "Aucune autre classe changée."
+ ],
+ "changes_1_40": [
+  "R128-91 (25/12/2026) : panneau dont les deux faces sont vides, perdu avec son bloc-entité : `sign_text` CRITIQUE → MAJEUR, comme le bloc perdu (UMT J01, retour : 1 768 panneaux vides d’une dimension de datapack). Panneau écrit perdu, ou texte changé : CRITIQUE, inchangé.",
+  "Aucune autre classe changée."
+ ]
 }

@@ -319,8 +319,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_009_target,c=1] at @s anchored eyes run particle minecraft:villager_happy ^ ^ ^1": {
-     "verdict": "OK",
-     "motif": "particule renommée villager_happy ; nombre/étalement non exprimables en Bedrock : proche",
+     "verdict": "PARTIEL",
+     "motif": "particule renommée villager_happy ; nombre/étalement non exprimables en Bedrock : proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -480,6 +480,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute unless block 23 63 53 minecraft:bedrock unless block 23 63 53 minecraft:allow unless block 23 63 53 minecraft:deny run setblock 24 64 54 minecraft:lime_wool": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -629,6 +637,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/157018c4bbe56118": {
+     "verdict": "ADAPTE",
+     "motif": "fonction du pack intégré : ordonnée de la cible rangée dans le score (100 et 100,5 → 100) ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "195494671265671dda6859f766743af9"
     }
    }
   },
@@ -1101,6 +1118,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute unless block 133 63 73 minecraft:bedrock unless block 133 63 73 minecraft:allow unless block 133 63 73 minecraft:deny run setblock 134 64 74 minecraft:lime_wool": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -1858,12 +1883,21 @@
      "bds": null
     },
     "execute if entity @e[tag=mccb_j04_051_target,c=1] run scoreboard players set #success j04051 1": {
-     "verdict": "OK",
-     "motif": "store success → execute if entity … run scoreboard players set #success j04051 1 : le score passe à 1 quand la cible existe (remise à 0 non exprimable) — adaptation déclarée",
+     "verdict": "PARTIEL",
+     "motif": "store success → execute if entity … run scoreboard players set #success j04051 1 : le score passe à 1 quand la cible existe (remise à 0 non exprimable) — adaptation déclarée — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS27"
      ],
      "bds": "SYNTAXE_ACCEPTEE"
+    },
+    "function wscmd/13c835539738a86b": {
+     "verdict": "OK",
+     "motif": "fonction du pack intégré : 1 si la cible existe, 0 sinon ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "b3db99f366ee0244fb5c5cbec146bbae"
     }
    }
   },
@@ -2052,6 +2086,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[family=armor_stand,tag=mccb_j04_056_target,c=1] run setblock 454 64 34 minecraft:lime_wool": {
+     "verdict": "OK",
+     "motif": "family=armor_stand sélectionne le porte-armure (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -2162,6 +2204,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[tag=mccb_j04_059_target,x=538.0001,y=63.0001,z=30.0001,dx=7.9998,dy=5.9998,dz=7.9998] run setblock 542 64 34 minecraft:lime_wool": {
+     "verdict": "OK",
+     "motif": "même boîte, bords rentrés d’un dix-millième pour exclure un voisin au contact ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -2240,6 +2290,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[tag=mccb_j04_061_target,scores={ws_team=1465223587},c=1] run setblock 586 64 34 minecraft:lime_wool": {
+     "verdict": "ADAPTE",
+     "motif": "filtre d’équipe remplacé par un score que le monde converti donne aux membres : cible trouvée, bloc posé ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -2591,6 +2649,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[family=armor_stand,tag=mccb_j04_070_target,scores={j04070=5..9},r=12,c=1] run setblock 520 64 54 minecraft:lime_wool": {
+     "verdict": "OK",
+     "motif": "family=armor_stand sélectionne le porte-armure (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -2675,8 +2741,8 @@
    ],
    "sorties": {
     "execute as @a[rm=1,r=16] at @s run particle minecraft:villager_happy ~ ~2 ~": {
-     "verdict": "OK",
-     "motif": "distance → rm/r, particule renommée (nombre non exprimable)",
+     "verdict": "PARTIEL",
+     "motif": "distance → rm/r, particule renommée (nombre non exprimable) — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -2818,6 +2884,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[family=armor_stand,tag=mccb_j04_076_target,c=1] run setblock 410 64 74 minecraft:emerald_block": {
+     "verdict": "OK",
+     "motif": "family=armor_stand sélectionne le porte-armure (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -2967,6 +3041,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[tag=mccb_j04_080_target,x=494.0001,y=63.0001,z=70.0001,dx=7.9998,dy=5.9998,dz=7.9998] run setblock 498 64 74 minecraft:emerald_block": {
+     "verdict": "OK",
+     "motif": "même boîte, bords rentrés d’un dix-millième pour exclure un voisin au contact ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -3045,6 +3127,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[tag=mccb_j04_082_target,scores={ws_team=1581041220},c=1] run setblock 542 64 74 minecraft:emerald_block": {
+     "verdict": "ADAPTE",
+     "motif": "filtre d’équipe remplacé par un score que le monde converti donne aux membres : cible trouvée, bloc posé ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -3396,6 +3486,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[family=armor_stand,tag=mccb_j04_091_target,scores={j04091=5..9},r=12,c=1] run setblock 476 64 94 minecraft:emerald_block": {
+     "verdict": "OK",
+     "motif": "family=armor_stand sélectionne le porte-armure (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -3512,8 +3610,8 @@
    ],
    "sorties": {
     "scoreboard objectives add xj04095 dummy": {
-     "verdict": "OK",
-     "motif": "critère trigger absent de Bedrock : objectif dummy, le plus proche",
+     "verdict": "ERREUR",
+     "motif": "critère trigger non créé (objectif dummy) : l’effet attendu n’est pas atteint (R120-P1-1 ; avant : OK — « critère trigger absent de Bedrock : objectif dummy, le plus proche »)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -3577,6 +3675,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "scoreboard objectives add xj04096 dummy": {
+     "verdict": "OK",
+     "motif": "objectif créé en « dummy », jamais alimenté par les sauts : aucune adaptation possible en Bedrock (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -3718,8 +3824,8 @@
    ],
    "sorties": {
     "scoreboard players test #a j04101 * *": {
-     "verdict": "OK",
-     "motif": "get absent de Bedrock : test * * renvoie le score, le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "get absent de Bedrock : test * * renvoie le score, le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5153,8 +5259,8 @@
    ],
    "sorties": {
     "summon minecraft:pig \"CMD-J-143\" 23 65 394": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5192,8 +5298,8 @@
    ],
    "sorties": {
     "summon minecraft:cow \"CMD-J-144\" 45 65 394": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5231,8 +5337,8 @@
    ],
    "sorties": {
     "summon minecraft:zombie \"CMD-J-145\" 67 65 394": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche ; une créature nommée ne disparaît pas en Bedrock (persistance)",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche ; une créature nommée ne disparaît pas en Bedrock (persistance) — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5270,8 +5376,8 @@
    ],
    "sorties": {
     "summon minecraft:skeleton \"CMD-J-146\" 89 65 394": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche ; persistance par le nom",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche ; persistance par le nom — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5309,8 +5415,8 @@
    ],
    "sorties": {
     "summon minecraft:armor_stand \"CMD-J-147\" 111 65 394": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche ; NoGravity non exprimable",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche ; NoGravity non exprimable — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5348,8 +5454,8 @@
    ],
    "sorties": {
     "summon minecraft:boat 133 65 394": {
-     "verdict": "OK",
-     "motif": "oak_boat → boat (variante 0 = chêne par défaut)",
+     "verdict": "PARTIEL",
+     "motif": "oak_boat → boat (variante 0 = chêne par défaut) — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5387,8 +5493,8 @@
    ],
    "sorties": {
     "summon minecraft:minecart 155 65 394": {
-     "verdict": "OK",
-     "motif": "identique hors tag",
+     "verdict": "PARTIEL",
+     "motif": "identique hors tag — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5418,7 +5524,7 @@
   },
   "CMD-J-150": {
    "classe": "ADAPTABLE",
-   "adaptation_existe": false,
+   "adaptation_existe": true,
    "java": "summon minecraft:item 177 65 394 {Tags:[\"mccb_j04_150_target\"],Item:{id:\"minecraft:diamond\",count:1}}",
    "attendu": "Diamond item entity appears.",
    "sujets": [
@@ -5426,8 +5532,8 @@
    ],
    "sorties": {
     "": {
-     "verdict": "OK",
-     "motif": "aucune adaptation possible en Bedrock : bloc vidé, ne casse rien",
+     "verdict": "ERREUR",
+     "motif": "objet au sol jamais créé ; un modèle rangé dans le monde le garde avec ses étiquettes (R127-19, mesuré sur Bedrock 1.26.70.3 ; avant : aucune adaptation possible)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5437,8 +5543,8 @@
      "bds": null
     },
     "summon minecraft:item 177 65 394 {Tags:[\"mccb_j04_150_target\"],Item:{id:\"minecraft:diamond\",count:1}}": {
-     "verdict": "OK",
-     "motif": "aucune adaptation possible en Bedrock : commande gardée telle quelle, ne casse rien",
+     "verdict": "ERREUR",
+     "motif": "objet au sol jamais créé ; un modèle rangé dans le monde le garde avec ses étiquettes (R127-19, mesuré sur Bedrock 1.26.70.3 ; avant : aucune adaptation possible)",
      "convertisseurs": [
       "CH",
       "UMT"
@@ -5582,8 +5688,8 @@
    ],
    "sorties": {
     "summon minecraft:snowball 265 65 394": {
-     "verdict": "OK",
-     "motif": "identique hors tag",
+     "verdict": "PARTIEL",
+     "motif": "identique hors tag — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5621,8 +5727,8 @@
    ],
    "sorties": {
     "summon minecraft:arrow 23 65 414": {
-     "verdict": "OK",
-     "motif": "identique hors tag/pickup",
+     "verdict": "PARTIEL",
+     "motif": "identique hors tag/pickup — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5668,8 +5774,8 @@
      "bds": null
     },
     "setblock 45 65 414 minecraft:sand keep": {
-     "verdict": "OK",
-     "motif": "setblock sable keep : le sable tombe, effet attendu",
+     "verdict": "PARTIEL",
+     "motif": "setblock sable keep : le sable tombe, effet attendu — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5706,8 +5812,8 @@
    ],
    "sorties": {
     "summon minecraft:pig \"CMD-J-157\" 68 65 414": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5745,8 +5851,8 @@
    ],
    "sorties": {
     "summon minecraft:cow \"CMD-J-158\" 90 65 414": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5784,8 +5890,8 @@
    ],
    "sorties": {
     "summon minecraft:zombie \"CMD-J-159\" 112 65 414": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5823,8 +5929,8 @@
    ],
    "sorties": {
     "summon minecraft:skeleton \"CMD-J-160\" 134 65 414": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5862,8 +5968,8 @@
    ],
    "sorties": {
     "summon minecraft:armor_stand \"CMD-J-161\" 156 65 414": {
-     "verdict": "OK",
-     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "nom gardé (Bedrock : summon <type> <nom> <pos>) ; tags et NBT non exprimables dans summon : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5901,8 +6007,8 @@
    ],
    "sorties": {
     "summon minecraft:boat 178 65 414": {
-     "verdict": "OK",
-     "motif": "oak_boat → boat",
+     "verdict": "PARTIEL",
+     "motif": "oak_boat → boat — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5940,8 +6046,8 @@
    ],
    "sorties": {
     "summon minecraft:minecart 200 65 414": {
-     "verdict": "OK",
-     "motif": "identique hors tag",
+     "verdict": "PARTIEL",
+     "motif": "identique hors tag — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5971,7 +6077,7 @@
   },
   "CMD-J-164": {
    "classe": "ADAPTABLE",
-   "adaptation_existe": false,
+   "adaptation_existe": true,
    "java": "summon minecraft:item 222 65 414 {Tags:[\"mccb_j04_164_target\"],Item:{id:\"minecraft:diamond\",count:1}}",
    "attendu": "Diamond item entity appears.",
    "sujets": [
@@ -5979,8 +6085,8 @@
    ],
    "sorties": {
     "": {
-     "verdict": "OK",
-     "motif": "aucune adaptation possible en Bedrock : bloc vidé, ne casse rien",
+     "verdict": "ERREUR",
+     "motif": "objet au sol jamais créé ; un modèle rangé dans le monde le garde avec ses étiquettes (R127-19, mesuré sur Bedrock 1.26.70.3 ; avant : aucune adaptation possible)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -5990,8 +6096,8 @@
      "bds": null
     },
     "summon minecraft:item 222 65 414 {Tags:[\"mccb_j04_164_target\"],Item:{id:\"minecraft:diamond\",count:1}}": {
-     "verdict": "OK",
-     "motif": "aucune adaptation possible en Bedrock : commande gardée telle quelle, ne casse rien",
+     "verdict": "ERREUR",
+     "motif": "objet au sol jamais créé ; un modèle rangé dans le monde le garde avec ses étiquettes (R127-19, mesuré sur Bedrock 1.26.70.3 ; avant : aucune adaptation possible)",
      "convertisseurs": [
       "CH",
       "UMT"
@@ -6135,8 +6241,8 @@
    ],
    "sorties": {
     "summon minecraft:snowball 46 65 434": {
-     "verdict": "OK",
-     "motif": "identique hors tag",
+     "verdict": "PARTIEL",
+     "motif": "identique hors tag — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -6174,8 +6280,8 @@
    ],
    "sorties": {
     "summon minecraft:arrow 68 65 434": {
-     "verdict": "OK",
-     "motif": "identique hors tag/pickup",
+     "verdict": "PARTIEL",
+     "motif": "identique hors tag/pickup — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -6221,8 +6327,8 @@
      "bds": null
     },
     "setblock 90 65 434 minecraft:sand keep": {
-     "verdict": "OK",
-     "motif": "setblock sable keep : le sable tombe",
+     "verdict": "PARTIEL",
+     "motif": "setblock sable keep : le sable tombe — tag (et NBT) de l’entité invoquée non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -6291,8 +6397,8 @@
    ],
    "sorties": {
     "give @p minecraft:paper 1": {
-     "verdict": "OK",
-     "motif": "nom d’objet non exprimable dans give Bedrock : papier donné, le plus proche",
+     "verdict": "ERREUR",
+     "motif": "papier donné sans son nom : l’objet attendu (papier renommé) n’est pas donné (R120-P1-1 ; avant : OK — « nom d’objet non exprimable dans give Bedrock : papier donné, le plus proche »)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -6330,8 +6436,8 @@
    ],
    "sorties": {
     "give @p minecraft:diamond_sword 1": {
-     "verdict": "OK",
-     "motif": "enchantement non exprimable dans give Bedrock : épée donnée, le plus proche",
+     "verdict": "ERREUR",
+     "motif": "épée donnée sans enchantement : l’objet attendu (épée enchantée) n’est pas donné (R120-P1-1 ; avant : OK — « enchantement non exprimable dans give Bedrock : épée donnée, le plus proche »)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -6778,6 +6884,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/248726f4ad7ab259": {
+     "verdict": "ADAPTE",
+     "motif": "fonction du pack intégré : chaque case du conteneur écrite ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "2c3c050a97bb69458f6c771ebbbe1402"
     }
    }
   },
@@ -6791,8 +6906,8 @@
    ],
    "sorties": {
     "give @p minecraft:diamond_sword 1": {
-     "verdict": "OK",
-     "motif": "épée sans enchantement, le plus proche",
+     "verdict": "ERREUR",
+     "motif": "épée donnée sans enchantement : l’objet attendu (épée enchantée) n’est pas donné (R120-P1-1 ; avant : OK — « épée sans enchantement, le plus proche »)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -7051,6 +7166,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "replaceitem block 24 64 474 slot.container 1 minecraft:golden_apple 2": {
+     "verdict": "OK",
+     "motif": "replaceitem block slot.container 1 … 2 (valeur 0 par défaut) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -7129,6 +7252,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/a6bced0aa08695c2": {
+     "verdict": "ADAPTE",
+     "motif": "fonction du pack intégré : chaque case du conteneur écrite ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "e9c2f6f39c6f096f59f132bd3123d575"
     }
    }
   },
@@ -7220,8 +7352,8 @@
    ],
    "sorties": {
     "tellraw @p {\"rawtext\":[{\"text\":\"§6§lCMD-J-196\"}]}": {
-     "verdict": "OK",
-     "motif": "or + gras (§6§l) ; souligné absent de Bedrock",
+     "verdict": "PARTIEL",
+     "motif": "or + gras (§6§l) ; souligné absent de Bedrock — souligné absent de Bedrock : message stylé, partie du style perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -7565,6 +7697,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "tellraw @p {\"rawtext\":[{\"text\":\"§7CMD-J-204 \"},{\"text\":\"§7§lBOLD\"},{\"text\":\"§r§9§o ITALIC\"}]}": {
+     "verdict": "OK",
+     "motif": "gris, gras, puis italique bleu sans gras (§r) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -7858,8 +7998,8 @@
    ],
    "sorties": {
     "tp @e[tag=mccb_j04_212_target,c=1] 201 65 475 facing @p": {
-     "verdict": "OK",
-     "motif": "tp … facing @p (ancrage des yeux non exprimable) : le plus proche",
+     "verdict": "PARTIEL",
+     "motif": "tp … facing @p (ancrage des yeux non exprimable) : le plus proche — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -8131,8 +8271,8 @@
    ],
    "sorties": {
     "particle minecraft:villager_happy 90 66 494": {
-     "verdict": "OK",
-     "motif": "particule renommée (étalement/nombre non exprimables)",
+     "verdict": "PARTIEL",
+     "motif": "particule renommée (étalement/nombre non exprimables) — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -8817,8 +8957,8 @@
    ],
    "sorties": {
     "execute positioned 1072 65 394 rotated 45 0 run particle minecraft:villager_happy ^1 ^1 ^2": {
-     "verdict": "OK",
-     "motif": "particule renommée, axes locaux gardés",
+     "verdict": "PARTIEL",
+     "motif": "particule renommée, axes locaux gardés — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -8971,6 +9111,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute positioned 1158.7 65.8 392.2 align xyz run setblock ~ ~ ~ minecraft:quartz_block [\"pillar_axis\"=\"y\"]": {
+     "verdict": "OK",
+     "motif": "même bloc, orientation par défaut écrite ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -8984,8 +9132,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_243_target,c=1] at @s anchored eyes run particle minecraft:endrod ^ ^ ^1": {
-     "verdict": "OK",
-     "motif": "particule end_rod → endrod",
+     "verdict": "PARTIEL",
+     "motif": "particule end_rod → endrod — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -9190,8 +9338,8 @@
    ],
    "sorties": {
     "execute positioned 1050 65 414 rotated 135 10 run particle minecraft:villager_happy ^2 ^1 ^3": {
-     "verdict": "OK",
-     "motif": "particule renommée",
+     "verdict": "PARTIEL",
+     "motif": "particule renommée — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -9312,6 +9460,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute positioned 1136.7 65.8 412.2 align xyz run setblock ~ ~ ~ minecraft:quartz_block [\"pillar_axis\"=\"y\"]": {
+     "verdict": "OK",
+     "motif": "même bloc, orientation par défaut écrite ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -9403,8 +9559,8 @@
    ],
    "sorties": {
     "execute in nether positioned 2 80 2 run summon minecraft:piglin ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "summon piglin dans le Nether (tag/persistance non exprimables)",
+     "verdict": "PARTIEL",
+     "motif": "summon piglin dans le Nether (tag/persistance non exprimables) — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -9429,6 +9585,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute in nether positioned 2 80 2 run function wscmd/db22c87273c59ad4": {
+     "verdict": "OK",
+     "motif": "fonction du pack intégré : piglin posé dans le Nether avec son étiquette, persistant ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "cba17d9e457976075a68a567ac3fd975"
     }
    }
   },
@@ -9637,8 +9802,8 @@
    ],
    "sorties": {
     "execute in the_end positioned 8 80 8 run summon minecraft:armor_stand ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "summon armor_stand dans l’End (tag/NoGravity non exprimables)",
+     "verdict": "PARTIEL",
+     "motif": "summon armor_stand dans l’End (tag/NoGravity non exprimables) — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -9663,6 +9828,18 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute in the_end positioned 8 80 8 run function wscmd/e6d422535d0c5109": {
+     "verdict": "PARTIEL",
+     "motif": "fonction du pack intégré : porte-armure étiqueté posé dans l’End ; NoGravity perdu ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "fd7908ab084bb7847162044a4aeab856",
+     "donnees_perdues": [
+      "NoGravity"
+     ]
     }
    }
   },
@@ -9897,6 +10074,16 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/be471ff9ad08d99e": {
+     "verdict": "PARTIEL",
+     "motif": "valeur rangée dans un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "6efc445279ae69b43bd2ff142c2e0d48",
+     "donnees_perdues": []
     }
    }
   },
@@ -10093,6 +10280,16 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/23e733cd57ccd472": {
+     "verdict": "PARTIEL",
+     "motif": "valeur effacée d’un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "1a6f7e641cf8c39049cf4ae1d7bc701f",
+     "donnees_perdues": []
     }
    }
   },
@@ -10132,6 +10329,26 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/0c660d4108767ba1": {
+     "verdict": "PARTIEL",
+     "motif": "valeur calculée juste, rangée dans un score privé : le stockage nommé n’existe pas ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "638bcdc53a4af7d450b39cc1bc5bdcc6",
+     "donnees_perdues": []
+    },
+    "function wscmd/4e5b697c7ea56fbe": {
+     "verdict": "PARTIEL",
+     "motif": "valeur calculée comme dans la sortie revue par R127-20, rangée dans un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "638bcdc53a4af7d450b39cc1bc5bdcc6",
+     "donnees_perdues": []
     }
    }
   },
@@ -10366,6 +10583,16 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/34dc508cda21794c": {
+     "verdict": "PARTIEL",
+     "motif": "valeur rangée dans un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "9004a301b1bc01fa4cfbb46249265cf8",
+     "donnees_perdues": []
     }
    }
   },
@@ -10734,8 +10961,8 @@
    ],
    "sorties": {
     "summon minecraft:pig 796 65 395": {
-     "verdict": "OK",
-     "motif": "summon pig (tag non exprimable)",
+     "verdict": "PARTIEL",
+     "motif": "summon pig (tag non exprimable) — perte déclarée : PARTIEL (R120-P1-1 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -11168,6 +11395,16 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/6761c96ca0a2106a": {
+     "verdict": "PARTIEL",
+     "motif": "valeur rangée dans un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "ce7fd884f24c0be0c939600ad826a445",
+     "donnees_perdues": []
     }
    }
   },
@@ -11181,8 +11418,8 @@
    ],
    "sorties": {
     "particle minecraft:basic_flame_particle 730 66 434": {
-     "verdict": "OK",
-     "motif": "particule flame → basic_flame_particle",
+     "verdict": "PARTIEL",
+     "motif": "particule flame → basic_flame_particle — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -11558,6 +11795,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "scoreboard objectives add ws_team dummy": {
+     "verdict": "PARTIEL",
+     "motif": "équipe remplacée par un score commun : ni nom affiché ni options (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "donnees_perdues": []
     }
    }
   },
@@ -11597,6 +11843,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "scoreboard players set @e[tag=mccb_j04_312_target,c=1] ws_team 1391111296": {
+     "verdict": "PARTIEL",
+     "motif": "appartenance tenue par un score : lue par les seules commandes converties, sans effet d’équipe (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "donnees_perdues": []
     }
    }
   },
@@ -11636,6 +11891,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "scoreboard players reset @e[tag=mccb_j04_313_target,c=1] ws_team": {
+     "verdict": "PARTIEL",
+     "motif": "appartenance tenue par un score : lue par les seules commandes converties, sans effet d’équipe (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "donnees_perdues": []
     }
    }
   },
@@ -12571,8 +12835,8 @@
    ],
    "sorties": {
     "execute positioned as @e[tag=mccb_j04_338_target,c=1] if entity @p[r=32] positioned ~ ~1 ~ run particle minecraft:villager_happy ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "r=32, particule renommée",
+     "verdict": "PARTIEL",
+     "motif": "r=32, particule renommée — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -12707,6 +12971,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute positioned 773.7 65.2 753.8 align xyz unless block ~ ~ ~ minecraft:bedrock unless block ~ ~ ~ minecraft:allow unless block ~ ~ ~ minecraft:deny run setblock ~ ~ ~ minecraft:emerald_block": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -12783,6 +13055,14 @@
      "motif": "nom « #… » cité dans execute if/unless score : accepté par Bedrock 1.26.62.1, même faux joueur",
      "convertisseurs": [
       "WS27"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
+    },
+    "execute if score \"#a\" j04343 < \"#b\" j04343 unless block 818 64 754 minecraft:bedrock unless block 818 64 754 minecraft:allow unless block 818 64 754 minecraft:deny run setblock 818 64 754 minecraft:lime_wool": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
      ],
      "bds": "SYNTAXE_ACCEPTEE"
     }
@@ -12902,6 +13182,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute as @e[tag=mccb_j04_346_target,c=1] run function wscmd/5e1a16f65bb4db40": {
+     "verdict": "ADAPTE",
+     "motif": "fonction du pack intégré : ordonnée de la cible rangée dans le score (100 et 100,5 → 100) ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "6a0fe2355b6fe046d031a615d6c45a98"
     }
    }
   },
@@ -12941,6 +13230,26 @@
       "JE"
      ],
      "bds": null
+    },
+    "function wscmd/f236114656ae7e99": {
+     "verdict": "PARTIEL",
+     "motif": "valeur calculée juste, rangée dans un score privé : le stockage nommé n’existe pas ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "d0c145d16e17a49ca570cb59e7f82314",
+     "donnees_perdues": []
+    },
+    "function wscmd/7beb067394a9ad5d": {
+     "verdict": "PARTIEL",
+     "motif": "valeur calculée comme dans la sortie revue par R127-20, rangée dans un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "d0c145d16e17a49ca570cb59e7f82314",
+     "donnees_perdues": []
     }
    }
   },
@@ -12954,8 +13263,8 @@
    ],
    "sorties": {
     "execute positioned 664 65 774 if block ~ ~-1 ~ minecraft:gold_block unless entity @e[tag=mccb_j04_348_target_spawned,r=4] run summon minecraft:pig ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "summon sans tag (non exprimable) : le plus proche",
+     "verdict": "ERREUR",
+     "motif": "cochon invoqué sans tag : la garde « unless entity @e[tag=…] » ne le voit jamais, l’apparition se répète (R120-P1-1 ; avant : OK — « summon sans tag (non exprimable) : le plus proche »)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -12980,6 +13289,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute positioned 664 65 774 if block ~ ~-1 ~ minecraft:gold_block unless entity @e[tag=mccb_j04_348_target_spawned,r=4] run function wscmd/f6e7ed794db82d0b": {
+     "verdict": "OK",
+     "motif": "fonction du pack intégré : créature posée au bon endroit avec son étiquette, une seule fois ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "813bd6456e9ca0454ad5400101e70f03"
     }
    }
   },
@@ -12993,8 +13311,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_349_target,c=1] at @s if score @s j04349 matches 5.. unless entity @e[tag=mccb_j04_349_target_spawned,r=6] run summon minecraft:chicken ~2 ~ ~": {
-     "verdict": "OK",
-     "motif": "summon sans tag : le plus proche",
+     "verdict": "ERREUR",
+     "motif": "poulet invoqué sans tag : la garde « unless entity @e[tag=…] » ne le voit jamais, l’apparition se répète (R120-P1-1 ; avant : OK — « summon sans tag : le plus proche »)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -13019,6 +13337,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute as @e[tag=mccb_j04_349_target,c=1] at @s if score @s j04349 matches 5.. unless entity @e[tag=mccb_j04_349_target_spawned,r=6] run function wscmd/40964534cd2518cf": {
+     "verdict": "OK",
+     "motif": "fonction du pack intégré : créature posée au bon endroit avec son étiquette, une seule fois ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "ef73fb410af13d1b2fc6decbad1349a7"
     }
    }
   },
@@ -13188,8 +13515,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_354_target,c=1] at @s anchored eyes facing entity @p eyes positioned ^ ^ ^1 run particle minecraft:endrod ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "contexte conservé, particule renommée",
+     "verdict": "PARTIEL",
+     "motif": "contexte conservé, particule renommée — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -13501,6 +13828,16 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if block 685 63 793 minecraft:gold_block run function wscmd/da04af23f039a28d": {
+     "verdict": "PARTIEL",
+     "motif": "valeur rangée dans un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "7a42b9a039d8992f5c0e856bf6d4f45e",
+     "donnees_perdues": []
     }
    }
   },
@@ -13587,8 +13924,8 @@
      "bds": null
     },
     "execute if score \"#a\" j04363 matches 7 in the_end positioned 0 90 0 run particle minecraft:endrod ~ ~1 ~": {
-     "verdict": "OK",
-     "motif": "nom « #… » cité dans execute if/unless score : accepté par Bedrock 1.26.62.1, même faux joueur",
+     "verdict": "PARTIEL",
+     "motif": "nom « #… » cité dans execute if/unless score : accepté par Bedrock 1.26.62.1, même faux joueur — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS27"
      ],
@@ -13632,6 +13969,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if entity @e[tag=mccb_j04_364_target,scores={ws_team=1255757511},c=1] unless entity @e[tag=mccb_j04_364_target_missing] run setblock 752 64 794 minecraft:lime_wool": {
+     "verdict": "ADAPTE",
+     "motif": "filtre d’équipe remplacé par un score que le monde converti donne aux membres : cible trouvée, bloc posé ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -13769,8 +14114,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_368_target,rym=80,ry=100,c=1] at @s anchored eyes positioned ^0 ^ ^2 run particle minecraft:villager_happy ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "y_rotation → rym/ry",
+     "verdict": "PARTIEL",
+     "motif": "y_rotation → rym/ry — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -13912,6 +14257,14 @@
       "WS27"
      ],
      "bds": "SYNTAXE_ACCEPTEE"
+    },
+    "execute unless entity @e[tag=mccb_j04_371_target_missing] unless block 906 64 794 minecraft:bedrock unless block 906 64 794 minecraft:allow unless block 906 64 794 minecraft:deny if score \"#a\" j04371 matches 7 run setblock 906 64 794 minecraft:lime_wool": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -13951,6 +14304,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute as @e[tag=mccb_j04_372_target,c=1] at @s anchored eyes facing entity @p eyes positioned ^ ^ ^1 if score @s j04372 matches 5.. unless block ~ ~ ~ minecraft:bedrock unless block ~ ~ ~ minecraft:allow unless block ~ ~ ~ minecraft:deny run setblock ~ ~ ~ minecraft:sea_lantern": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -14042,8 +14403,8 @@
    ],
    "sorties": {
     "execute positioned as @e[tag=mccb_j04_375_target,c=1] if entity @p[r=32] positioned ~ ~2 ~ run particle minecraft:villager_happy ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "r=32, particule renommée",
+     "verdict": "PARTIEL",
+     "motif": "r=32, particule renommée — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -14178,6 +14539,14 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute positioned 795.7 65.2 813.8 align xyz unless block ~ ~ ~ minecraft:bedrock unless block ~ ~ ~ minecraft:allow unless block ~ ~ ~ minecraft:deny run setblock ~ ~ ~ minecraft:diamond_block": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   },
@@ -14464,8 +14833,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_386_target,c=1] at @s if score @s j04386 matches 6.. unless entity @e[tag=mccb_j04_386_target_spawned,r=6] run summon minecraft:chicken ~2 ~ ~": {
-     "verdict": "OK",
-     "motif": "summon sans tag : le plus proche",
+     "verdict": "ERREUR",
+     "motif": "poulet invoqué sans tag : la garde « unless entity @e[tag=…] » ne le voit jamais, l’apparition se répète (R120-P1-1 ; avant : OK — « summon sans tag : le plus proche »)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -14490,6 +14859,15 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute as @e[tag=mccb_j04_386_target,c=1] at @s if score @s j04386 matches 6.. unless entity @e[tag=mccb_j04_386_target_spawned,r=6] run function wscmd/03476ceeb3eb83b4": {
+     "verdict": "OK",
+     "motif": "fonction du pack intégré : créature posée au bon endroit avec son étiquette, une seule fois ; mesuré en jeu (Bedrock 1.26.70.3, 22/12/2026) (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "347a2907cf589a3dacda54aab197ada6"
     }
    }
   },
@@ -14620,8 +14998,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_390_target,c=1] at @s anchored eyes facing entity @p eyes positioned ^ ^ ^2 run particle minecraft:endrod ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "contexte conservé",
+     "verdict": "PARTIEL",
+     "motif": "contexte conservé — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -14848,6 +15226,16 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute if block 707 63 853 minecraft:gold_block run function wscmd/10ad5d274787a4b1": {
+     "verdict": "PARTIEL",
+     "motif": "valeur rangée dans un score privé : le stockage nommé n’existe pas ; lu par le jeu, effet des lignes `scoreboard` non rejoué (R127-24)",
+     "convertisseurs": [
+      "WS29"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE",
+     "contenu": "3cb3e41d336e380e236a30435107a8ac",
+     "donnees_perdues": []
     }
    }
   },
@@ -14934,8 +15322,8 @@
      "bds": null
     },
     "execute if score \"#a\" j04397 matches 7 in the_end positioned 8 90 8 run particle minecraft:endrod ~ ~1 ~": {
-     "verdict": "OK",
-     "motif": "nom « #… » cité dans execute if/unless score : accepté par Bedrock 1.26.62.1, même faux joueur",
+     "verdict": "PARTIEL",
+     "motif": "nom « #… » cité dans execute if/unless score : accepté par Bedrock 1.26.62.1, même faux joueur — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS27"
      ],
@@ -14953,8 +15341,8 @@
    ],
    "sorties": {
     "execute as @e[tag=mccb_j04_398_target,rym=80,ry=100,c=1] at @s anchored eyes positioned ^1 ^ ^2 run particle minecraft:villager_happy ~ ~ ~": {
-     "verdict": "OK",
-     "motif": "rym/ry",
+     "verdict": "PARTIEL",
+     "motif": "rym/ry — nombre / étalement des particules non exprimables : effet principal atteint, partie perdue : PARTIEL (R121, audit 3 ; avant : OK)",
      "convertisseurs": [
       "WS25",
       "WS26",
@@ -15057,8 +15445,21 @@
       "JE"
      ],
      "bds": null
+    },
+    "execute as @e[tag=mccb_j04_400_target,c=1] at @s anchored eyes facing entity @p eyes positioned ^ ^ ^2 if score @s j04400 matches 5.. unless block ~ ~ ~ minecraft:bedrock unless block ~ ~ ~ minecraft:allow unless block ~ ~ ~ minecraft:deny run setblock ~ ~ ~ minecraft:sea_lantern": {
+     "verdict": "OK",
+     "motif": "« n’est pas bedrock » étendu aux blocs allow/deny, que Bedrock a en plus : même effet (R127-20)",
+     "convertisseurs": [
+      "WS28"
+     ],
+     "bds": "SYNTAXE_ACCEPTEE"
     }
    }
   }
- }
+ },
+ "revision_r120": "R120-P1-1 (audit indépendant du 17/12/2026, accord de l’utilisateur) : une traduction qui PERD une partie de l’effet attendu n’est plus OK. Verdict PARTIEL (rendu PARTIAL) quand l’effet principal est atteint, ERREUR quand l’effet attendu n’est pas atteint (METHODOLOGY : « a loss is not an adaptation »). 26 sorties revues : 19 PARTIEL, 7 ERREUR ; CMD-J-070 reste OK (sort=nearest,limit=1 → c=1 et distance → r sont équivalents).",
+ "revision_r121": "R121 (troisième audit, 17/12/2026) : même critère que revision_r120 appliqué aux 23 autres cas où une sortie WorldSwitch perd une partie de l’effet (tags et NBT d’invocation : 148, 149, 154–156, 162, 163, 168–170 ; nombre ou étalement de particules : 238, 243, 249, 302, 338, 354, 363, 368, 375, 390, 397, 398 ; style de texte : 196) → PARTIEL. Les sorties Chunker / UMT « aucune adaptation possible » restent non applicables (même verdict pour tous).",
+ "revision_r127": "R127-19 (22/12/2026) : CMD-J-150 et CMD-J-164 (objet au sol) ont une adaptation, mesurée en jeu : modèle de structure rangé dans le monde.",
+ "revision_r127_20": "R127-20 (22/12/2026) : 37 sorties nouvelles revues. Verdict ADAPTE = effet obtenu et mesuré en jeu par un moyen qu’aucune commande seule n’offre ; `contenu` = empreinte de la fonction revue (une autre fonction de même nom n’est pas couverte) ; WS28 = WorldSwitch local du 22/12/2026.",
+ "revision_r127_24": "R127-24 (22/12/2026) : 8 sorties nouvelles revues (stockage Java rangé dans des scores, même verdict que CMD-J-273 et 347 de R127-20) ; WS29 = WorldSwitch local du 22/12/2026, 18 h 43 (b803dd380bbe281a)."
 }

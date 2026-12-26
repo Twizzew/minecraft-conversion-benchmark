@@ -1,0 +1,22 @@
+États de bloc relus par le jeu Bedrock — mesures du 23/12/2026, serveur officiel 1.26.70.3 (mission R128, après l'audit indépendant n° 1).
+
+1. Clés étrangères au bloc. Recensement de TOUTES les palettes des sorties Bedrock (J02 à J05 aller, B01 à B03 retour, quatre convertisseurs) : 9 combinaisons, toutes d'UMT.
+   small / medium / large_amethyst_bud {facing_direction: n}   → traduite : minecraft:block_face = down, up, north, south, west, east pour n = 0 à 5
+                                                                 (47 bourgeons sur 47, face de la source ; version de palette 18168865 avant et après)
+   structure_block {mode}                                      → effacée (mesure du 06/12/2026)
+   crafter {triggered}, sculk_sensor et calibrated_sculk_sensor {powered_bit}, tall_grass et sunflower {double_plant_type} → sans effet sur un état jugé
+
+2. Colonne de bulles à `drag_down` faux (monde neuf ; magma dessous = 1, sable des âmes dessous = 0).
+   colonne isolée dans la pierre, magma, écrite à 0       : reste 0 après 6 s, 60 s, 90 s et avec randomtickspeed 200
+   colonne isolée, sable des âmes, écrite à 1             : reste 1 (mêmes durées)
+   trois colonnes dans un bassin d'eau, magma, écrites à 0 : restent 0 après 6 s et 60 s, et après une mise à jour d'un bloc voisin
+   tick programmé `bubble_column` (clé 0x33) au milieu    : reste 0
+   tick programmé `bubble_column` sur la cellule du bas   : toute la colonne passe à 1
+   Sortie UMT J03 (14 950 cellules à 0, 2 282 colonnes) rechargée :
+     tick en bas exécuté par le serveur (76 colonnes)     : 72 corrigées en entier, 4 en partie
+     tick en bas encore en attente (443 colonnes)         : inchangées (chunk non chargé, ou chargé sans que le tick soit exécuté)
+     aucun tick, chunk réécrit par le serveur (205)       : 198 inchangées, 7 corrigées (cause non établie)
+     tick ailleurs que sur la cellule du bas (21)         : inchangées, dont 4 dans un chunk dont les ticks ont été exécutés
+     aucun tick, chunk jamais réécrit (1 537)             : inchangées, ne prouve rien
+   → `drag_down` faux est une vraie perte (la colonne pousse dans le mauvais sens), sauf dans une colonne dont la cellule du bas porte un tick.
+Programmes : _work-banc-mutations/audit-r128/{palettes,palclass,m2,m7,tickb,bulles-ticks,cristal}.mjs.
